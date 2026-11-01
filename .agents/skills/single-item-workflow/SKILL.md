@@ -1,5 +1,6 @@
 ---
-description: # Single-Item Research Workflow (Update or Create)
+name: single-item-workflow
+description: Protocol for focused development or update of a single research dossier.
 ---
 
 # Single-Item Research Workflow (Update or Create)
@@ -88,3 +89,4 @@ This protocol is intended for the focused development or update of a specific re
 - **Date:** 2 May 2023
 - **Archive:** https://...
 - **Original:** https://...
+

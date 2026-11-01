@@ -1,5 +1,6 @@
 ---
-description: # Main Research Workflow (Mass Processing)
+name: main-pages-workflow
+description: Protocol for sequential, bulk research and creation of dossiers from items.md.
 ---
 
 # Main Research Workflow (Mass Processing)
@@ -143,3 +144,4 @@ Rules:
 - **Date:** 2 May 2023  
 - **Archive:** https://...  
 - **Original:** https://...
+
