@@ -110,13 +110,14 @@
             return { raw, segment, slug: slug ? decodeURIComponent(slug) : '', queryParams };
         }
 
-        // Updates active navigation link styling and dismisses the mega-menu on route change.
+        // Updates active navigation link styling and closes any open dropdown on click navigation.
         setActiveNav(viewName) {
             this.routeLinks.forEach((link) => {
                 link.classList.toggle('active', link.dataset.route === viewName);
             });
-            const megaMenu = document.querySelector('.mega-menu');
-            if (megaMenu) megaMenu.classList.add('is-dismissed');
+            if (document.activeElement && document.activeElement.closest('.mega-menu, .has-mega-menu')) {
+                document.activeElement.blur();
+            }
         }
 
         // Ensures the global footer stays directly beneath #content-shell.

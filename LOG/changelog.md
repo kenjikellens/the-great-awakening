@@ -959,3 +959,6 @@
 [14:39 29/12/2026] js/dossier-manager.js - Replaced mega-menu carousel with a domain-grouped and recently updated directory with Escape/click dismissal.
 [14:39 29/12/2026] js/router.js - Dismissed the dossiers dropdown automatically on route navigation.
 [14:39 29/12/2026] css/style.css - Styled the two-panel dossiers dropdown directory and hid it on narrow screens.
+[14:42 29/12/2026] js/dossier-manager.js - Restored 4-column alphabetical dossiers dropdown with clean footer pagination and Escape/click close.
+[14:42 29/12/2026] js/router.js - Blurred focused dropdown triggers on route navigation without blocking initial hover.
+[14:42 29/12/2026] css/style.css - Restored original warm archival color tokens and gold accents, removed global scrollbar overrides, and fixed 4-column dropdown grid sizing.
