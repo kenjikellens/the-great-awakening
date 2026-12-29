@@ -389,7 +389,7 @@ body.is-home #content-shell {
 
 .archive-frontdesk {
     position: relative;
-    padding: calc(var(--header-height) + 4rem) 1.5rem 3.5rem;
+    padding: calc(var(--header-height) + 2.75rem) 1.5rem 2.25rem;
     background-color: var(--bg-card);
     border-bottom: 1px solid var(--border-light);
 }
@@ -416,81 +416,57 @@ body.is-home #content-shell {
 .hero-main-container {
     position: relative;
     z-index: 1;
-    width: min(820px, 100%);
+    width: min(760px, 100%);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.5rem;
+    gap: 1.15rem;
 }
 
 .hero-content h1 {
-    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.15rem);
     font-weight: 700;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.6rem;
 }
 
 .hero-content p {
-    max-width: 60ch;
+    max-width: 58ch;
     margin: 0 auto;
-    font-size: 1rem;
+    font-size: 0.98rem;
     color: var(--text-muted);
 }
 
 .hero-search-wrapper {
     position: relative;
-    width: min(640px, 100%);
+    width: min(620px, 100%);
+    margin-top: 0.25rem;
 }
 
-.archive-summary-bar {
+.archive-summary-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-}
-
-.archive-count-label {
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-}
-
-.category-chip-strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    max-width: 760px;
-}
-
-.category-chip {
-    display: inline-flex;
-    align-items: center;
     gap: 0.45rem;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    font-size: 0.78rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.category-chip:hover {
-    border-color: var(--accent-primary);
-    background-color: var(--accent-hover-bg);
-    color: var(--text-main);
-}
-
-.category-chip-count {
-    font-variant-numeric: tabular-nums;
+    font-size: 0.86rem;
     color: var(--text-muted);
-    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-summary-sep {
+    opacity: 0.6;
+}
+
+.archive-catalog-link {
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+.archive-catalog-link:hover {
+    text-decoration: underline;
 }
 
 /* Search inputs & dropdown suggestions (primary consumers: home.html, results.html, dossiers.html). */
@@ -616,7 +592,7 @@ body.is-home #content-shell {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.35rem 1.35rem 3.5rem;
+    padding: 1.35rem 1.35rem 2.85rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
@@ -634,13 +610,23 @@ body.is-home #content-shell {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--accent-brass);
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.4rem;
 }
 
 .info-card h3 {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.info-card-title-link {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.info-card-title-link:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
 }
 
 .info-card p {
@@ -648,15 +634,23 @@ body.is-home #content-shell {
     color: var(--text-muted);
     line-height: 1.55;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
 .card-link {
     position: absolute;
-    bottom: 1.25rem;
+    bottom: 1.1rem;
     left: 1.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: underline;
 }
 
 .btn {
@@ -1772,7 +1766,7 @@ textarea.form-input {
     }
 
     .archive-frontdesk {
-        padding: calc(var(--header-height) + 2.25rem) 1rem 2.5rem;
+        padding: calc(var(--header-height) + 2rem) 1rem 2rem;
     }
 
     .chat-toggle-label {

@@ -359,28 +359,10 @@
             const data = await this.repository.loadAll();
             const container = document.getElementById('home-dossier-list');
             const countEl = document.getElementById('home-archive-count');
-            const catStrip = document.getElementById('home-category-links');
 
             if (countEl) {
                 const categories = new Set(data.map((d) => d.category));
-                countEl.textContent = `${data.length} verified dossiers across ${categories.size} research domains`;
-            }
-
-            if (catStrip) {
-                const counts = data.reduce((acc, item) => {
-                    acc[item.category] = (acc[item.category] || 0) + 1;
-                    return acc;
-                }, {});
-                const topCats = Object.entries(counts)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 6);
-
-                catStrip.innerHTML = topCats.map(([cat, count]) => `
-                    <a href="#dossiers?category=${encodeURIComponent(cat)}" class="category-chip">
-                        <span>${escapeHtml(cat)}</span>
-                        <span class="category-chip-count">${count}</span>
-                    </a>
-                `).join('');
+                countEl.textContent = `${data.length} indexed dossiers across ${categories.size} domains`;
             }
 
             if (!container) return;
@@ -390,9 +372,9 @@
             container.innerHTML = previewItems.map((item) => `
                 <article class="info-card" data-id="${escapeHtml(item.id)}">
                     <span class="archive-card-category">${escapeHtml(item.category)}</span>
-                    <h3>${escapeHtml(item.title)}</h3>
+                    <h3><a href="#dossier/${escapeHtml(item.id)}" class="info-card-title-link">${escapeHtml(item.title)}</a></h3>
                     <p>${escapeHtml(item.summary)}</p>
-                    <a href="#dossier/${escapeHtml(item.id)}" class="btn-action card-link">Read Dossier</a>
+                    <a href="#dossier/${escapeHtml(item.id)}" class="card-link">Read dossier <span aria-hidden="true">&rarr;</span></a>
                 </article>
             `).join('');
         }

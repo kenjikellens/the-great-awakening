@@ -942,3 +942,14 @@
 [14:31 29/12/2026] css/style.css - Consolidated stylesheet into a quiet official Read/Operate design system without animations, blurs, gradients, or hover-scale jumps.
 [14:31 29/12/2026] data/dossiers-data.json - Procedurally regenerated index covering all 77 dossiers via scripts/sync-dossiers.mjs.
 [14:31 29/12/2026] docs/items.md - Registered the 6 new research dossiers under their respective categories.
+[14:35 29/12/2026] scripts/lib/dossier-parser.mjs - Fixed meta content regex so apostrophes inside summary attributes do not truncate extracted text.
+[14:35 29/12/2026] data/dossiers-data.json - Re-synchronized all 77 dossiers with full untruncated summaries.
+[14:35 29/12/2026] index.html - Balanced footer links and added visible Assistant label to the bottom-right widget trigger.
+[14:35 29/12/2026] pages/fragments/about.html - Converted Verification Protocol list to clean hairline-separated .protocol-list items.
+[14:35 29/12/2026] pages/fragments/contact.html - Converted Requirements list to clean hairline-separated .protocol-list items.
+[14:35 29/12/2026] pages/fragments/dossier-view.html - Added .dossier-topbar and #dossier-meta-bar provenance strip beside breadcrumb.
+[14:35 29/12/2026] js/dossier-manager.js - Populated #dossier-meta-bar with updated date and jurisdictions in renderDossierExtras.
+[14:35 29/12/2026] css/style.css - Enforced [hidden] visibility, 4-line card clamping, table column widths, infobox rule clipping, protocol dividers, balanced footer, and mobile overflow fixes.
+[14:36 29/12/2026] pages/fragments/home.html - Replaced bordered catalog button in archive summary bar with a clean inline catalog link.
+[14:36 29/12/2026] js/dossier-manager.js - Shortened home archive summary counter text to concise dossier and domain counts.
+[14:36 29/12/2026] css/style.css - Aligned archive summary bar to the search container width with clean link styling and mobile centering.
