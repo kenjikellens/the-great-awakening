@@ -1045,3 +1045,10 @@
 [15:30 29/12/2026] `pages/dossiers/wef-scandal-2025.html` - Stripped AI padding, added WEF cross-link, and sharpened cadence in WEF scandal dossier.
 [15:30 29/12/2026] `pages/dossiers/bilderberg.html` - Expanded 1954 origins and Madrid participant details, added cross-links, and trimmed lead triad.
 [15:30 29/12/2026] `css/style.css` - Widened dossier reader layout, removed nested boxes and heavy borders, flattened sources, and hid sidebar scrollbar.
+[15:33 29/12/2026] `css/style.css` - Aligned dossier container to global width, scaled down titles, tightened top spacing, and added justified prose.
+[15:33 29/12/2026] `pages/dossiers/blackrock-vanguard.html` - Expanded Aladdin, Larry Fink letters, voting concentration, and cross-links under desloppify.
+[15:33 29/12/2026] `pages/dossiers/esg-scores.html` - Removed redundant header/footer, expanded rating divergence findings, and added cross-links.
+[15:33 29/12/2026] `pages/dossiers/tuskegee.html` - Removed redundant header/footer, corrected 1972 AP disclosure details, and verified 1947-1997 facts.
+[15:33 29/12/2026] `pages/dossiers/georgia-guidestones.html` - Removed redundant header/footer, verified 1980/2022 bombing timeline, and linked Club of Rome.
+[15:33 29/12/2026] `pages/dossiers/haarp.html` - Removed redundant header/footer, verified Gakona array specs and Eastlund patent details, and added links.
+[15:33 29/12/2026] `pages/dossiers/panama-papers.html` - Removed redundant header/footer, verified 2.6 TB leak facts and U.S. secrecy omissions, and added links.
