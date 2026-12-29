@@ -38,8 +38,8 @@ const ThemeManager = (function () {
         if (heroLayer) {
             heroLayer.classList.add('theme-synced');
         }
-        if (window.HeroDotMatrix && typeof window.HeroDotMatrix.draw === 'function') {
-            window.HeroDotMatrix.draw();
+        if (window.ArchiveDotBackdrop && typeof window.ArchiveDotBackdrop.draw === 'function') {
+            window.ArchiveDotBackdrop.draw();
         }
     }
 

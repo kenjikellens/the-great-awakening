@@ -737,6 +737,8 @@
                 `;
             }
 
+            this.renderDossierToc();
+
             if (relatedEl) {
                 const related = this.repository.getRelated(slug, 3);
                 if (related.length > 0) {

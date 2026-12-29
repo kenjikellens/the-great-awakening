@@ -986,3 +986,7 @@
 [14:52 29/12/2026] js/search.js - Added form submit handling, keyboard ArrowUp/ArrowDown suggestion selection, and `/` search focus shortcut.
 [14:52 29/12/2026] js/theme-manager.js - Redrew HeroDotMatrix colors immediately upon theme toggle.
 [14:52 29/12/2026] css/style.css - Enlarged hero banner with committed navy/obsidian surface tokens, dot canvas layering, search bar styling, and responsive mobile tweaks.
+[14:54 29/12/2026] js/hero-dots.js - Increased dot visibility and added subtle proximity hairlines around active pointer nodes.
+[14:54 29/12/2026] pages/fragments/home.html - Added bottom scroll cue button targeting the Recent & Featured Dossiers section.
+[14:54 29/12/2026] js/router.js - Bound smooth scroll behavior to the hero scroll cue button.
+[14:54 29/12/2026] css/style.css - Expanded hero banner to full 100vh viewport height on a cohesive warm parchment-ivory light surface with dark parity and styled scroll cue.

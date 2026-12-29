@@ -1,29 +1,25 @@
 /**
- * Interactive Archival Dot-Matrix Backdrop (OOP).
- * Renders a crisp static dot grid on the hero banner with smooth pointer-proximity highlights.
+ * Subtle Global Dot-Matrix Backdrop (OOP).
+ * Renders non-connected dots on the page canvas outside the hero banner, growing subtly near the pointer.
  */
-class HeroDotMatrix {
-    constructor(canvasId, hostSelector) {
+class ArchiveDotBackdrop {
+    constructor(canvasId) {
         this.canvasId = canvasId;
-        this.hostSelector = hostSelector;
         this.canvas = null;
         this.ctx = null;
-        this.host = null;
         this.rafId = null;
-        this.resizeObserver = null;
         this.pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, active: false, strength: 0 };
-        this.spacing = 26;
+        this.spacing = 28;
         this.baseRadius = 1.25;
-        this.hoverRadius = 155;
+        this.hoverRadius = 150;
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    // Mounts the canvas and binds pointer and resize listeners.
+    // Mounts the full-viewport canvas and binds window pointer and resize listeners.
     init() {
-        this.destroy();
+        if (this.canvas) return;
         this.canvas = document.getElementById(this.canvasId);
-        this.host = document.querySelector(this.hostSelector);
-        if (!this.canvas || !this.host) return;
+        if (!this.canvas) return;
 
         this.ctx = this.canvas.getContext('2d');
         if (!this.ctx) return;
@@ -32,9 +28,8 @@ class HeroDotMatrix {
         this.draw();
 
         this.onMove = (e) => {
-            const rect = this.host.getBoundingClientRect();
-            this.pointer.targetX = e.clientX - rect.left;
-            this.pointer.targetY = e.clientY - rect.top;
+            this.pointer.targetX = e.clientX;
+            this.pointer.targetY = e.clientY;
             this.pointer.active = true;
             if (this.pointer.x < -1000) {
                 this.pointer.x = this.pointer.targetX;
@@ -48,38 +43,28 @@ class HeroDotMatrix {
             this.scheduleLoop();
         };
 
-        this.host.addEventListener('pointermove', this.onMove, { passive: true });
-        this.host.addEventListener('pointerleave', this.onLeave, { passive: true });
+        this.onResize = () => {
+            this.resize();
+            this.draw();
+        };
 
-        if (typeof ResizeObserver !== 'undefined') {
-            this.resizeObserver = new ResizeObserver(() => {
-                this.resize();
-                this.draw();
-            });
-            this.resizeObserver.observe(this.host);
-        } else {
-            this.onResize = () => {
-                this.resize();
-                this.draw();
-            };
-            window.addEventListener('resize', this.onResize);
-        }
+        window.addEventListener('pointermove', this.onMove, { passive: true });
+        document.addEventListener('mouseleave', this.onLeave, { passive: true });
+        window.addEventListener('resize', this.onResize, { passive: true });
     }
 
-    // Sizes the canvas cleanly for devicePixelRatio.
+    // Resizes the backing bitmap to match the viewport and devicePixelRatio.
     resize() {
-        if (!this.canvas || !this.host || !this.ctx) return;
+        if (!this.canvas || !this.ctx) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const width = this.host.clientWidth;
-        const height = this.host.clientHeight;
-        this.width = width;
-        this.height = height;
-        this.canvas.width = Math.max(1, Math.floor(width * dpr));
-        this.canvas.height = Math.max(1, Math.floor(height * dpr));
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
+        this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    // Schedules animation frames only while pointer inertia or fade is settling.
+    // Animates only while pointer proximity is easing.
     scheduleLoop() {
         if (this.reducedMotion || this.rafId !== null) return;
         const step = () => {
@@ -101,14 +86,14 @@ class HeroDotMatrix {
         this.rafId = requestAnimationFrame(step);
     }
 
-    // Draws the archival dot grid with radial pointer illumination.
+    // Draws standalone dots with subtle proximity scaling and zero connecting lines.
     draw() {
         if (!this.ctx || !this.width || !this.height) return;
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.width, this.height);
 
         const isDark = document.documentElement.classList.contains('dark-theme');
-        const baseColor = isDark ? 'rgba(180, 198, 226, 0.14)' : 'rgba(226, 232, 240, 0.18)';
+        const baseColor = isDark ? 'rgba(180, 196, 224, 0.14)' : 'rgba(29, 53, 87, 0.13)';
         const startX = (this.width % this.spacing) / 2;
         const startY = (this.height % this.spacing) / 2;
 
@@ -127,10 +112,10 @@ class HeroDotMatrix {
                     if (distSq < rSqMax) {
                         const t = 1 - Math.sqrt(distSq) / this.hoverRadius;
                         const ease = t * t * this.pointer.strength;
-                        radius = this.baseRadius + ease * 1.15;
-                        fill = t > 0.55
-                            ? `rgba(212, 177, 106, ${(0.24 + ease * 0.62).toFixed(3)})`
-                            : `rgba(147, 184, 245, ${(0.2 + ease * 0.45).toFixed(3)})`;
+                        radius = this.baseRadius + ease * 1.35;
+                        fill = isDark
+                            ? `rgba(122, 162, 247, ${(0.18 + ease * 0.42).toFixed(3)})`
+                            : `rgba(29, 53, 87, ${(0.16 + ease * 0.38).toFixed(3)})`;
                     }
                 }
 
@@ -141,26 +126,9 @@ class HeroDotMatrix {
             }
         }
     }
-
-    // Cleans up event listeners and pending animation frames.
-    destroy() {
-        if (this.rafId !== null) {
-            cancelAnimationFrame(this.rafId);
-            this.rafId = null;
-        }
-        if (this.host && this.onMove) {
-            this.host.removeEventListener('pointermove', this.onMove);
-            this.host.removeEventListener('pointerleave', this.onLeave);
-        }
-        if (this.resizeObserver) {
-            this.resizeObserver.disconnect();
-            this.resizeObserver = null;
-        }
-        if (this.onResize) {
-            window.removeEventListener('resize', this.onResize);
-            this.onResize = null;
-        }
-    }
 }
 
-window.HeroDotMatrix = new HeroDotMatrix('hero-dot-canvas', '.archive-frontdesk');
+window.ArchiveDotBackdrop = new ArchiveDotBackdrop('bg-dot-canvas');
+document.addEventListener('DOMContentLoaded', () => {
+    window.ArchiveDotBackdrop.init();
+});

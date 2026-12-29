@@ -32,12 +32,12 @@
     --note-border: rgba(138, 105, 43, 0.35);
 
     --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.1);
-    --hero-surface: #132238;
-    --hero-text: #f7f6f1;
-    --hero-text-muted: #c6d2e3;
-    --hero-accent: #d4b16a;
-    --hero-map-opacity: 0.08;
-    --hero-map-filter: invert(1);
+    --hero-surface: #f2efe6;
+    --hero-text: #181a1f;
+    --hero-text-muted: #4b5563;
+    --hero-accent: #1d3557;
+    --hero-map-opacity: 0.06;
+    --hero-map-filter: none;
 
     --header-height: 60px;
     --max-width: 1180px;
@@ -70,9 +70,9 @@
     --note-border: rgba(201, 164, 92, 0.32);
 
     --shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.45);
-    --hero-surface: #0b0f17;
+    --hero-surface: #15181f;
     --hero-text: #eef1f6;
-    --hero-text-muted: #a6b2c6;
+    --hero-text-muted: #9ca5b5;
     --hero-accent: #7aa2f7;
     --hero-map-opacity: 0.06;
     --hero-map-filter: invert(1);
@@ -382,12 +382,14 @@ body.is-home #content-shell {
 
 .archive-frontdesk {
     position: relative;
-    min-height: clamp(460px, 64vh, 620px);
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    padding: calc(var(--header-height) + 3.5rem) 1.5rem 3.5rem;
+    justify-content: center;
+    padding: calc(var(--header-height) + 4rem) 1.5rem 5.5rem;
     background-color: var(--hero-surface);
-    border-bottom: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-light);
     overflow: hidden;
 }
 
@@ -407,7 +409,7 @@ body.is-home #content-shell {
     background-image: url('../svg/world-map-outline-isolated-on-transparent-background-free-png.webp');
     background-repeat: no-repeat;
     background-position: center;
-    background-size: min(85%, 1040px);
+    background-size: min(86%, 1120px);
     opacity: var(--hero-map-opacity);
     filter: var(--hero-map-filter);
     pointer-events: none;
@@ -422,49 +424,49 @@ body.is-home #content-shell {
 .hero-main-container {
     position: relative;
     z-index: 1;
-    width: min(780px, 100%);
+    width: min(820px, 100%);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.35rem;
+    gap: 1.5rem;
 }
 
 .hero-content h1 {
-    font-size: clamp(2.4rem, 5.2vw, 3.65rem);
+    font-size: clamp(2.6rem, 5.6vw, 4.15rem);
     font-weight: 700;
     color: var(--hero-text);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
 }
 
 .hero-content p {
     max-width: 56ch;
     margin: 0 auto;
-    font-size: 1.04rem;
+    font-size: 1.08rem;
     color: var(--hero-text-muted);
 }
 
 .hero-search-wrapper {
     position: relative;
-    width: min(650px, 100%);
-    margin-top: 0.35rem;
+    width: min(680px, 100%);
+    margin-top: 0.4rem;
 }
 
 .hero-search-form {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.38rem;
+    padding: 0.42rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    box-shadow: 0 12px 32px rgba(7, 13, 24, 0.28);
+    box-shadow: 0 10px 28px rgba(24, 26, 31, 0.08);
 }
 
 .hero-search-form:focus-within {
-    border-color: var(--hero-accent);
-    box-shadow: 0 0 0 3px rgba(212, 177, 106, 0.28), 0 12px 32px rgba(7, 13, 24, 0.28);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-hover-tint), 0 10px 28px rgba(24, 26, 31, 0.08);
 }
 
 .hero-search-form .search-input-pill {
@@ -472,7 +474,8 @@ body.is-home #content-shell {
     min-width: 0;
     border: 0;
     background: transparent;
-    padding: 0.65rem 0.9rem;
+    padding: 0.72rem 0.95rem;
+    font-size: 1rem;
     box-shadow: none;
 }
 
@@ -484,11 +487,11 @@ body.is-home #content-shell {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
-    height: 24px;
-    padding: 0 0.4rem;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 0.45rem;
     font-family: var(--font-ui);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);
     background-color: var(--accent-bg);
@@ -499,9 +502,9 @@ body.is-home #content-shell {
 
 .hero-search-btn {
     appearance: none;
-    padding: 0.65rem 1.2rem;
+    padding: 0.72rem 1.35rem;
     font-family: var(--font-ui);
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: #ffffff;
     background-color: var(--accent-primary);
@@ -526,7 +529,7 @@ body.is-home #content-shell {
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--hero-text-muted);
     font-variant-numeric: tabular-nums;
 }
@@ -542,8 +545,47 @@ body.is-home #content-shell {
 }
 
 .archive-catalog-link:hover {
-    color: var(--hero-text);
     text-decoration: underline;
+}
+
+.hero-scroll-cue {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+
+.hero-scroll-cue:hover {
+    color: var(--accent-primary);
+    border-color: var(--border-strong);
+}
+
+.hero-scroll-icon {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    background-color: currentColor;
+    mask-image: url('../svg/arrow-down.svg');
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-image: url('../svg/arrow-down.svg');
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
 }
 
 /* Search inputs & dropdown suggestions (primary consumers: home.html, results.html, dossiers.html). */
@@ -1856,8 +1898,8 @@ textarea.form-input {
     }
 
     .archive-frontdesk {
-        min-height: 390px;
-        padding: calc(var(--header-height) + 2.25rem) 1rem 2.25rem;
+        min-height: 92vh;
+        padding: calc(var(--header-height) + 2.5rem) 1rem 4.5rem;
     }
 
     .search-kbd {
