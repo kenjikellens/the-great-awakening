@@ -1,17 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-Dossier Page Layout & CSS Classes Explanation:
-- .dashboard-section: Main container providing margins and structure for the page content.
-- .dossier-layout: Flex/grid-based layout grouping the sidebar infobox and main content.
-- .infobox-metadata: Sidebar layout displaying structured legislative/technical parameters.
-- .infobox-table: Tabular key-value parameters inside the sidebar metadata pane.
-- .dossier-header: Page header holding the primary title and descriptive subtitle of the dossier.
-- .section-title: Reusable class for formatting standard header boundaries between sections.
-- .dossier-list-styled: List containing bulleted arguments or evidence points with styled icons/fonts.
-- .dossier-sources: Container grouping reference links and source publication metadata.
-- .source-item: Repeated blocks housing individual citation fields (title, publisher, date, link).
--->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,16 +9,14 @@ Dossier Page Layout & CSS Classes Explanation:
     <meta name="dossier:keywords" content="Chat Control, CSAR, Client-Side Scanning, End-to-End Encryption, European Commission, EDPS, Digital Privacy">
     <meta name="dossier:dateCreated" content="2026-12-29">
     <meta name="dossier:lastModified" content="2026-12-29">
-    <meta name="dossier:summary" content="Analysis of the European Union's Child Sexual Abuse Regulation (CSAR) proposals, detailing mandatory client-side scanning orders, encryption threats, and regulatory lobbying.">
-    <meta name="dossier:critical-angle" content="Expose how mandatory client-side scanning proposals dismantle end-to-end encryption and build generalized automated surveillance into every citizen's device.">
+    <meta name="dossier:summary" content="European Commission proposal COM(2022) 209 (CSAR) on automated scanning of private communications, client-side scanning debates, and vendor lobbying.">
+    <meta name="dossier:critical-angle" content="Document how mandatory client-side scanning proposals weaken end-to-end encryption and establish automated content inspection on user devices.">
     <title>EU Chat Control (CSAR Regulation) | Research Dossier</title>
     <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
-    <!-- Main container wrapping the dossier layout elements -->
     <main class="dashboard-section u-mt-3">
         <div class="dossier-layout">
-            <!-- Sidebar containing structured legislative and surveillance parameters -->
             <aside class="infobox-metadata">
                 <h4>Dossier Metadata</h4>
                 <table class="infobox-table">
@@ -47,56 +33,57 @@ Dossier Page Layout & CSS Classes Explanation:
                         <td>May 11, 2022 (European Commission)</td>
                     </tr>
                     <tr>
-                        <th>Key Proponents</th>
+                        <th>Proponents &amp; Lobbyists</th>
                         <td>EU Home Affairs Commissioner Ylva Johansson, Council Presidencies, Thorn</td>
                     </tr>
                     <tr>
                         <th>Mechanism</th>
-                        <td>Mandatory Detection Orders, Client-Side Scanning / "Upload Moderation"</td>
+                        <td>Detection orders, client-side scanning / "upload moderation"</td>
                     </tr>
                     <tr>
-                        <th>Central Body</th>
-                        <td>Proposed EU Centre on Child Sexual Abuse</td>
+                        <th>Proposed Agency</th>
+                        <td>EU Centre on Child Sexual Abuse</td>
                     </tr>
                     <tr>
-                        <th>Institutional Critics</th>
-                        <td>EDPB, EDPS, European Parliament (LIBE), Cryptographers</td>
+                        <th>Oversight Critics</th>
+                        <td>EDPB, EDPS, European Parliament (LIBE), cryptographers</td>
                     </tr>
                     <tr>
-                        <th>Interim Regime</th>
+                        <th>Interim Derogation</th>
                         <td>ePrivacy Derogation Extensions (Regulation (EU) 2026/1881)</td>
                     </tr>
                 </table>
             </aside>
 
-            <!-- Header detailing the core critical angle of the EU Chat Control dossier -->
             <header class="dossier-header">
                 <h1>EU Chat Control (CSAR Regulation)</h1>
-                <p>Exposing the legislative architecture of mandatory client-side scanning: How the European Union's Child Sexual Abuse Regulation (CSAR) proposals aim to dismantle end-to-end encryption, enrich surveillance-tech vendors, and normalize generalized automated inspection on every citizen's device.</p>
+                <p>European Commission legislative proposal COM(2022) 209 for automated detection orders on messaging and hosting services, covering encryption disputes, Council negotiations, and vendor lobbying.</p>
             </header>
 
-            <!-- Section 1: Documented technical architecture, institutional conflict, and lobbying -->
             <section>
                 <h2 class="section-title">Documented Evidence</h2>
-                <p>On May 11, 2022, the European Commission formally introduced <b>COM(2022) 209 final</b>—a Proposal for a Regulation laying down rules to prevent and combat child sexual abuse, commonly known as the <b>Child Sexual Abuse Regulation (CSAR)</b> or <b>"Chat Control."</b> Framed as an urgent measure to combat child sexual abuse material (CSAM) and online grooming, the proposal empowers judicial or independent administrative authorities to issue sweeping "detection orders" compelling messaging, email, and hosting providers to scan users' private communications, images, videos, and URLs for known material, previously unknown material, and behavioral grooming patterns. Because modern encrypted platforms cannot inspect content in transit, compliance with universal detection mandates requires shifting inspection onto the user's own hardware through <b>client-side scanning</b>—automated classifiers and perceptual hashing algorithms executed on smartphones and computers before encryption takes place—alongside the creation of a centralized <b>EU Centre on Child Sexual Abuse</b> to manage indicator databases and route reports to national police.</p>
-                <p>Beneath its child-protection framing, official EU oversight bodies, parliamentary committees, and investigative journalists have documented a concerted institutional and corporate push to normalize suspicionless automated surveillance across encrypted networks and convert private user devices into state-mandated inspection endpoints.</p>
+                <p>On May 11, 2022, the European Commission introduced <b>COM(2022) 209 final</b>, a Proposal for a Regulation laying down rules to prevent and combat child sexual abuse, commonly termed the <b>Child Sexual Abuse Regulation (CSAR)</b> or <b>"Chat Control."</b> The draft empowers judicial or independent administrative authorities to issue "detection orders" requiring messaging, email, and hosting platforms to scan private messages, images, videos, and links for known material, unknown material, and grooming indicators, overseen by a new <b>EU Centre on Child Sexual Abuse</b>.</p>
+                <p>Because end-to-end encrypted apps cannot read messages on company servers, complying with detection orders requires running automated hash-matching and AI classifiers directly on users' devices before encryption—an approach known as <b>client-side scanning</b>.</p>
 
-                <ul class="dossier-list-styled">
-                    <li><b>Official Privacy Regulator Rejection (EDPB–EDPS Joint Opinion 04/2022):</b> On July 28, 2022, the European Data Protection Board (EDPB) and the European Data Protection Supervisor (EDPS) issued a landmark joint opinion warning that mandatory detection orders pose grave risks to fundamental rights under Articles 7 and 8 of the EU Charter of Fundamental Rights. The regulators concluded that compelling providers to scan interpersonal communications—including end-to-end encrypted chats and audio—amounts to generalized and indiscriminate monitoring, relies on error-prone AI classifiers with high false-positive rates, and structurally compromises the confidentiality of secure communications for journalists, whistleblowers, and ordinary citizens alike.</li>
-                    <li><b>The "Upload Moderation" Rebrand Against End-to-End Encryption:</b> After member states deadlocked over direct client-side scanning mandates, the Belgian Council Presidency in May–June 2024 advanced a compromise reframing scanning as <b>"upload moderation,"</b> requiring users to consent to automated pre-encryption scanning or lose the ability to send images, videos, and links. On June 17, 2024, Signal President Meredith Whittaker publicly condemned the tactic as client-side scanning by another name, demonstrating that forcing a device to evaluate private media against centralized databases before encryption introduces the exact same structural vulnerability as a cryptographic backdoor—mirroring the endpoint compromise model exploited by commercial spyware ecosystems such as <a href="#dossier/pegasus-spyware">Pegasus spyware</a>.</li>
-                    <li><b>European Parliament LIBE Resistance vs. Council Persistence:</b> On November 22, 2023, the European Parliament plenary confirmed the negotiating mandate adopted by its Committee on Civil Liberties, Justice and Home Affairs (LIBE), voting to explicitly exclude end-to-end encrypted communications from detection orders and restricting surveillance to targeted, court-authorized measures based on reasonable suspicion. Despite Parliament's rejection of indiscriminate scanning, successive Council presidencies and the November 26, 2025 Council negotiating position preserved voluntary scanning frameworks, risk-mitigation obligations, and the EU Centre architecture—while temporary ePrivacy derogations (culminating in Regulation (EU) 2026/1881 in mid-2026) kept automated scanning legally operational throughout protracted trilogue deadlocks.</li>
-                    <li><b>Conflict-of-Interest Lobbying by Thorn and Surveillance-Tech Vendors:</b> Collaborative investigations published by Balkan Investigative Reporting Network (BIRN / Balkan Insight) on September 25, 2023, and <i>netzpolitik.org</i> revealed intense, behind-the-scenes coordination between EU Home Affairs Commissioner Ylva Johansson's cabinet and <b>Thorn</b>, a U.S.-based organization co-founded by actor Ashton Kutcher. Although publicly promoted as a philanthropic charity, Thorn operates as a commercial vendor marketing proprietary detection software ("Safer") to platforms and law enforcement agencies. Freedom-of-information disclosures documented privileged ministerial access, revolving-door hires from Europol, and lobbying efforts advocating scanning architectures inside encrypted environments that could create a captive regulatory market and be expanded beyond CSAM.</li>
-                </ul>
+                <h3 class="u-mt-2">Data Protection Authority Objections</h3>
+                <p>On <b>July 28, 2022</b>, the European Data Protection Board (EDPB) and the European Data Protection Supervisor (EDPS) issued Joint Opinion 04/2022 warning that mandatory detection orders conflict with Articles 7 and 8 of the EU Charter of Fundamental Rights. Both regulators concluded that compelling providers to scan private communications, including end-to-end encrypted messages and audio, constitutes generalized and indiscriminate monitoring and relies on AI classifiers prone to false positives.</p>
+
+                <h3 class="u-mt-2">"Upload Moderation" and Encryption Disputes</h3>
+                <p>When member states deadlocked over explicit client-side scanning rules, the Belgian Council Presidency proposed a compromise in May–June 2024 labeled <b>"upload moderation."</b> Under that text, users would have to accept automated pre-encryption scanning of media or lose the ability to send images, videos, and links. On June 17, 2024, Signal President Meredith Whittaker stated that pre-encryption scanning creates the same security weakness as an encryption backdoor, introducing device-side inspection risks comparable to endpoint compromises exploited by <a href="#dossier/pegasus-spyware">Pegasus spyware</a>.</p>
+
+                <h3 class="u-mt-2">Parliament vs. Council Negotiations</h3>
+                <p>On <b>November 22, 2023</b>, the European Parliament plenary adopted the negotiating position of its Civil Liberties Committee (LIBE), voting to exempt end-to-end encrypted communications from detection orders and limit orders to targeted, court-approved cases based on reasonable suspicion. In contrast, the Council's <b>November 26, 2025</b> negotiating position retained voluntary scanning rules, risk-mitigation mandates, and the EU Centre structure, while temporary ePrivacy derogations (extended into 2026 under Regulation (EU) 2026/1881) kept existing automated scanning legal during trilogue negotiations.</p>
+
+                <h3 class="u-mt-2">Thorn and Surveillance-Tech Lobbying</h3>
+                <p>Investigations by the Balkan Investigative Reporting Network (BIRN) on September 25, 2023, and <i>netzpolitik.org</i> examined coordination between Commissioner Ylva Johansson's cabinet and <b>Thorn</b>, a U.S. non-profit co-founded by Ashton Kutcher that also sells proprietary content-scanning software ("Safer"). Freedom-of-information documents showed privileged access for Thorn representatives, former Europol officials moving into lobbyist roles, and advocacy for mandatory scanning rules that would create a statutory market for commercial detection vendors.</p>
             </section>
 
-            <!-- Section 2: Broader surveillance architecture and narrative analysis -->
             <section class="u-mt-3">
                 <h2 class="section-title">Narrative Context</h2>
-                <p>Within independent digital-rights and privacy research, Chat Control is analyzed as a textbook case of laundering mass surveillance infrastructure through an emotionally unassailable pretext. Once automated, real-time content inspection is embedded directly into operating systems and messaging clients under statutory authority, the cryptographic guarantee that only the sender and recipient can read a message is permanently broken. Security researchers emphasize that a client-side scanning pipeline cannot technically restrict itself to a single category of contraband: updating the centralized hash list or AI classifier managed by an EU agency instantly turns every citizen's phone into an active enforcement sensor for political speech, copyright, financial dissent, or any future category mandated by regulators.</p>
-                <p>Rather than operating in isolation, the CSAR architecture interlocks directly with parallel Western surveillance and identity initiatives. Where <a href="#dossier/fisa-702-reauthorization">FISA Section 702</a> institutionalizes warrantless upstream interception at the network backbone and the <a href="#dossier/eu-ai-act">EU AI Act</a> carves out law-enforcement exemptions for real-time biometric scanning in public spaces, Chat Control extends automated inspection to the final protected frontier: private, device-to-device speech. Combined with mandatory <a href="#dossier/digital-id">Digital ID (eIDAS 2.0)</a> wallets that tie online speech and age verification to state-issued biometric credentials, device-level scanning eliminates anonymous digital association and completes the communications-monitoring layer required for a fully enforceable <a href="#dossier/social-credit">Social Credit System</a>.</p>
+                <p>Digital rights groups and cryptographers argue that embedding mandatory automated scanning into messaging clients removes the technical guarantee of private correspondence. Once a central agency maintains the hash lists and classifier models pushed to user devices, the same scanning pipeline can be expanded by future legislation to flag political speech, copyright material, or financial dissent.</p>
+                <p>Within European and transatlantic surveillance policy, Chat Control complements network-level interception under <a href="#dossier/fisa-702-reauthorization">FISA Section 702</a> and law-enforcement biometric exemptions in the <a href="#dossier/eu-ai-act">EU AI Act</a>. Paired with <a href="#dossier/digital-id">Digital ID (eIDAS 2.0)</a> age and identity verification mandates, device-level content inspection reduces anonymous communication and aligns with broader <a href="#dossier/social-credit">behavioral monitoring</a> frameworks.</p>
             </section>
 
-            <!-- Section 3: Authoritative primary and investigative sources -->
             <section id="sources" class="dossier-sources u-mt-3">
                 <h2 class="section-title">Sources</h2>
                 <div class="source-item">

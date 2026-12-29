@@ -1,18 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-Dossier Page Layout & CSS Classes Explanation:
-- .dashboard-section: Main container providing margins and structure for the page content.
-- .dossier-layout: Flex/grid-based layout grouping the sidebar infobox and main content.
-- .infobox-metadata: Sidebar layout displaying structured corporate/technical parameters.
-- .infobox-table: Tabular key-value parameters inside the sidebar metadata pane.
-- .dossier-header: Page header holding the primary title and descriptive subtitle of the dossier.
-- .section-title: Reusable class for formatting standard header boundaries between sections.
-- .dossier-subsection: Sub-section wrapper providing spacing and H3 typographic hierarchy.
-- .dossier-list-styled: List containing bulleted arguments or evidence points with styled icons/fonts.
-- .dossier-sources: Container grouping reference links and source publication metadata.
-- .source-item: Repeated blocks housing individual citation fields (title, publisher, date, link).
--->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,16 +9,14 @@ Dossier Page Layout & CSS Classes Explanation:
     <meta name="dossier:keywords" content="NSA, PRISM, Upstream, Edward Snowden, FISA Section 702, Five Eyes, Mass Surveillance, Big Tech">
     <meta name="dossier:dateCreated" content="2026-12-29">
     <meta name="dossier:lastModified" content="2026-12-29">
-    <meta name="dossier:summary" content="Analysis of the NSA's PRISM and Upstream collection architectures, documenting warrantless bulk interception through major technology providers and secret FISA court authorizations.">
-    <meta name="dossier:critical-angle" content="Expose how secret executive surveillance authorities and corporate tech infrastructure bypass Fourth Amendment warrant protections for bulk domestic monitoring.">
+    <meta name="dossier:summary" content="NSA PRISM and Upstream collection programs under FISA Section 702, detailing compelled tech-provider pipelines, fiber-optic tapping, and warrantless domestic queries.">
+    <meta name="dossier:critical-angle" content="Document how secret executive surveillance authorities and corporate technology pipelines bypass Fourth Amendment warrant requirements for domestic monitoring.">
     <title>NSA PRISM &amp; Upstream Bulk Surveillance | Research Dossier</title>
     <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
-    <!-- Main container wrapping the dossier layout elements -->
     <main class="dashboard-section u-mt-3">
         <div class="dossier-layout">
-            <!-- Sidebar containing structured operational and legal parameters -->
             <aside class="infobox-metadata">
                 <h4>Dossier Metadata</h4>
                 <table class="infobox-table">
@@ -44,81 +29,77 @@ Dossier Page Layout & CSS Classes Explanation:
                         <td>FISA Section 702 (50 U.S.C. &sect; 1881a, enacted 2008)</td>
                     </tr>
                     <tr>
-                        <th>Public Disclosure</th>
+                        <th>Disclosure Date</th>
                         <td>June 6, 2013 (Edward Snowden / <i>The Guardian</i> &amp; <i>The Washington Post</i>)</td>
                     </tr>
                     <tr>
                         <th>Collection Modes</th>
-                        <td>PRISM (Downstream server collection) &amp; Upstream (Fiber-optic backbone tapping)</td>
+                        <td>PRISM (provider collection) and Upstream (backbone fiber tapping)</td>
                     </tr>
                     <tr>
-                        <th>PRISM Tech Providers</th>
+                        <th>PRISM Providers</th>
                         <td>Microsoft (2007), Yahoo! (2008), Google (2009), Facebook (2009), PalTalk, YouTube, Skype, AOL, Apple (2012)</td>
                     </tr>
                     <tr>
-                        <th>Program Cost (2013)</th>
+                        <th>Reported Cost (2013)</th>
                         <td>~$20 million annually (PRISM)</td>
                     </tr>
                     <tr>
-                        <th>Secret Oversight</th>
-                        <td>Foreign Intelligence Surveillance Court (FISC) &mdash; &gt;99% historical approval rate</td>
+                        <th>Oversight Court</th>
+                        <td>Foreign Intelligence Surveillance Court (FISC)</td>
                     </tr>
                     <tr>
-                        <th>Documented Abuses</th>
-                        <td>~278,000 non-compliant FBI U.S. person queries (2020&ndash;2022); 5,518 queries (CY 2024); 7,413 queries (CY 2025)</td>
+                        <th>Logged Query Abuses</th>
+                        <td>~278,000 non-compliant FBI U.S. person queries (2020&ndash;2022); 5,518 (CY 2024); 7,413 (CY 2025)</td>
                     </tr>
                 </table>
             </aside>
 
-            <!-- Header detailing the core critical angle of the NSA PRISM & Upstream dossier -->
             <header class="dossier-header">
                 <h1>NSA PRISM &amp; Upstream Bulk Surveillance</h1>
-                <p>Exposing how secret executive surveillance authorities under FISA Section 702 and corporate technology infrastructure bypass Fourth Amendment warrant protections to execute warrantless bulk interception and domestic monitoring.</p>
+                <p>National Security Agency collection programs operated under FISA Section 702, covering downstream technology company directives, internet backbone interception, and domestic database queries.</p>
             </header>
 
-            <!-- Section 1: Documented technical operations and institutional abuses -->
             <section>
                 <h2 class="section-title">Documented Evidence</h2>
 
                 <div class="dossier-subsection">
-                    <h3>I. Dual Collection Architecture: PRISM &amp; Upstream</h3>
-                    <p>Enacted by the U.S. Congress in 2008, Section 702 of the Foreign Intelligence Surveillance Act (FISA) authorizes the National Security Agency (NSA) and partner intelligence agencies to collect electronic communications targeting non-U.S. persons reasonably believed to be located outside the United States without obtaining an individualized probable-cause warrant. On June 6, 2013, joint reporting by <i>The Guardian</i> and <i>The Washington Post</i>&mdash;based on a leaked 41-slide NSA training presentation provided by whistleblower Edward Snowden&mdash;exposed how this authority operates through two distinct pipelines: <b>PRISM</b> and <b>Upstream</b>.</p>
-                    <p>In its July 2, 2014 assessment, the Privacy and Civil Liberties Oversight Board (PCLOB) confirmed the dual structure of Section 702 collection. Under <b>PRISM</b> ("downstream" collection), the government issues compelled directives to U.S.-based electronic communication service providers, forcing them to extract and deliver stored and real-time communications&mdash;including emails, search histories, file transfers, voice and video chats, and cloud-stored data&mdash;associated with tasked selectors. Remarkably, Snowden's leaked presentation valued the entire PRISM infrastructure at just <b>$20 million per year</b>, demonstrating the extreme cost-efficiency of outsourcing collection mechanics directly to Silicon Valley data stores.</p>
-                    <p>Under <b>Upstream</b> surveillance, the NSA bypasses consumer platforms altogether to tap directly into the physical internet backbone inside the United States. Operating at major fiber-optic chokepoints, switches, and routers managed by telecommunications giants such as AT&amp;T and Verizon, Upstream equipment copies and scans massive volumes of international and transiting internet packet traffic in real time. Because internet routing fragments and mixes domestic and foreign data streams across domestic fiber trunks, Upstream scanning inevitably intercepts and inspects communications belonging to ordinary U.S. citizens who have no foreign intelligence nexus.</p>
+                    <h3>I. Collection Architecture: PRISM and Upstream</h3>
+                    <p>Enacted in 2008, Section 702 of the Foreign Intelligence Surveillance Act (FISA) permits the National Security Agency (NSA) to collect electronic communications of non-U.S. persons reasonably believed to be located abroad without an individualized probable-cause warrant. On June 6, 2013, <i>The Guardian</i> and <i>The Washington Post</i> published slides from a 41-page NSA training presentation provided by former contractor Edward Snowden, detailing two separate collection programs: <b>PRISM</b> and <b>Upstream</b>.</p>
+                    <p>A July 2, 2014 report by the Privacy and Civil Liberties Oversight Board (PCLOB) confirmed both mechanisms. Under <b>PRISM</b>, the Attorney General and Director of National Intelligence issue compelled directives to U.S. technology companies requiring them to hand over stored and real-time emails, chat logs, file transfers, search histories, and cloud data matching tasked selectors. Snowden's slides listed the annual operating budget of PRISM at roughly <b>$20 million</b>.</p>
+                    <p>Under <b>Upstream</b> collection, the NSA copies and filters internet traffic directly from domestic fiber-optic cables, switches, and routers operated by major telecommunications carriers. Because international and domestic packets share the same physical routes, Upstream filtering scans communications involving U.S. residents in addition to foreign traffic.</p>
                 </div>
 
                 <div class="dossier-subsection">
-                    <h3>II. Big Tech &amp; Telecom Pipeline Collusion</h3>
-                    <p>The leaked 2013 NSA presentation boasted of <i>"collection directly from the servers"</i> of nine major U.S. internet firms, documenting the exact dates each corporate pipeline was integrated into PRISM: <b>Microsoft</b> (September 2007), <b>Yahoo!</b> (March 2008), <b>Google</b> (January 2009), <b>Facebook</b> (June 2009), <b>PalTalk</b>, <b>YouTube</b>, <b>Skype</b>, <b>AOL</b>, and <b>Apple</b> (October 2012). Following publication, corporate executives issued carefully worded denials claiming they did not grant "direct backdoor access" to their core production servers. Subsequent PCLOB and investigative reporting clarified the semantic distinction: while companies did not leave open unmonitored ports, they built dedicated, government-mandated ingestion portals and automated FBI-managed delivery conduits to fulfill secret Section 702 directives under gag orders.</p>
-                    <p>Telecommunications carriers similarly embedded NSA surveillance splitters inside domestic internet exchange hubs. Until April 28, 2017, Upstream surveillance included controversial <b>"about" collection</b>, in which the NSA swept up communications that merely mentioned a foreign target's email address or identifier in the message body&mdash;even when neither the sender nor the recipient was a foreign target. Only after disclosing repeated compliance failures to the Foreign Intelligence Surveillance Court (FISC) did the NSA announce it was halting "about" searches, while retaining full "to/from" backbone interception.</p>
-                    <p>Attempts by civil society to challenge Upstream backbone tapping in open court were systematically blocked by executive secrecy assertions. In 2015, the American Civil Liberties Union (ACLU) and the Knight First Amendment Institute filed <i>Wikimedia Foundation v. NSA</i> on behalf of Wikipedia's operator and human rights organizations. Although the Fourth Circuit ruled in 2017 that Wikimedia's global traffic scale established statistical standing, lower courts dismissed the suit under the state secrets privilege, and the U.S. Supreme Court declined to hear the appeal in February 2023.</p>
+                    <h3>II. Technology Providers and Telecom Infrastructure</h3>
+                    <p>The 2013 NSA slides listed nine U.S. companies participating in PRISM with integration dates: <b>Microsoft</b> (September 2007), <b>Yahoo!</b> (March 2008), <b>Google</b> (January 2009), <b>Facebook</b> (June 2009), <b>PalTalk</b>, <b>YouTube</b>, <b>Skype</b>, <b>AOL</b>, and <b>Apple</b> (October 2012). Participating firms stated publicly that they did not give intelligence agencies direct unmonitored access to their internal servers. Later PCLOB disclosures clarified that companies instead built dedicated delivery systems operated under secret court orders and non-disclosure rules to transmit requested records to the FBI's Data Intercept Technology Unit.</p>
+                    <p>At telecommunications exchanges, Upstream equipment also ran <b>"about" collection</b> until April 28, 2017, capturing messages that merely mentioned a foreign target's identifier inside the body text even when neither party was a target. After repeated compliance violations were reported to the Foreign Intelligence Surveillance Court (FISC), the NSA discontinued "about" queries while keeping "to/from" backbone interception active.</p>
+                    <p>In 2015, the ACLU and the Knight First Amendment Institute filed <i>Wikimedia Foundation v. NSA</i> to challenge Upstream interception. Although the Fourth Circuit granted Wikimedia standing in 2017 based on its traffic volume, district and appellate courts later dismissed the lawsuit under the state secrets privilege, and the U.S. Supreme Court denied review in February 2023.</p>
                 </div>
 
                 <div class="dossier-subsection">
-                    <h3>III. Warrantless "Backdoor Searches" on Domestic Citizens</h3>
-                    <p>Although Section 702 is statutorily restricted to targeting foreigners abroad, both PRISM and Upstream sweep up vast quantities of "incidental" communications involving American citizens speaking with or about foreign targets. Rather than purging or sealing this domestic data behind a judicial warrant requirement, U.S. intelligence agencies exploit the <b>backdoor search loophole</b>&mdash;allowing the FBI, NSA, CIA, and National Counterterrorism Center (NCTC) to query raw Section 702 databases using U.S. person identifiers (names, phone numbers, email addresses) for domestic criminal investigations and intelligence profiling without a warrant.</p>
+                    <h3>III. Domestic Queries of Section 702 Databases</h3>
+                    <p>Because Section 702 collection sweeps in communications between foreign targets and Americans, raw databases contain large volumes of domestic messages. Under the "backdoor search" rule, the FBI, NSA, CIA, and National Counterterrorism Center (NCTC) may search those repositories using U.S. citizen names, email addresses, or phone numbers without obtaining a warrant.</p>
                     <ul class="dossier-list-styled">
-                        <li><b>278,000+ Improper FBI Queries (May 2023 FISC Disclosure):</b> Declassified FISC opinions released in May 2023 revealed that between 2020 and early 2022, FBI personnel executed approximately <b>278,000 warrantless searches</b> of Section 702 repositories that violated internal rules and court-mandated minimization standards.</li>
-                        <li><b>Domestic Political &amp; Protest Targeting:</b> Those declassified court filings documented that FBI agents used Section 702 databases to run warrantless queries on individuals arrested during 2020 racial justice protests following the murder of George Floyd, suspects linked to the January 6, 2021 U.S. Capitol breach, and a single batch query of more than <b>19,000 donors</b> to a congressional candidate under a pretextual "foreign influence" claim&mdash;where subsequent review found only eight individuals had any potential foreign connection.</li>
-                        <li><b>ODNI Transparency Metrics &amp; Uncounted Filters:</b> Following the passage of the Reforming Intelligence and Securing America Act (RISAA) in April 2024, the Office of the Director of National Intelligence (ODNI) Annual Statistical Transparency Reports recorded a steep drop in logged FBI U.S. person queries to <b>5,518</b> in calendar year 2024 and <b>7,413</b> in calendar year 2025. However, oversight filings revealed that prior to early 2025, an FBI "advanced filter function" had run uncounted queries omitted from official statistics, underscoring persistent gaps in reported compliance data.</li>
+                        <li><b>278,000 Non-Compliant FBI Queries (May 2023):</b> Declassified FISC opinions showed that between 2020 and early 2022, FBI personnel ran approximately <b>278,000 warrantless searches</b> that violated court-approved minimization rules.</li>
+                        <li><b>Domestic Protests and Campaign Donors:</b> Court records documented improper FBI queries covering people arrested during 2020 racial justice demonstrations, individuals tied to the January 6, 2021 Capitol breach, and a batch query of more than <b>19,000 donors</b> to a congressional campaign in which only eight records showed any potential foreign link.</li>
+                        <li><b>Reporting Changes (2024–2026):</b> Following passage of the Reforming Intelligence and Securing America Act (RISAA) in April 2024, ODNI transparency reports recorded <b>5,518</b> FBI U.S. person queries in 2024 and <b>7,413</b> in 2025. Subsequent oversight disclosures noted that an FBI "advanced filter function" had run uncounted queries prior to early 2025 that were excluded from published totals.</li>
                     </ul>
                 </div>
 
                 <div class="dossier-subsection">
-                    <h3>IV. Secret FISA Court Rubber-Stamping &amp; Statutory Expansion</h3>
-                    <p>Unlike traditional criminal wiretap warrants reviewed by adversarial courts, Section 702 certifications and minimization procedures are approved in secret, <i>ex parte</i> proceedings before the <b>Foreign Intelligence Surveillance Court (FISC)</b>. Historically, the FISC approved over <b>99%</b> of government surveillance applications without opposing defense counsel present to contest executive branch representations. Even when the court uncovered systemic noncompliance&mdash;such as improper querying of domestic citizens or unauthorized retention of Upstream data&mdash;it repeatedly reauthorized certifications while relying on agency self-reporting.</p>
-                    <p>Rather than closing the backdoor search loophole, Congress enacted the <a href="#dossier/fisa-702-reauthorization">FISA Section 702 reauthorization</a> under RISAA on April 20, 2024, rejecting bipartisan warrant amendments while dramatically expanding the statutory definition of an "electronic communication service provider" (ECSP). That expansion empowers the government to compel commercial landlords, data centers, IT vendors, and ordinary businesses with access to communications equipment to assist in surveillance collection. By mid-2026, renewed legislative deadlines collided with executive turbulence during the <a href="#dossier/fisa-702-crisis-2026">2026 FISA 702 intelligence leadership crisis</a>, exposing how deeply entrenched bulk surveillance powers remain across administrations.</p>
+                    <h3>IV. FISC Review and Statutory Extensions</h3>
+                    <p>Section 702 annual certifications are reviewed in closed, <i>ex parte</i> sessions by the Foreign Intelligence Surveillance Court, where defense counsel are absent and government applications have historically been approved in over <b>99%</b> of filings. Even when agencies self-reported widespread querying violations, the court continued to renew certifications subject to internal compliance pledges.</p>
+                    <p>On April 20, 2024, Congress enacted the <a href="#dossier/fisa-702-reauthorization">FISA Section 702 reauthorization</a> under RISAA, rejecting amendments requiring a warrant for domestic queries and widening the statutory definition of "electronic communication service provider" to cover commercial landlords, data centers, and service vendors with access to communications hardware. By mid-2026, renewal deadlines intersected with executive turnover during the <a href="#dossier/fisa-702-crisis-2026">2026 FISA 702 leadership crisis</a>.</p>
                 </div>
             </section>
 
-            <!-- Narrative context section linking to broader surveillance grid dossiers -->
             <section class="u-mt-3">
                 <h2 class="section-title">Narrative Context</h2>
-                <p>PRISM and Upstream demonstrate that mass domestic surveillance does not require repealing the Fourth Amendment on paper; it only requires reclassifying global communications networks as foreign intelligence terrain. By pairing compelled corporate data pipelines at major technology firms with physical fiber-optic taps across telecommunications backbones, the U.S. intelligence apparatus constructed a real-time dragnet that captures domestic traffic alongside foreign targets. Secret FISC approvals and state-secrets litigation barriers shield this architecture from meaningful judicial accountability, normalizing warrantless querying of citizens inside databases purportedly built for overseas threats.</p>
-                <p>Within the broader technocratic surveillance ecosystem, raw Section 702 collection serves as an upstream feeder for specialized analytical and offensive platforms. Private contractors such as <a href="#dossier/palantir">Palantir Technologies</a> provide the relational graph software used across Five Eyes agencies to fuse intercepted communications with commercial broker records, while offensive cyber capabilities documented in the CIA's <a href="#dossier/vault-7">Vault 7 disclosures</a> and commercial endpoint exploits like <a href="#dossier/pegasus-spyware">Pegasus spyware</a> fill gaps left by encrypted channels. Combined with legislative expansions under the <a href="#dossier/fisa-702-reauthorization">2024 Section 702 reauthorization</a> and ongoing political battles highlighted in the <a href="#dossier/fisa-702-crisis-2026">2026 Section 702 crisis</a>, PRISM and Upstream remain the foundational collection engine of the modern surveillance state.</p>
+                <p>Civil liberties organizations and legal scholars point to PRISM and Upstream as evidence that statutory foreign-intelligence powers are routinely used to conduct warrantless domestic searches. By combining compelled corporate data transfers with physical fiber-optic collection, intelligence agencies bypassed traditional individualized warrant standards while invoking state secrets to block judicial review in public courts.</p>
+                <p>Within broader surveillance procurement, Section 702 intercepts feed downstream analytical platforms such as <a href="#dossier/palantir">Palantir Technologies</a>, which correlate communications data with commercial broker files across Five Eyes agencies. Where end-to-end encryption limits passive backbone interception, intelligence agencies turn to endpoint exploits documented in the CIA <a href="#dossier/vault-7">Vault 7 disclosures</a> or commercial spyware vendors such as <a href="#dossier/pegasus-spyware">Pegasus spyware</a>, extending the collection reach of <a href="#dossier/fisa-702-reauthorization">Section 702</a>.</p>
             </section>
 
-            <!-- Sources list citing primary institutional, judicial, and investigative documentation -->
             <section id="sources" class="dossier-sources u-mt-3">
                 <h2 class="section-title">Sources</h2>
                 <div class="source-item">
