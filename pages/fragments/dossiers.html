@@ -1,45 +1,41 @@
 <main class="dashboard-section u-mt-3">
     <header class="archive-page-header">
-        <span class="archive-kicker">Catalog Index</span>
-        <h1>Research Database Overview</h1>
-        <p>Browse the archive by title, category, or starting letter. Each record links to a source-traceable dossier page.</p>
+        <h1>Research Database</h1>
+        <p>Browse all indexed records by title, research domain, jurisdiction, or starting letter. Each entry links to a source-traceable dossier.</p>
     </header>
 
     <section class="content-card">
-        <h2 class="section-title">Archive Status</h2>
-        <p>The Great Awakening Research Project maintains a documented database of geopolitical developments, institutional records, and public-source research trails.</p>
-
-        <div class="legend-section u-border-top u-mt-3">
-            <h2 class="section-title">Research Inventory</h2>
-
-            <div id="alphabet-bar" class="alphabet-bar u-mb-1">
-                <button class="alphabet-btn active" data-letter="ALL">ALL</button>
-                <!-- Dynamically populated by DossierManager -->
+        <div class="legend-section">
+            <div id="alphabet-bar" class="alphabet-bar u-mb-1" aria-label="Filter by starting letter">
+                <button type="button" class="alphabet-btn active" data-letter="ALL">ALL</button>
             </div>
 
             <div class="legend-filter-row u-mb-2">
-                <select id="category-filter" class="category-filter-select">
+                <select id="category-filter" class="category-filter-select" aria-label="Filter by category">
                     <option value="ALL">All Categories</option>
-                    <!-- Dynamically populated by DossierManager -->
                 </select>
 
-                <select id="place-filter" class="category-filter-select">
-                    <option value="ALL">All Places</option>
-                    <!-- Dynamically populated by DossierManager -->
+                <select id="place-filter" class="category-filter-select" aria-label="Filter by jurisdiction">
+                    <option value="ALL">All Jurisdictions</option>
                 </select>
 
-                <select id="sort-filter" class="category-filter-select">
+                <select id="sort-filter" class="category-filter-select" aria-label="Sort dossiers">
                     <option value="title">Sort: Title (A-Z)</option>
-                    <option value="place">Sort: Place (A-Z)</option>
+                    <option value="recent">Sort: Recently Updated</option>
+                    <option value="place">Sort: Jurisdiction (A-Z)</option>
                 </select>
 
                 <input type="text" id="legend-search" placeholder="Filter inventory..."
-                       class="search-input u-max-w-400 u-font-serif">
+                       aria-label="Filter inventory"
+                       class="search-input u-max-w-400">
             </div>
 
-            <div id="dossier-legend-container">
-                <!-- Dynamically populated by DossierManager -->
+            <div class="legend-toolbar-meta u-mb-2">
+                <span id="legend-count" class="results-count">Loading records...</span>
+                <button type="button" id="legend-reset" class="btn-action" hidden>Reset filters</button>
             </div>
+
+            <div id="dossier-legend-container"></div>
         </div>
     </section>
 </main>

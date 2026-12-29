@@ -5,65 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dossier Database | The Great Awakening</title>
     <link rel="stylesheet" href="../css/style.css">
-    <!-- Google Fonts: Serif for titles, Sans-serif for body -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Dossier Legend Search Logic will be loaded at the end -->
 </head>
 <body>
     <header class="site-header">
-        <nav class="nav-container u-justify-center">
+        <nav class="nav-container" aria-label="Primary navigation">
+            <a href="../index.html#home" class="header-brand">The Great Awakening</a>
             <ul class="header-links">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="dossiers.html">Dossiers</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="../index.html#home">Home</a></li>
+                <li><a href="../index.html#dossiers" class="active">Dossiers</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="dashboard-section u-mt-3">
-        <h1 class="u-font-serif u-text-center u-mb-2">Research Database Overview</h1>
-        
-        <section class="content-card">
-            <h2 class="section-title">Database Status</h2>
-            <p>The Great Awakening Research Project maintains a strictly documented database of geopolitical developments. This page serves as a live overview of our research metrics. All categorized sources are cross-referenced with primary documents, official government records, and declassified archives.</p>
-            
-            <div class="legend-section u-border-top u-mt-3">
-                <h2 class="section-title">Research Inventory (Legend)</h2>
-                
-                <div class="legend-search-box u-mb-2">
-                    <input type="text" id="legend-search" placeholder="Filter inventory..." 
-                           class="u-max-w-400 u-font-serif">
-                </div>
+        <header class="archive-page-header">
+            <h1>Research Database</h1>
+            <p>Procedurally indexed catalog of all dossiers in the archive.</p>
+        </header>
 
-                <div id="dossier-legend" class="legend-list u-flex-column u-gap-8 u-font-small">
-                    <!-- Dynamically populated from dossiers-data.json -->
-                </div>
-                </div>
-            </div>
+        <section class="content-card">
+            <div id="dossier-legend" class="legend-list u-flex-column u-gap-8"></div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 The Great Awakening Research Project. Archive status: Synchronized.</p>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Great Awakening Research Archive.</p>
+            </div>
+        </div>
     </footer>
+
     <script src="../js/dossier-manager.js"></script>
-    <script src="../js/search.js"></script>
-    <script src="../js/legend-search.js"></script>
     <script>
-        /**
-         * Dynamically populates the dossier list on load from the JSON database via DossierManager.
-         * Sorts all dossier entries alphabetically to maintain clean index ordering.
-         */
         document.addEventListener('DOMContentLoaded', async () => {
             const legendContainer = document.getElementById('dossier-legend');
             if (legendContainer && typeof DossierManager !== 'undefined') {
                 const data = await DossierManager.loadData();
-                const sortedData = [...data].sort((a, b) => a.title.localeCompare(b.title));
-                legendContainer.innerHTML = sortedData.map(item => `
-                    <a href="dossiers/${item.id}.html" class="legend-item">${item.title}</a>
+                const sorted = [...data].sort((a, b) => a.title.localeCompare(b.title));
+                legendContainer.innerHTML = sorted.map((item) => `
+                    <a href="dossiers/${item.id}.html" class="legend-link">${item.title}</a>
                 `).join('');
             }
         });

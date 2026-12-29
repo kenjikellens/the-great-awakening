@@ -1,11 +1,10 @@
-<div class="home-viewport archive-home" id="home-viewport" data-static-archive="true">
-    <section class="home-layer hero-layer archive-frontdesk" id="hero-layer">
-        <div class="hero-map-overlay"></div>
+<div class="home-viewport archive-home" id="home-viewport">
+    <section class="archive-frontdesk" id="hero-layer">
+        <div class="hero-map-overlay" aria-hidden="true"></div>
         <div class="hero-main-container">
             <div class="hero-content">
-                <span class="archive-kicker">Independent Research Archive</span>
                 <h1>The Great Awakening</h1>
-                <p>A curated public-record index for institutional reports, declassified files, geopolitical dossiers, and source-traceable research notes.</p>
+                <p>An independent public-record archive indexing declassified intelligence files, institutional reports, and source-traceable research dossiers.</p>
             </div>
 
             <div class="hero-search-wrapper">
@@ -14,7 +13,7 @@
                     type="text"
                     id="dossier-search"
                     class="search-input-pill"
-                    placeholder="Search for dossiers (e.g. Agenda 2030, WEF)..."
+                    placeholder="Search dossiers, institutions, or topics..."
                     autocomplete="off"
                     aria-autocomplete="list"
                     aria-expanded="false"
@@ -22,30 +21,23 @@
                 >
                 <div id="home-search-suggestions" class="search-suggestions" hidden></div>
             </div>
-        </div>
 
-        <a class="scroll-indicator archive-jump-link" id="home-scroll-trigger" href="#home/1">
-            <span class="scroll-text">View All Articles</span>
-            <div class="scroll-arrow">
-                <svg id="indicator-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
-                </svg>
+            <div class="archive-summary-bar">
+                <span id="home-archive-count" class="archive-count-label">Loading archive index...</span>
+                <a href="#dossiers" class="btn-action">Browse Full Catalog <span class="icon-inline icon-right" aria-hidden="true"></span></a>
             </div>
-        </a>
+
+            <div id="home-category-links" class="category-chip-strip" aria-label="Top research domains"></div>
+        </div>
     </section>
 
-    <!-- 
-        Featured Records Layer
-        Renders a dynamically populated grid preview of high-priority index dossiers.
-    -->
-    <section class="home-layer dashboard-layer archive-preview-layer" id="dashboard-layer">
+    <section class="archive-preview-layer" id="dashboard-layer">
         <main class="dashboard-section" id="dashboard-section">
-            <div class="dashboard-back-strip">
-                <span>Featured Articles</span>
+            <div class="section-header-row">
+                <h2 class="section-title">Recent &amp; Featured Dossiers</h2>
+                <a href="#dossiers" class="section-header-link">View all dossiers</a>
             </div>
-            <div id="home-dossier-list" class="dossier-list">
-                <!-- Dynamically populated by DossierManager -->
-            </div>
+            <div id="home-dossier-list" class="dossier-list"></div>
         </main>
     </section>
 </div>

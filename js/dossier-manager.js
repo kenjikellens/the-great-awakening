@@ -1,576 +1,834 @@
 /**
- * Dossier Manager: Handles data fetching, rendering, and advanced search.
+ * Procedural Dossier Management System (OOP).
+ * Discovers dossiers from API, directory autoindex, or static JSON fallback.
  */
-const DossierManager = (function () {
-    let dossiersData = null;
-    let currentCategoryPage = 0;
-
-    /**
-     * Detects the optimal number of grid columns for the mega-menu based on active viewport width breakpoints.
-     * Affects the navigation layout configuration during dynamic resizing events.
-     */
-    function getColumnsPerPage() {
-        const width = window.innerWidth;
-        if (width >= 1200) return 4;
-        if (width >= 768) return 3;
-        if (width >= 480) return 2;
-        return 1;
-    }
-
-    /**
-     * Shifts the carousel page and re-renders.
-     */
-    function moveMegaMenu(direction) {
-        currentCategoryPage += direction;
-        renderMegaMenu();
-    }
-    /**
-     * Asynchronously loads the dossiers data from data/dossiers-data.json.
-     * Detects context route to adjust relative pathing for subdirectories.
-     * Caches the loaded data in a local closure variable to optimize subsequent requests.
-     * @returns {Promise<Array>} A promise that resolves to the array of dossier objects.
-     */
-    async function loadData() {
-        if (dossiersData) return dossiersData;
-        
-        try {
-            let path = 'data/dossiers-data.json';
-            // Adjust relative path if the application is running from within a subdirectory (e.g. pages/)
-            if (window.location.pathname.includes('/pages/') || window.location.pathname.endsWith('dossiers.html')) {
-                path = '../data/dossiers-data.json';
-            }
-            const response = await fetch(path);
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            dossiersData = await response.json();
-            console.log('Dossier data loaded successfully:', dossiersData.length, 'items found.');
-        } catch (error) {
-            console.error('Failed to load dossiers-data.json:', error);
-            dossiersData = [];
-        }
-        return dossiersData;
-    }
-
-    /**
-     * Normalizes a search query so matching stays consistent across views.
-     */
-    function normalizeSearchText(value) {
-        return String(value || '')
-            .normalize('NFKD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g, ' ');
-    }
-
-    /**
-     * Gives each dossier a simple relevance score for the current query.
-     */
-    function scoreSearchMatch(item, query) {
-        const title = normalizeSearchText(item.title);
-        const summary = normalizeSearchText(item.summary);
-        const keywords = Array.isArray(item.keywords)
-            ? item.keywords.map(normalizeSearchText).filter(Boolean)
-            : [];
-
-        let score = 0;
-
-        if (title === query) score += 100;
-        else if (title.startsWith(query)) score += 80;
-        else if (title.includes(query)) score += 60;
-
-        if (summary.includes(query)) score += 25;
-
-        keywords.forEach((keyword) => {
-            if (keyword === query) score += 50;
-            else if (keyword.startsWith(query)) score += 40;
-            else if (keyword.includes(query)) score += 20;
-        });
-
-        return score;
-    }
-
-    /**
-     * Shared search helper used by suggestions and results rendering.
-     */
-    async function searchDossiers(query, options = {}) {
-        const data = await loadData();
-        const normalizedQuery = normalizeSearchText(query);
-        const includeEmpty = options.includeEmpty === true;
-        const limit = typeof options.limit === 'number' ? options.limit : null;
-
-        if (!normalizedQuery) {
-            const emptyResult = includeEmpty ? [...data] : [];
-            return limit ? emptyResult.slice(0, limit) : emptyResult;
+(function () {
+    // Represents a normalized dossier metadata entry.
+    class DossierRecord {
+        constructor(raw = {}) {
+            this.id = String(raw.id || '').trim();
+            this.title = String(raw.title || this.id).trim();
+            this.summary = String(raw.summary || '').trim();
+            this.category = String(raw.category || 'Archive Record').trim();
+            this.place = Array.isArray(raw.place) && raw.place.length ? raw.place : ['Global'];
+            this.keywords = Array.isArray(raw.keywords) ? raw.keywords : [];
+            this.dateCreated = String(raw.dateCreated || '').trim();
+            this.lastModified = String(raw.lastModified || this.dateCreated || '').trim();
+            this.critical_angle = String(raw.critical_angle || '').trim();
         }
 
-        const rankedResults = data
-            .map((item, index) => ({
-                item,
-                score: scoreSearchMatch(item, normalizedQuery),
-                index
-            }))
-            .filter((entry) => entry.score > 0)
-            .sort((a, b) => (
-                b.score - a.score
-                || a.item.title.localeCompare(b.item.title)
-                || a.index - b.index
-            ))
-            .map((entry) => entry.item);
+        // Checks whether this dossier matches the selected place filter.
+        matchesPlace(placeName) {
+            if (!placeName || placeName === 'ALL') return true;
+            return this.place.includes(placeName) || this.place.includes('Global');
+        }
 
-        return limit ? rankedResults.slice(0, limit) : rankedResults;
-    }
-
-    /**
-     * Renders the simplified dossier list for the Home view.
-     */
-    async function renderHomeList() {
-        const data = await loadData();
-        const container = document.getElementById('home-dossier-list');
-        if (!container) return;
-
-        // Update container to use grid layout
-        container.className = 'card-grid';
-
-        const previewItems = data.slice(0, 12);
-
-        container.innerHTML = previewItems.map(item => `
-            <div class="info-card" data-id="${item.id}">
-                <span class="archive-card-category">${item.category || 'Archive Record'}</span>
-                <h3>${item.title}</h3>
-                <p>${item.summary}</p>
-                <a href="#dossier/${item.id}" class="btn-action card-link">View Dossier <span class="icon-inline icon-right"></span></a>
-            </div>
-        `).join('');
-    }
-
-    /**
-     * Toggles a 'No results found' element inside the specified container.
-     * Hides the inner table when showing the message, and restores it when removed.
-     * @param {boolean} show Whether to display the "no results" state.
-     * @param {string} containerId The ID of the container element.
-     */
-    function toggleNoResults(show, containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        let noResultsEl = document.getElementById(containerId + '-no-results');
-
-        if (show) {
-            if (!noResultsEl) {
-                noResultsEl = document.createElement('div');
-                noResultsEl.id = containerId + '-no-results';
-                noResultsEl.className = 'no-results-msg u-mt-2 u-mb-2';
-                noResultsEl.innerHTML = `
-                    <div class="content-card u-text-center">
-                        <p class="u-text-muted">No records matching the current filters were found.</p>
-                    </div>
-                `;
-                container.appendChild(noResultsEl);
-            }
-            const table = container.querySelector('table');
-            if (table) table.classList.add('hidden');
-        } else {
-            if (noResultsEl) {
-                noResultsEl.remove();
-            }
-            const table = container.querySelector('table');
-            if (table) table.classList.remove('hidden');
+        // Returns the uppercase initial character for A-Z indexing.
+        getFirstLetter() {
+            return this.title.charAt(0).toUpperCase();
         }
     }
 
-    /**
-     * Populates the place filter dropdown with unique, sorted place strings from the data.
-     * @param {Array} data The full list of dossier objects.
-     */
-    function populatePlaceFilter(data) {
-        const select = document.getElementById('place-filter');
-        if (!select) return;
+    // Parses standalone dossier HTML files in the browser via DOMParser.
+    class DossierParser {
+        // Extracts a DossierRecord from raw HTML markup and slug.
+        parseHtml(html, slug, fallbackDate = '') {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const getMeta = (name) => {
+                const el = doc.querySelector(`meta[name="${name}"]`);
+                return el ? (el.getAttribute('content') || '').trim() : '';
+            };
 
-        const places = [...new Set(data.flatMap(item => item.place || []))].sort();
-        select.innerHTML = `<option value="ALL">All Places</option>` +
-            places.map(p => `<option value="${p}">${p}</option>`).join('');
-    }
+            const h1 = doc.querySelector('h1');
+            const titleTag = doc.querySelector('title');
+            const title = getMeta('dossier:title')
+                || (h1 ? h1.textContent.trim() : '')
+                || (titleTag ? titleTag.textContent.replace(/\s*\|\s*Research Dossier\s*$/i, '').trim() : '')
+                || slug;
 
-    /**
-     * Renders the categorized dossier index for the Dossiers view (Legend).
-     * Populates alphabet bar, category dropdown, and place dropdown.
-     * Supports title and place sorting alphabetically.
-     * Restores selections and applies active filters immediately.
-     */
-    async function renderDossiersIndex() {
-        const data = await loadData();
-        const container = document.getElementById('dossier-legend-container');
-        if (!container) return;
+            const headerP = doc.querySelector('.dossier-header p');
+            const firstP = doc.querySelector('main p');
+            const fallbackSummary = headerP ? headerP.textContent.trim() : (firstP ? firstP.textContent.trim() : title);
+            const summary = getMeta('dossier:summary') || fallbackSummary;
 
-        // Save current selections to preserve state
-        const categorySelect = document.getElementById('category-filter');
-        const activeCategory = categorySelect ? categorySelect.value : 'ALL';
-
-        const placeSelect = document.getElementById('place-filter');
-        const activePlace = placeSelect ? placeSelect.value : 'ALL';
-
-        const activeLetterBtn = document.querySelector('.alphabet-btn.active');
-        const activeLetter = activeLetterBtn ? activeLetterBtn.dataset.letter : 'ALL';
-
-        const searchInput = document.getElementById('legend-search');
-        const searchQuery = searchInput ? searchInput.value : '';
-
-        const sortSelect = document.getElementById('sort-filter');
-        const activeSort = sortSelect ? sortSelect.value : 'title';
-
-        // Sort data based on selected sort criteria (with sub-sorting by title)
-        const sortedData = [...data].sort((a, b) => {
-            if (activeSort === 'place') {
-                const placeA = (a.place || []).join(', ');
-                const placeB = (b.place || []).join(', ');
-                const cmp = placeA.localeCompare(placeB);
-                if (cmp !== 0) return cmp;
+            let category = getMeta('dossier:category');
+            if (!category) {
+                const rows = doc.querySelectorAll('.infobox-table tr');
+                rows.forEach((row) => {
+                    const th = row.querySelector('th');
+                    const td = row.querySelector('td');
+                    if (th && td && /category|domain|sector/i.test(th.textContent)) {
+                        category = td.textContent.trim();
+                    }
+                });
             }
-            return a.title.localeCompare(b.title);
-        });
 
-        // Group by starting letter of title
-        const alphabetGroups = sortedData.reduce((acc, item) => {
-            const letter = item.title.charAt(0).toUpperCase();
-            if (!acc[letter]) acc[letter] = [];
-            acc[letter].push(item);
-            return acc;
-        }, {});
+            const placeMeta = getMeta('dossier:place');
+            const place = placeMeta
+                ? placeMeta.split(',').map((s) => s.trim()).filter(Boolean)
+                : ['Global'];
 
-        const sortedLetters = Object.keys(alphabetGroups).sort();
+            const keywordsMeta = getMeta('dossier:keywords');
+            const keywords = keywordsMeta
+                ? keywordsMeta.split(',').map((s) => s.trim()).filter(Boolean)
+                : title.split(/[\s:()\-–—,/]+/).filter((w) => w.length > 3);
 
-        // Populate controls
-        populateAlphabetBar(sortedLetters);
-        populateCategoryFilter(sortedData);
-        populatePlaceFilter(sortedData);
+            const today = new Date().toISOString().slice(0, 10);
+            const dateCreated = getMeta('dossier:dateCreated') || fallbackDate || today;
+            const lastModified = getMeta('dossier:lastModified') || fallbackDate || dateCreated;
+            const critical_angle = getMeta('dossier:critical-angle') || '';
 
-        // Render the index table
-        container.innerHTML = `
-            <table class="legend-table">
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Category</th>
-                        <th>Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${sortedData.map(item => `
-                        <tr class="legend-item" data-id="${item.id}" data-category="${item.category}" data-place="${(item.place || []).join(',')}">
-                            <td><a href="#dossier/${item.id}" class="legend-link">${item.title}</a></td>
-                            <td><span class="legend-category">${item.category || 'Uncategorized'}</span></td>
-                            <td class="legend-desc">${item.summary}</td>
-                        </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
-
-        // Restore active states and input values
-        if (categorySelect) categorySelect.value = activeCategory;
-        if (placeSelect) placeSelect.value = activePlace;
-        if (searchInput) searchInput.value = searchQuery;
-        if (sortSelect) sortSelect.value = activeSort;
-
-        const bar = document.getElementById('alphabet-bar');
-        if (bar) {
-            bar.querySelectorAll('.alphabet-btn').forEach(btn => {
-                const isMatch = btn.dataset.letter === activeLetter;
-                btn.classList.toggle('active', isMatch);
+            return new DossierRecord({
+                id: slug,
+                title,
+                summary,
+                category: category || 'Archive Record',
+                place,
+                keywords,
+                dateCreated,
+                lastModified,
+                critical_angle
             });
         }
-
-        // Apply filters to newly rendered list
-        applyDossierFilters();
-
-        // Attach event listeners (safely guarded against duplicates)
-        attachFilterListeners();
     }
 
-    /**
-     * Populates the alphabet bar with A-Z buttons, marking letters with data as active.
-     * @param {Array} availableLetters List of starting letters that have corresponding data.
-     */
-    function populateAlphabetBar(availableLetters) {
-        const bar = document.getElementById('alphabet-bar');
-        if (!bar) return;
+    // Discovers dossiers via live server API endpoint (/api/dossiers).
+    class ApiDiscoveryStrategy {
+        constructor(basePrefix) {
+            this.endpoint = `${basePrefix}api/dossiers`;
+        }
 
-        const allLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-        bar.innerHTML = `<button class="alphabet-btn active" data-letter="ALL">ALL</button>` +
-            allLetters.map(letter => {
-                const hasData = availableLetters.includes(letter);
-                return `<button class="alphabet-btn${hasData ? '' : ' disabled'}" data-letter="${letter}">${letter}</button>`;
-            }).join('');
+        // Attempts to fetch live folder-scanned records from Node server.
+        async load() {
+            const response = await fetch(this.endpoint, { cache: 'no-cache' });
+            if (!response.ok) throw new Error(`API unavailable (${response.status})`);
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.includes('application/json')) throw new Error('Non-JSON API response');
+            const items = await response.json();
+            return Array.isArray(items) ? items.map((item) => new DossierRecord(item)) : [];
+        }
     }
 
-    /**
-     * Populates the category dropdown with unique categories from the data.
-     * @param {Array} data The full list of dossier objects.
-     */
-    function populateCategoryFilter(data) {
-        const select = document.getElementById('category-filter');
-        if (!select) return;
+    // Combines dossiers-data.json with runtime directory-listing auto-discovery.
+    class DirectoryListingStrategy {
+        constructor(basePrefix, parser) {
+            this.jsonPath = `${basePrefix}data/dossiers-data.json`;
+            this.folderPath = `${basePrefix}pages/dossiers/`;
+            this.parser = parser;
+        }
 
-        const categories = [...new Set(data.map(item => item.category))].sort();
-        select.innerHTML = `<option value="ALL">All Categories</option>` +
-            categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
-    }
-
-    /**
-     * Attaches click/change/input listeners to the alphabet bar, category filter, place filter, sort select, and search input.
-     * Guarantees event listeners are only bound once per element using data markers.
-     */
-    function attachFilterListeners() {
-        const bar = document.getElementById('alphabet-bar');
-        const categorySelect = document.getElementById('category-filter');
-        const placeSelect = document.getElementById('place-filter');
-        const sortSelect = document.getElementById('sort-filter');
-        const searchInput = document.getElementById('legend-search');
-
-        if (bar && !bar.dataset.listenerAttached) {
-            bar.dataset.listenerAttached = 'true';
-            bar.addEventListener('click', (e) => {
-                const btn = e.target.closest('.alphabet-btn');
-                if (!btn || btn.classList.contains('disabled')) return;
-
-                // Toggle active state
-                bar.querySelectorAll('.alphabet-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                applyDossierFilters();
+        // Extracts .html dossier slugs from an autoindex HTML listing.
+        parseDirectoryHtml(html) {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const slugs = new Set();
+            doc.querySelectorAll('a[href]').forEach((a) => {
+                const href = a.getAttribute('href') || '';
+                const clean = href.split('?')[0].split('#')[0];
+                const match = clean.match(/(?:^|\/)([a-z0-9-]+)\.html$/i);
+                if (match) slugs.add(match[1]);
             });
+            return [...slugs];
         }
 
-        if (categorySelect && !categorySelect.dataset.listenerAttached) {
-            categorySelect.dataset.listenerAttached = 'true';
-            categorySelect.addEventListener('change', () => applyDossierFilters());
-        }
+        // Loads JSON baseline and merges any newly dropped dossier HTML files.
+        async load() {
+            let baseRecords = [];
+            try {
+                const jsonRes = await fetch(this.jsonPath, { cache: 'no-cache' });
+                if (jsonRes.ok) {
+                    const data = await jsonRes.json();
+                    if (Array.isArray(data)) baseRecords = data.map((item) => new DossierRecord(item));
+                }
+            } catch {
+                baseRecords = [];
+            }
 
-        if (placeSelect && !placeSelect.dataset.listenerAttached) {
-            placeSelect.dataset.listenerAttached = 'true';
-            placeSelect.addEventListener('change', () => applyDossierFilters());
-        }
+            const existingIds = new Set(baseRecords.map((r) => r.id));
 
-        if (sortSelect && !sortSelect.dataset.listenerAttached) {
-            sortSelect.dataset.listenerAttached = 'true';
-            sortSelect.addEventListener('change', () => renderDossiersIndex());
-        }
+            try {
+                const dirRes = await fetch(this.folderPath, { cache: 'no-cache' });
+                const ct = dirRes.headers.get('content-type') || '';
+                if (dirRes.ok && ct.includes('text/html')) {
+                    const dirHtml = await dirRes.text();
+                    const discoveredSlugs = this.parseDirectoryHtml(dirHtml)
+                        .filter((slug) => !existingIds.has(slug));
 
-        if (searchInput && !searchInput.dataset.listenerAttached) {
-            searchInput.dataset.listenerAttached = 'true';
-            searchInput.addEventListener('input', () => applyDossierFilters());
+                    const extraRecords = await Promise.all(discoveredSlugs.map(async (slug) => {
+                        try {
+                            const fileRes = await fetch(`${this.folderPath}${slug}.html`, { cache: 'no-cache' });
+                            if (!fileRes.ok) return null;
+                            const lastModHeader = fileRes.headers.get('last-modified');
+                            const fallbackDate = lastModHeader
+                                ? new Date(lastModHeader).toISOString().slice(0, 10)
+                                : '';
+                            return this.parser.parseHtml(await fileRes.text(), slug, fallbackDate);
+                        } catch {
+                            return null;
+                        }
+                    }));
+
+                    baseRecords.push(...extraRecords.filter(Boolean));
+                }
+            } catch {
+                // Directory listing disabled on static host; JSON baseline still serves all synced dossiers.
+            }
+
+            return baseRecords;
         }
     }
 
-    /**
-     * Applies combined filtering (letter + category + place + text search) to the dossier legend items.
-     * Uses scoreSearchMatch score ranking logic to maintain consistent query matching accuracy.
-     */
-    function applyDossierFilters() {
-        const activeLetterBtn = document.querySelector('.alphabet-btn.active');
-        const activeLetter = activeLetterBtn ? activeLetterBtn.dataset.letter : 'ALL';
-        const categorySelect = document.getElementById('category-filter');
-        const activeCategory = categorySelect ? categorySelect.value : 'ALL';
-        const placeSelect = document.getElementById('place-filter');
-        const activePlace = placeSelect ? placeSelect.value : 'ALL';
-        const searchInput = document.getElementById('legend-search');
-        const searchQuery = normalizeSearchText(searchInput ? searchInput.value : '');
+    // Manages cached dossier records and discovery fallback strategies.
+    class DossierRepository {
+        constructor() {
+            this.cache = null;
+            this.parser = new DossierParser();
+        }
 
-        const items = document.querySelectorAll('.legend-item');
-        let visibleCount = 0;
-
-        items.forEach(item => {
-            const id = item.dataset.id;
-            const category = item.dataset.category || '';
-            const places = item.dataset.place ? item.dataset.place.split(',') : [];
-            const titleElement = item.querySelector('.legend-link');
-            const title = titleElement ? titleElement.textContent.trim() : '';
-            const firstLetter = title.charAt(0).toUpperCase();
-
-            let show = true;
-
-            // Letter filter
-            if (activeLetter !== 'ALL' && firstLetter !== activeLetter) {
-                show = false;
+        // Resolves relative path prefix when running inside /pages/.
+        getBasePrefix() {
+            const path = window.location.pathname;
+            if (path.includes('/pages/') || path.endsWith('dossiers.html')) {
+                return '../';
             }
+            return '';
+        }
 
-            // Category filter
-            if (activeCategory !== 'ALL' && category !== activeCategory) {
-                show = false;
-            }
+        // Loads and caches all discovered dossier records, sorted newest first.
+        async loadAll() {
+            if (this.cache) return this.cache;
+            const prefix = this.getBasePrefix();
+            const strategies = [
+                new ApiDiscoveryStrategy(prefix),
+                new DirectoryListingStrategy(prefix, this.parser)
+            ];
 
-            // Place filter
-            if (activePlace !== 'ALL' && !places.includes(activePlace) && !places.includes('Global')) {
-                show = false;
-            }
-
-            // Text search filter (using advanced search score if dossier cache exists)
-            if (show && searchQuery) {
-                const dossier = dossiersData ? dossiersData.find(d => d.id === id) : null;
-                if (dossier) {
-                    show = scoreSearchMatch(dossier, searchQuery) > 0;
-                } else {
-                    show = normalizeSearchText(title).includes(searchQuery);
+            for (const strategy of strategies) {
+                try {
+                    const records = await strategy.load();
+                    if (records.length > 0) {
+                        this.cache = records.sort((a, b) => (
+                            b.lastModified.localeCompare(a.lastModified)
+                            || a.title.localeCompare(b.title)
+                        ));
+                        return this.cache;
+                    }
+                } catch {
+                    // Fall through to next discovery strategy.
                 }
             }
 
-            item.classList.toggle('hidden', !show);
-            if (show) visibleCount++;
-        });
+            this.cache = [];
+            return this.cache;
+        }
 
-        toggleNoResults(visibleCount === 0, 'dossier-legend-container');
-    }
+        // Returns a single dossier record by slug ID.
+        getById(id) {
+            return (this.cache || []).find((item) => item.id === id) || null;
+        }
 
-    /**
-     * Renders the header mega-menu from JSON data.
-     */
-    async function renderMegaMenu() {
-        const data = await loadData();
-        const container = document.getElementById('mega-menu-dynamic-content');
-        if (!container) return;
+        // Returns related dossiers sharing the same category.
+        getRelated(id, limit = 3) {
+            const current = this.getById(id);
+            if (!current || !this.cache) return [];
+            return this.cache
+                .filter((item) => item.id !== id && item.category === current.category)
+                .slice(0, limit);
+        }
 
-        // Flatten and sort A-Z alphabetically
-        const sortedData = [...data].sort((a, b) => a.title.localeCompare(b.title));
-        
-        const columns = getColumnsPerPage();
-        const itemsPerPage = columns * 6; // User constraint: max 6 items per column
-        const totalPages = Math.ceil(sortedData.length / itemsPerPage);
-
-        // Clamp index
-        if (currentCategoryPage >= totalPages) currentCategoryPage = Math.max(0, totalPages - 1);
-        if (currentCategoryPage < 0) currentCategoryPage = 0;
-
-        const startIdx = currentCategoryPage * itemsPerPage;
-        const pageItems = sortedData.slice(startIdx, startIdx + itemsPerPage);
-
-        const itemsHtml = pageItems.map(item => `
-            <div class="mega-menu-item-link">
-                <a href="#dossier/${item.id}">${item.title}</a>
-            </div>
-        `).join('');
-
-        const leftArrow = totalPages > 1 ? `
-            <button class="mega-menu-nav prev ${currentCategoryPage === 0 ? 'disabled' : ''}" 
-                    onclick="event.stopPropagation(); DossierManager.moveMegaMenu(-1)" 
-                    ${currentCategoryPage === 0 ? 'disabled' : ''}>
-                <span class="icon-left"></span>
-            </button>` : '';
-
-        const rightArrow = totalPages > 1 ? `
-            <button class="mega-menu-nav next ${currentCategoryPage === totalPages - 1 ? 'disabled' : ''}" 
-                    onclick="event.stopPropagation(); DossierManager.moveMegaMenu(1)" 
-                    ${currentCategoryPage === totalPages - 1 ? 'disabled' : ''}>
-                <span class="icon-right"></span>
-            </button>` : '';
-
-        container.innerHTML = `
-            ${leftArrow}
-            <div class="mega-menu-grid columns-${columns}">
-                ${itemsHtml}
-            </div>
-            ${rightArrow}
-            <button onclick="location.hash='#dossiers'" class="btn-action mega-menu-more">See All <span class="icon"></span></button>
-        `;
-    }
-
-    /**
-     * Advanced search: Scans title, summary, and hidden keywords.
-     * Updates either the home cards list or triggers combined legend filtering.
-     * @param {string} query The search query.
-     * @param {string} mode 'home' or 'legend' to determine which UI to update.
-     */
-    async function executeSearch(query, mode = 'home') {
-        const results = await searchDossiers(query, { includeEmpty: true });
-        const resultIds = results.map(r => r.id);
-        
-        if (mode === 'home') {
-            const items = document.querySelectorAll('.dossier-item');
-            items.forEach(el => {
-                const id = el.dataset.id;
-                el.classList.toggle('hidden', !resultIds.includes(id));
-            });
-            toggleNoResults(results.length === 0, 'home-dossier-list');
-        } else {
-            // Unify legend search under the single-source-of-truth combined filters method
-            applyDossierFilters();
+        // Clears the in-memory repository cache.
+        invalidateCache() {
+            this.cache = null;
         }
     }
 
-    /**
-     * Renders a comprehensive Site Index (Sitemap).
-     * Lists static pages and all dossiers grouped by category.
-     */
-    async function renderSitemap() {
-        const data = await loadData();
-        const container = document.getElementById('sitemap-container');
-        if (!container) return;
+    // Ranks and filters dossier records against normalized search queries.
+    class SearchEngine {
+        constructor(repository) {
+            this.repository = repository;
+        }
 
-        // Group dossiers by category
-        const groups = data.reduce((acc, item) => {
-            if (!acc[item.category]) acc[item.category] = [];
-            acc[item.category].push(item);
-            return acc;
-        }, {});
+        // Normalizes text by stripping diacritics and collapsing whitespace.
+        normalize(value) {
+            return String(value || '')
+                .normalize('NFKD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ');
+        }
 
-        const sortedCategories = Object.keys(groups).sort();
+        // Computes a relevance score for a dossier against a normalized query.
+        score(item, query) {
+            const title = this.normalize(item.title);
+            const summary = this.normalize(item.summary);
+            const category = this.normalize(item.category);
+            const places = (item.place || []).map((p) => this.normalize(p));
+            const keywords = (item.keywords || []).map((k) => this.normalize(k)).filter(Boolean);
 
-        // Main Sections
-        const staticSections = `
-            <section class="sitemap-section">
-                <h2 class="sitemap-category-title">Core Sections</h2>
-                <ul class="sitemap-list">
-                    <li><a href="#home">Main Page</a></li>
-                    <li><a href="#dossiers">Dossier Index</a></li>
-                    <li><a href="#about">Editorial Standards</a></li>
-                    <li><a href="#contact">Contact Us</a></li>
-                    <li><a href="#sitemap">Sitemap</a></li>
-                </ul>
-            </section>
-        `;
+            let score = 0;
+            if (title === query) score += 100;
+            else if (title.startsWith(query)) score += 80;
+            else if (title.includes(query)) score += 60;
 
-        // Dossier Sections
-        const dossierSections = sortedCategories.map(cat => {
-            const items = groups[cat].sort((a, b) => a.title.localeCompare(b.title));
-            return `
-                <section class="sitemap-section">
-                    <h2 class="sitemap-category-title">${cat}</h2>
-                    <ul class="sitemap-list sitemap-dossier-list">
-                        ${items.map(item => `
-                            <li><a href="#dossier/${item.id}">${item.title}</a></li>
+            if (category.includes(query)) score += 30;
+            if (summary.includes(query)) score += 25;
+            if (places.some((p) => p.includes(query))) score += 20;
+
+            keywords.forEach((keyword) => {
+                if (keyword === query) score += 50;
+                else if (keyword.startsWith(query)) score += 40;
+                else if (keyword.includes(query)) score += 20;
+            });
+
+            return score;
+        }
+
+        // Searches all repository dossiers and returns ranked matches.
+        async search(query, options = {}) {
+            const data = await this.repository.loadAll();
+            const normalizedQuery = this.normalize(query);
+            const includeEmpty = options.includeEmpty === true;
+            const limit = typeof options.limit === 'number' ? options.limit : null;
+
+            if (!normalizedQuery) {
+                const emptyResult = includeEmpty ? [...data] : [];
+                return limit ? emptyResult.slice(0, limit) : emptyResult;
+            }
+
+            const ranked = data
+                .map((item, index) => ({ item, score: this.score(item, normalizedQuery), index }))
+                .filter((entry) => entry.score > 0)
+                .sort((a, b) => (
+                    b.score - a.score
+                    || a.item.title.localeCompare(b.item.title)
+                    || a.index - b.index
+                ))
+                .map((entry) => entry.item);
+
+            return limit ? ranked.slice(0, limit) : ranked;
+        }
+    }
+
+    // Escapes plain text before inserting into HTML template strings.
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // Renders archive views, filters, mega menu, sitemap, and dossier navigation helpers.
+    class ArchiveRenderer {
+        constructor(repository, searchEngine) {
+            this.repository = repository;
+            this.searchEngine = searchEngine;
+            this.megaMenuPage = 0;
+        }
+
+        // Determines responsive column count for the mega menu.
+        getColumnsPerPage() {
+            const width = window.innerWidth;
+            if (width >= 1200) return 4;
+            if (width >= 768) return 3;
+            if (width >= 480) return 2;
+            return 1;
+        }
+
+        // Paginates the header mega menu and re-renders.
+        moveMegaMenu(direction) {
+            this.megaMenuPage += direction;
+            this.renderMegaMenu();
+        }
+
+        // Updates the global footer version tag with live dossier count and latest date.
+        async updateFooterStats() {
+            const tag = document.getElementById('footer-version-tag');
+            if (!tag) return;
+            const data = await this.repository.loadAll();
+            const latest = data.reduce((max, item) => (
+                item.lastModified > max ? item.lastModified : max
+            ), '');
+            const dateLabel = latest || new Date().toISOString().slice(0, 10);
+            tag.textContent = `${data.length} Indexed Dossiers • Updated ${dateLabel}`;
+        }
+
+        // Renders featured/recent dossier cards and summary stats on the Home view.
+        async renderHomeList() {
+            const data = await this.repository.loadAll();
+            const container = document.getElementById('home-dossier-list');
+            const countEl = document.getElementById('home-archive-count');
+            const catStrip = document.getElementById('home-category-links');
+
+            if (countEl) {
+                const categories = new Set(data.map((d) => d.category));
+                countEl.textContent = `${data.length} verified dossiers across ${categories.size} research domains`;
+            }
+
+            if (catStrip) {
+                const counts = data.reduce((acc, item) => {
+                    acc[item.category] = (acc[item.category] || 0) + 1;
+                    return acc;
+                }, {});
+                const topCats = Object.entries(counts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 6);
+
+                catStrip.innerHTML = topCats.map(([cat, count]) => `
+                    <a href="#dossiers?category=${encodeURIComponent(cat)}" class="category-chip">
+                        <span>${escapeHtml(cat)}</span>
+                        <span class="category-chip-count">${count}</span>
+                    </a>
+                `).join('');
+            }
+
+            if (!container) return;
+            container.className = 'card-grid';
+
+            const previewItems = data.slice(0, 12);
+            container.innerHTML = previewItems.map((item) => `
+                <article class="info-card" data-id="${escapeHtml(item.id)}">
+                    <span class="archive-card-category">${escapeHtml(item.category)}</span>
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <p>${escapeHtml(item.summary)}</p>
+                    <a href="#dossier/${escapeHtml(item.id)}" class="btn-action card-link">Read Dossier</a>
+                </article>
+            `).join('');
+        }
+
+        // Toggles the empty-state message inside the dossier index container.
+        toggleNoResults(show, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            let noResultsEl = document.getElementById(`${containerId}-no-results`);
+            if (show) {
+                if (!noResultsEl) {
+                    noResultsEl = document.createElement('div');
+                    noResultsEl.id = `${containerId}-no-results`;
+                    noResultsEl.className = 'no-results-msg u-mt-2 u-mb-2';
+                    noResultsEl.innerHTML = `
+                        <div class="content-card u-text-center">
+                            <p class="u-text-muted">No records match the active filters.</p>
+                        </div>
+                    `;
+                    container.appendChild(noResultsEl);
+                }
+                const table = container.querySelector('table');
+                if (table) table.classList.add('hidden');
+            } else {
+                if (noResultsEl) noResultsEl.remove();
+                const table = container.querySelector('table');
+                if (table) table.classList.remove('hidden');
+            }
+        }
+
+        // Populates the A-Z letter bar based on available starting initials.
+        populateAlphabetBar(availableLetters) {
+            const bar = document.getElementById('alphabet-bar');
+            if (!bar) return;
+
+            const allLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            bar.innerHTML = `<button type="button" class="alphabet-btn active" data-letter="ALL">ALL</button>`
+                + allLetters.map((letter) => {
+                    const hasData = availableLetters.includes(letter);
+                    return `<button type="button" class="alphabet-btn${hasData ? '' : ' disabled'}" data-letter="${letter}" ${hasData ? '' : 'disabled'}>${letter}</button>`;
+                }).join('');
+        }
+
+        // Populates the category select dropdown.
+        populateCategoryFilter(data) {
+            const select = document.getElementById('category-filter');
+            if (!select) return;
+            const categories = [...new Set(data.map((item) => item.category))].sort();
+            select.innerHTML = `<option value="ALL">All Categories</option>`
+                + categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+        }
+
+        // Populates the place select dropdown.
+        populatePlaceFilter(data) {
+            const select = document.getElementById('place-filter');
+            if (!select) return;
+            const places = [...new Set(data.flatMap((item) => item.place || []))].sort();
+            select.innerHTML = `<option value="ALL">All Jurisdictions</option>`
+                + places.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        }
+
+        // Renders the full filterable Dossiers index table.
+        async renderDossiersIndex(initialParams = {}) {
+            const data = await this.repository.loadAll();
+            const container = document.getElementById('dossier-legend-container');
+            if (!container) return;
+
+            const categorySelect = document.getElementById('category-filter');
+            const activeCategory = initialParams.category || (categorySelect ? categorySelect.value : 'ALL');
+
+            const placeSelect = document.getElementById('place-filter');
+            const activePlace = placeSelect ? placeSelect.value : 'ALL';
+
+            const activeLetterBtn = document.querySelector('.alphabet-btn.active');
+            const activeLetter = activeLetterBtn ? activeLetterBtn.dataset.letter : 'ALL';
+
+            const searchInput = document.getElementById('legend-search');
+            const searchQuery = searchInput ? searchInput.value : '';
+
+            const sortSelect = document.getElementById('sort-filter');
+            const activeSort = sortSelect ? sortSelect.value : 'title';
+
+            const sortedData = [...data].sort((a, b) => {
+                if (activeSort === 'recent') {
+                    const cmp = b.lastModified.localeCompare(a.lastModified);
+                    if (cmp !== 0) return cmp;
+                } else if (activeSort === 'place') {
+                    const cmp = a.place.join(', ').localeCompare(b.place.join(', '));
+                    if (cmp !== 0) return cmp;
+                }
+                return a.title.localeCompare(b.title);
+            });
+
+            const availableLetters = [...new Set(sortedData.map((item) => item.getFirstLetter()))].sort();
+
+            this.populateAlphabetBar(availableLetters);
+            this.populateCategoryFilter(sortedData);
+            this.populatePlaceFilter(sortedData);
+
+            container.innerHTML = `
+                <table class="legend-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Summary</th>
+                            <th>Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sortedData.map((item) => `
+                            <tr class="legend-item" data-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-place="${escapeHtml(item.place.join(','))}">
+                                <td><a href="#dossier/${escapeHtml(item.id)}" class="legend-link">${escapeHtml(item.title)}</a></td>
+                                <td><span class="legend-category">${escapeHtml(item.category)}</span></td>
+                                <td class="legend-desc">${escapeHtml(item.summary)}</td>
+                                <td class="legend-date">${escapeHtml(item.lastModified || '—')}</td>
+                            </tr>
                         `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            if (categorySelect && [...categorySelect.options].some((o) => o.value === activeCategory)) {
+                categorySelect.value = activeCategory;
+            }
+            if (placeSelect) placeSelect.value = activePlace;
+            if (searchInput) searchInput.value = searchQuery;
+            if (sortSelect) sortSelect.value = activeSort;
+
+            const bar = document.getElementById('alphabet-bar');
+            if (bar) {
+                bar.querySelectorAll('.alphabet-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.letter === activeLetter);
+                });
+            }
+
+            this.attachFilterListeners();
+            this.applyFilters();
+        }
+
+        // Resets all active index filters to default values.
+        resetFilters() {
+            const bar = document.getElementById('alphabet-bar');
+            const categorySelect = document.getElementById('category-filter');
+            const placeSelect = document.getElementById('place-filter');
+            const searchInput = document.getElementById('legend-search');
+
+            if (bar) {
+                bar.querySelectorAll('.alphabet-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.letter === 'ALL');
+                });
+            }
+            if (categorySelect) categorySelect.value = 'ALL';
+            if (placeSelect) placeSelect.value = 'ALL';
+            if (searchInput) searchInput.value = '';
+
+            this.applyFilters();
+        }
+
+        // Binds filter UI events safely once per DOM element.
+        attachFilterListeners() {
+            const bar = document.getElementById('alphabet-bar');
+            const categorySelect = document.getElementById('category-filter');
+            const placeSelect = document.getElementById('place-filter');
+            const sortSelect = document.getElementById('sort-filter');
+            const searchInput = document.getElementById('legend-search');
+            const resetBtn = document.getElementById('legend-reset');
+
+            if (bar && !bar.dataset.listenerAttached) {
+                bar.dataset.listenerAttached = 'true';
+                bar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.alphabet-btn');
+                    if (!btn || btn.disabled) return;
+                    bar.querySelectorAll('.alphabet-btn').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.applyFilters();
+                });
+            }
+
+            [categorySelect, placeSelect].forEach((sel) => {
+                if (sel && !sel.dataset.listenerAttached) {
+                    sel.dataset.listenerAttached = 'true';
+                    sel.addEventListener('change', () => this.applyFilters());
+                }
+            });
+
+            if (sortSelect && !sortSelect.dataset.listenerAttached) {
+                sortSelect.dataset.listenerAttached = 'true';
+                sortSelect.addEventListener('change', () => this.renderDossiersIndex());
+            }
+
+            if (searchInput && !searchInput.dataset.listenerAttached) {
+                searchInput.dataset.listenerAttached = 'true';
+                searchInput.addEventListener('input', () => this.applyFilters());
+            }
+
+            if (resetBtn && !resetBtn.dataset.listenerAttached) {
+                resetBtn.dataset.listenerAttached = 'true';
+                resetBtn.addEventListener('click', () => this.resetFilters());
+            }
+        }
+
+        // Filters visible table rows and updates the live counter and reset state.
+        applyFilters() {
+            const activeLetterBtn = document.querySelector('.alphabet-btn.active');
+            const activeLetter = activeLetterBtn ? activeLetterBtn.dataset.letter : 'ALL';
+            const categorySelect = document.getElementById('category-filter');
+            const activeCategory = categorySelect ? categorySelect.value : 'ALL';
+            const placeSelect = document.getElementById('place-filter');
+            const activePlace = placeSelect ? placeSelect.value : 'ALL';
+            const searchInput = document.getElementById('legend-search');
+            const searchQuery = this.searchEngine.normalize(searchInput ? searchInput.value : '');
+
+            const items = document.querySelectorAll('.legend-item');
+            let visibleCount = 0;
+
+            items.forEach((item) => {
+                const id = item.dataset.id;
+                const category = item.dataset.category || '';
+                const places = item.dataset.place ? item.dataset.place.split(',') : [];
+                const titleElement = item.querySelector('.legend-link');
+                const title = titleElement ? titleElement.textContent.trim() : '';
+                const firstLetter = title.charAt(0).toUpperCase();
+
+                let show = true;
+                if (activeLetter !== 'ALL' && firstLetter !== activeLetter) show = false;
+                if (activeCategory !== 'ALL' && category !== activeCategory) show = false;
+                if (activePlace !== 'ALL' && !places.includes(activePlace) && !places.includes('Global')) show = false;
+
+                if (show && searchQuery) {
+                    const dossier = this.repository.getById(id);
+                    show = dossier
+                        ? this.searchEngine.score(dossier, searchQuery) > 0
+                        : this.searchEngine.normalize(title).includes(searchQuery);
+                }
+
+                item.classList.toggle('hidden', !show);
+                if (show) visibleCount += 1;
+            });
+
+            const countEl = document.getElementById('legend-count');
+            if (countEl) {
+                countEl.textContent = `Showing ${visibleCount} of ${items.length} dossiers`;
+            }
+
+            const hasActiveFilter = activeLetter !== 'ALL'
+                || activeCategory !== 'ALL'
+                || activePlace !== 'ALL'
+                || Boolean(searchQuery);
+            const resetBtn = document.getElementById('legend-reset');
+            if (resetBtn) {
+                resetBtn.hidden = !hasActiveFilter;
+            }
+
+            this.toggleNoResults(visibleCount === 0, 'dossier-legend-container');
+        }
+
+        // Renders the header mega-menu carousel directly from repository data.
+        async renderMegaMenu() {
+            const data = await this.repository.loadAll();
+            const container = document.getElementById('mega-menu-dynamic-content');
+            if (!container) return;
+
+            const sortedData = [...data].sort((a, b) => a.title.localeCompare(b.title));
+            const columns = this.getColumnsPerPage();
+            const itemsPerPage = columns * 6;
+            const totalPages = Math.max(1, Math.ceil(sortedData.length / itemsPerPage));
+
+            if (this.megaMenuPage >= totalPages) this.megaMenuPage = totalPages - 1;
+            if (this.megaMenuPage < 0) this.megaMenuPage = 0;
+
+            const startIdx = this.megaMenuPage * itemsPerPage;
+            const pageItems = sortedData.slice(startIdx, startIdx + itemsPerPage);
+
+            const itemsHtml = pageItems.map((item) => `
+                <div class="mega-menu-item-link">
+                    <a href="#dossier/${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>
+                </div>
+            `).join('');
+
+            const leftArrow = totalPages > 1 ? `
+                <button type="button" class="mega-menu-nav prev ${this.megaMenuPage === 0 ? 'disabled' : ''}"
+                        aria-label="Previous dossiers page"
+                        onclick="event.stopPropagation(); DossierManager.moveMegaMenu(-1)"
+                        ${this.megaMenuPage === 0 ? 'disabled' : ''}>
+                    <span class="icon-left"></span>
+                </button>` : '';
+
+            const rightArrow = totalPages > 1 ? `
+                <button type="button" class="mega-menu-nav next ${this.megaMenuPage === totalPages - 1 ? 'disabled' : ''}"
+                        aria-label="Next dossiers page"
+                        onclick="event.stopPropagation(); DossierManager.moveMegaMenu(1)"
+                        ${this.megaMenuPage === totalPages - 1 ? 'disabled' : ''}>
+                    <span class="icon-right"></span>
+                </button>` : '';
+
+            container.innerHTML = `
+                ${leftArrow}
+                <div class="mega-menu-grid columns-${columns}">
+                    ${itemsHtml}
+                </div>
+                ${rightArrow}
+                <a href="#dossiers" class="btn-action mega-menu-more">Browse All (${sortedData.length})</a>
+            `;
+        }
+
+        // Renders breadcrumb navigation and related dossiers on a dossier page.
+        async renderDossierExtras(slug) {
+            await this.repository.loadAll();
+            const current = this.repository.getById(slug);
+            const breadcrumb = document.getElementById('dossier-breadcrumb');
+            const relatedEl = document.getElementById('dossier-related');
+
+            if (breadcrumb && current) {
+                breadcrumb.innerHTML = `
+                    <a href="#home">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#dossiers">Dossiers</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="#dossiers?category=${encodeURIComponent(current.category)}">${escapeHtml(current.category)}</a>
+                    <span aria-hidden="true">/</span>
+                    <span class="breadcrumb-current">${escapeHtml(current.title)}</span>
+                `;
+            }
+
+            if (relatedEl) {
+                const related = this.repository.getRelated(slug, 3);
+                if (related.length > 0) {
+                    relatedEl.hidden = false;
+                    relatedEl.innerHTML = `
+                        <h2 class="section-title">Related Dossiers</h2>
+                        <div class="card-grid u-mt-2">
+                            ${related.map((item) => `
+                                <article class="info-card">
+                                    <span class="archive-card-category">${escapeHtml(item.category)}</span>
+                                    <h3>${escapeHtml(item.title)}</h3>
+                                    <p>${escapeHtml(item.summary)}</p>
+                                    <a href="#dossier/${escapeHtml(item.id)}" class="btn-action card-link">Read Dossier</a>
+                                </article>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    relatedEl.hidden = true;
+                    relatedEl.innerHTML = '';
+                }
+            }
+        }
+
+        // Renders the full vertical site index grouped by category.
+        async renderSitemap() {
+            const data = await this.repository.loadAll();
+            const container = document.getElementById('sitemap-container');
+            if (!container) return;
+
+            const groups = data.reduce((acc, item) => {
+                if (!acc[item.category]) acc[item.category] = [];
+                acc[item.category].push(item);
+                return acc;
+            }, {});
+
+            const sortedCategories = Object.keys(groups).sort();
+
+            const staticSections = `
+                <section class="sitemap-section">
+                    <h2 class="sitemap-category-title">Core Sections</h2>
+                    <ul class="sitemap-list">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#dossiers">Dossier Index</a></li>
+                        <li><a href="#about">Editorial Standards</a></li>
+                        <li><a href="#contact">Contact &amp; Submissions</a></li>
+                        <li><a href="#sitemap">Sitemap</a></li>
                     </ul>
                 </section>
             `;
-        }).join('');
 
-        container.innerHTML = staticSections + dossierSections;
+            const dossierSections = sortedCategories.map((cat) => {
+                const items = groups[cat].sort((a, b) => a.title.localeCompare(b.title));
+                return `
+                    <section class="sitemap-section">
+                        <h2 class="sitemap-category-title">${escapeHtml(cat)}</h2>
+                        <ul class="sitemap-list sitemap-dossier-list">
+                            ${items.map((item) => `
+                                <li><a href="#dossier/${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>
+                            `).join('')}
+                        </ul>
+                    </section>
+                `;
+            }).join('');
+
+            container.innerHTML = staticSections + dossierSections;
+        }
     }
 
-    return {
-        loadData,
-        normalizeSearchText,
-        searchDossiers,
-        renderHomeList,
-        renderDossiersIndex,
-        renderMegaMenu,
-        moveMegaMenu,
-        executeSearch,
-        renderSitemap
+    const repository = new DossierRepository();
+    const searchEngine = new SearchEngine(repository);
+    const renderer = new ArchiveRenderer(repository, searchEngine);
+
+    // Public facade preserving compatibility across router, search, and chat modules.
+    window.DossierManager = {
+        loadData: () => repository.loadAll(),
+        normalizeSearchText: (value) => searchEngine.normalize(value),
+        searchDossiers: (query, options) => searchEngine.search(query, options),
+        renderHomeList: () => renderer.renderHomeList(),
+        renderDossiersIndex: (params) => renderer.renderDossiersIndex(params),
+        renderMegaMenu: () => renderer.renderMegaMenu(),
+        moveMegaMenu: (dir) => renderer.moveMegaMenu(dir),
+        executeSearch: (_query, mode = 'legend') => {
+            if (mode === 'legend') renderer.applyFilters();
+        },
+        renderSitemap: () => renderer.renderSitemap(),
+        renderDossierExtras: (slug) => renderer.renderDossierExtras(slug),
+        resetDossierFilters: () => renderer.resetFilters(),
+        updateFooterStats: () => renderer.updateFooterStats()
     };
+
+    window.TGA = {
+        DossierRecord,
+        DossierParser,
+        DossierRepository,
+        SearchEngine,
+        ArchiveRenderer,
+        repository,
+        searchEngine,
+        renderer
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        window.DossierManager.renderMegaMenu();
+        window.DossierManager.updateFooterStats();
+    });
+
+    window.addEventListener('resize', () => {
+        if (document.getElementById('mega-menu-dynamic-content')) {
+            window.DossierManager.renderMegaMenu();
+        }
+    });
 })();
-
-// Export to window
-window.DossierManager = DossierManager;
-
-// Initialize global components
-document.addEventListener('DOMContentLoaded', () => {
-    DossierManager.renderMegaMenu();
-});
-
-// Responsive re-rendering for mega-menu carousel
-window.addEventListener('resize', () => {
-    if (document.getElementById('mega-menu-dynamic-content')) {
-        DossierManager.renderMegaMenu();
-    }
-});

@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Great Awakening | Home</title>
+    <title>The Great Awakening | Research Archive</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Content is now using strict internal system fonts (Segoe UI) -->
 </head>
 
 <body>
     <header class="site-header">
-        <nav class="nav-container">
-            <a href="#home" class="header-brand">THE GREAT AWAKENING</a>
+        <nav class="nav-container" aria-label="Primary navigation">
+            <a href="#home" class="header-brand">The Great Awakening</a>
 
             <ul class="header-links">
                 <li><a href="#home" data-route="home" class="pill-btn">Home</a></li>
@@ -23,18 +22,15 @@
                 <li><a href="#contact" data-route="contact" class="pill-btn">Contact</a></li>
             </ul>
 
-            <button id="theme-toggle" class="icon-btn theme-toggle" aria-label="Toggle dark mode">
-                <svg id="theme-icon-sun" class="theme-icon is-hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                <svg id="theme-icon-moon" class="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+                <span id="theme-icon-sun" class="theme-icon icon-sun is-hidden" aria-hidden="true"></span>
+                <span id="theme-icon-moon" class="theme-icon icon-moon" aria-hidden="true"></span>
             </button>
         </nav>
     </header>
 
-    <!-- Placed outside the header for perfect layering -->
-    <div class="mega-menu">
-        <div id="mega-menu-dynamic-content" class="mega-menu-content">
-            <!-- Dynamically populated by DossierManager -->
-        </div>
+    <div class="mega-menu" aria-label="Dossiers quick index">
+        <div id="mega-menu-dynamic-content" class="mega-menu-content"></div>
     </div>
 
     <main id="content-shell" aria-live="polite"></main>
@@ -42,19 +38,14 @@
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-columns">
-                <!-- Column 1: Branding, Slogan and Archive Build info -->
                 <div class="footer-column brand-column">
-                    <span class="footer-brand">THE GREAT AWAKENING</span>
-                    <p class="footer-slogan">Preserving factual accountability and data integrity for a transparent future.</p>
-                    <span class="footer-version-tag">Archive v1.4.2 • Updated May 2026</span>
+                    <span class="footer-brand">The Great Awakening</span>
+                    <p class="footer-slogan">Public-record research archive documenting institutional accountability, declassified operations, and primary sources.</p>
+                    <span id="footer-version-tag" class="footer-version-tag">Public Archive • 2026</span>
                 </div>
 
-                <!-- 
-                    Navigation Footer Column
-                    Standard site index links for main page and catalog sitemap.
-                -->
                 <div class="footer-column">
-                    <h4 class="footer-column-title">Navigation</h4>
+                    <h4 class="footer-column-title">Archive</h4>
                     <ul class="u-list-none footer-links-list">
                         <li><a href="#home" data-route="home">Main Page</a></li>
                         <li><a href="#dossiers" data-route="dossiers">Dossier Index</a></li>
@@ -62,60 +53,52 @@
                     </ul>
                 </div>
 
-                <!-- 
-                    Contribute Footer Column
-                    Editorial standards, secure submission channels, and source repository.
-                -->
                 <div class="footer-column">
-                    <h4 class="footer-column-title">Contribute</h4>
+                    <h4 class="footer-column-title">Standards</h4>
                     <ul class="u-list-none footer-links-list">
                         <li><a href="#about" data-route="about">Editorial Standards</a></li>
-                        <li><a href="#contact" data-route="contact">Contact Us</a></li>
-                        <li><a href="https://github.com" target="_blank" rel="noopener">Source Code</a></li>
+                        <li><a href="#contact" data-route="contact">Contact &amp; Submissions</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 The Great Awakening. All data verified against public records and institutional reports.</p>
-                <p class="u-text-sm u-text-muted">[2026-05-17] Mass-processing pass completed: dossier template normalization, source-format standardization, and dashboard sync validation.</p>
+                <p>&copy; 2026 The Great Awakening Research Archive. All claims cross-referenced against public records and institutional documentation.</p>
             </div>
         </div>
     </footer>
 
-    <!-- 
-        AI Chat Widget UI Component
-        Provides a floating console interface for executing search queries locally.
-        Allows users to dynamically search categories, dossiers, and reference routing.
-    -->
     <div id="ai-chat-widget" class="ai-chat-widget">
-        <button id="chat-toggle" class="chat-toggle" aria-label="Open AI Assistant">
-            <span class="chat-icon"></span>
+        <button id="chat-toggle" class="chat-toggle" type="button" aria-label="Open Archive Assistant" aria-expanded="false">
+            <span class="chat-icon" aria-hidden="true"></span>
         </button>
 
-        <div id="chat-window" class="chat-window">
+        <div id="chat-window" class="chat-window" role="dialog" aria-label="Archive Assistant">
             <div class="chat-header">
                 <div class="chat-header-info">
-                    <span class="chat-header-dot"></span>
-                    <h3>AI Assistant</h3>
+                    <span class="chat-header-dot" aria-hidden="true"></span>
+                    <h3>Archive Assistant</h3>
                 </div>
-                <button id="chat-close" class="chat-close" aria-label="Close chat"><span class="close-icon"></span></button>
+                <button id="chat-close" class="chat-close" type="button" aria-label="Close assistant">
+                    <span class="close-icon" aria-hidden="true"></span>
+                </button>
             </div>
 
             <div id="chat-messages" class="chat-messages">
                 <div class="message ai-message">
-                    Welcome to the TGA Archive. I am the digital Archive Assistant. How can I assist your research today?
+                    Welcome to the Archive Assistant. Search by topic, institution, or type <strong>list</strong> to browse all categories.
                 </div>
             </div>
 
             <div class="chat-input-area">
-                <input type="text" id="chat-input" placeholder="Ask a question..." aria-label="Message input">
-                <button id="chat-send" class="chat-send" aria-label="Send message">
-                    <span class="send-icon"></span>
+                <input type="text" id="chat-input" placeholder="Search records or ask a question..." aria-label="Search records">
+                <button id="chat-send" class="chat-send" type="button" aria-label="Send query">
+                    <span class="send-icon" aria-hidden="true"></span>
                 </button>
             </div>
         </div>
     </div>
+
     <script src="js/theme-manager.js"></script>
     <script src="js/dossier-manager.js"></script>
     <script src="js/search.js"></script>

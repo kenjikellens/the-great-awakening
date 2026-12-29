@@ -916,3 +916,29 @@
 [16:40 25/08/2026] pages/fragments/home.html - Removed archive highlights information panel (Collection, Method, Access metadata).
 [16:40 25/08/2026] css/style.css - Removed obsolete .archive-frontdesk-meta container, dark-theme override, and responsive media rules.
 [17:02 25/08/2026] index.html - Added standardized OOCSS classes (.pill-btn, .icon-btn) to header navigation and theme toggle.
+[14:31 29/12/2026] package.json - Created zero-dependency Node package scripts for server startup and dossier synchronization.
+[14:31 29/12/2026] scripts/lib/dossier-parser.mjs - Implemented OOP DossierRecord and DossierParser for procedural HTML metadata extraction.
+[14:31 29/12/2026] scripts/sync-dossiers.mjs - Added CLI script to sync pages/dossiers/*.html into data/dossiers-data.json and validate cross-links.
+[14:31 29/12/2026] server.mjs - Created zero-dependency HTTP server exposing live procedural /api/dossiers folder scanning.
+[14:31 29/12/2026] pages/dossiers/cointelpro.html - Created source-verified dossier on FBI COINTELPRO domestic surveillance and disruption.
+[14:31 29/12/2026] pages/dossiers/nsa-prism.html - Created source-verified dossier on NSA PRISM and Upstream bulk surveillance.
+[14:31 29/12/2026] pages/dossiers/clearview-ai.html - Created source-verified dossier on Clearview AI biometric facial scraping and GDPR sanctions.
+[14:31 29/12/2026] pages/dossiers/eu-chat-control.html - Created source-verified dossier on EU Chat Control (CSAR) client-side scanning proposals.
+[14:31 29/12/2026] pages/dossiers/anduril-industries.html - Created source-verified dossier on Anduril Industries autonomous defense and border AI.
+[14:31 29/12/2026] pages/dossiers/boeing-faa-capture.html - Created source-verified dossier on Boeing safety crisis and FAA ODA regulatory capture.
+[14:31 29/12/2026] js/dossier-manager.js - Refactored to OOP repository, multi-strategy procedural folder discovery, breadcrumbs, related dossiers, and filter reset/counts.
+[14:31 29/12/2026] js/router.js - Refactored SPA routing to AppRouter class with query parameter support, dossier breadcrumbs, and contact draft handler.
+[14:31 29/12/2026] js/search.js - Updated live search suggestions with Escape/outside-click handling and category tags.
+[14:31 29/12/2026] js/ai-chat.js - Updated AiChatWidget to score procedurally discovered dossiers dynamically and removed inline styles/emojis.
+[14:31 29/12/2026] index.html - Replaced inline SVGs with SVG masks, removed dev-log footer note, and added dynamic archive version tag.
+[14:31 29/12/2026] pages/fragments/home.html - Removed banned eyebrow kicker and scroll arrow; added live archive summary bar and category chips.
+[14:31 29/12/2026] pages/fragments/dossiers.html - Removed banned eyebrow kicker; added live result counter, recently updated sort, and reset button.
+[14:31 29/12/2026] pages/fragments/dossier-view.html - Added breadcrumb navigation and related dossiers container.
+[14:31 29/12/2026] pages/fragments/about.html - Removed banned eyebrow kicker and aligned editorial standards copy and card structure.
+[14:31 29/12/2026] pages/fragments/contact.html - Removed banned kicker, inline SVG, and non-functional mailto file upload; added optional source URL field.
+[14:31 29/12/2026] pages/fragments/results.html - Removed banned eyebrow kicker and refined search results heading.
+[14:31 29/12/2026] pages/fragments/sitemap.html - Removed banned eyebrow kicker and refined sitemap header.
+[14:31 29/12/2026] pages/dossiers.html - Synced standalone fallback page with official stylesheet and clean navigation links.
+[14:31 29/12/2026] css/style.css - Consolidated stylesheet into a quiet official Read/Operate design system without animations, blurs, gradients, or hover-scale jumps.
+[14:31 29/12/2026] data/dossiers-data.json - Procedurally regenerated index covering all 77 dossiers via scripts/sync-dossiers.mjs.
+[14:31 29/12/2026] docs/items.md - Registered the 6 new research dossiers under their respective categories.

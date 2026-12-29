@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+Dossier Page Layout & CSS Classes Explanation:
+- .dashboard-section: Main container providing margins and structure for the page content.
+- .dossier-layout: Flex/grid-based layout grouping the sidebar infobox and main content.
+- .infobox-metadata: Sidebar layout displaying structured legislative/technical parameters.
+- .infobox-table: Tabular key-value parameters inside the sidebar metadata pane.
+- .dossier-header: Page header holding the primary title and descriptive subtitle of the dossier.
+- .section-title: Reusable class for formatting standard header boundaries between sections.
+- .dossier-list-styled: List containing bulleted arguments or evidence points with styled icons/fonts.
+- .dossier-sources: Container grouping reference links and source publication metadata.
+- .source-item: Repeated blocks housing individual citation fields (title, publisher, date, link).
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="dossier:title" content="EU Chat Control (CSAR Regulation)">
+    <meta name="dossier:category" content="Biometric &amp; Social Control">
+    <meta name="dossier:place" content="European Union, Belgium, Global">
+    <meta name="dossier:keywords" content="Chat Control, CSAR, Client-Side Scanning, End-to-End Encryption, European Commission, EDPS, Digital Privacy">
+    <meta name="dossier:dateCreated" content="2026-12-29">
+    <meta name="dossier:lastModified" content="2026-12-29">
+    <meta name="dossier:summary" content="Analysis of the European Union's Child Sexual Abuse Regulation (CSAR) proposals, detailing mandatory client-side scanning orders, encryption threats, and regulatory lobbying.">
+    <meta name="dossier:critical-angle" content="Expose how mandatory client-side scanning proposals dismantle end-to-end encryption and build generalized automated surveillance into every citizen's device.">
+    <title>EU Chat Control (CSAR Regulation) | Research Dossier</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- Main container wrapping the dossier layout elements -->
+    <main class="dashboard-section u-mt-3">
+        <div class="dossier-layout">
+            <!-- Sidebar containing structured legislative and surveillance parameters -->
+            <aside class="infobox-metadata">
+                <h4>Dossier Metadata</h4>
+                <table class="infobox-table">
+                    <tr>
+                        <th>Subject</th>
+                        <td>EU Child Sexual Abuse Regulation (CSAR / "Chat Control")</td>
+                    </tr>
+                    <tr>
+                        <th>Proposal</th>
+                        <td>COM(2022) 209 final (Procedure 2022/0155(COD))</td>
+                    </tr>
+                    <tr>
+                        <th>Introduced</th>
+                        <td>May 11, 2022 (European Commission)</td>
+                    </tr>
+                    <tr>
+                        <th>Key Proponents</th>
+                        <td>EU Home Affairs Commissioner Ylva Johansson, Council Presidencies, Thorn</td>
+                    </tr>
+                    <tr>
+                        <th>Mechanism</th>
+                        <td>Mandatory Detection Orders, Client-Side Scanning / "Upload Moderation"</td>
+                    </tr>
+                    <tr>
+                        <th>Central Body</th>
+                        <td>Proposed EU Centre on Child Sexual Abuse</td>
+                    </tr>
+                    <tr>
+                        <th>Institutional Critics</th>
+                        <td>EDPB, EDPS, European Parliament (LIBE), Cryptographers</td>
+                    </tr>
+                    <tr>
+                        <th>Interim Regime</th>
+                        <td>ePrivacy Derogation Extensions (Regulation (EU) 2026/1881)</td>
+                    </tr>
+                </table>
+            </aside>
+
+            <!-- Header detailing the core critical angle of the EU Chat Control dossier -->
+            <header class="dossier-header">
+                <h1>EU Chat Control (CSAR Regulation)</h1>
+                <p>Exposing the legislative architecture of mandatory client-side scanning: How the European Union's Child Sexual Abuse Regulation (CSAR) proposals aim to dismantle end-to-end encryption, enrich surveillance-tech vendors, and normalize generalized automated inspection on every citizen's device.</p>
+            </header>
+
+            <!-- Section 1: Documented technical architecture, institutional conflict, and lobbying -->
+            <section>
+                <h2 class="section-title">Documented Evidence</h2>
+                <p>On May 11, 2022, the European Commission formally introduced <b>COM(2022) 209 final</b>—a Proposal for a Regulation laying down rules to prevent and combat child sexual abuse, commonly known as the <b>Child Sexual Abuse Regulation (CSAR)</b> or <b>"Chat Control."</b> Framed as an urgent measure to combat child sexual abuse material (CSAM) and online grooming, the proposal empowers judicial or independent administrative authorities to issue sweeping "detection orders" compelling messaging, email, and hosting providers to scan users' private communications, images, videos, and URLs for known material, previously unknown material, and behavioral grooming patterns. Because modern encrypted platforms cannot inspect content in transit, compliance with universal detection mandates requires shifting inspection onto the user's own hardware through <b>client-side scanning</b>—automated classifiers and perceptual hashing algorithms executed on smartphones and computers before encryption takes place—alongside the creation of a centralized <b>EU Centre on Child Sexual Abuse</b> to manage indicator databases and route reports to national police.</p>
+                <p>Beneath its child-protection framing, official EU oversight bodies, parliamentary committees, and investigative journalists have documented a concerted institutional and corporate push to normalize suspicionless automated surveillance across encrypted networks and convert private user devices into state-mandated inspection endpoints.</p>
+
+                <ul class="dossier-list-styled">
+                    <li><b>Official Privacy Regulator Rejection (EDPB–EDPS Joint Opinion 04/2022):</b> On July 28, 2022, the European Data Protection Board (EDPB) and the European Data Protection Supervisor (EDPS) issued a landmark joint opinion warning that mandatory detection orders pose grave risks to fundamental rights under Articles 7 and 8 of the EU Charter of Fundamental Rights. The regulators concluded that compelling providers to scan interpersonal communications—including end-to-end encrypted chats and audio—amounts to generalized and indiscriminate monitoring, relies on error-prone AI classifiers with high false-positive rates, and structurally compromises the confidentiality of secure communications for journalists, whistleblowers, and ordinary citizens alike.</li>
+                    <li><b>The "Upload Moderation" Rebrand Against End-to-End Encryption:</b> After member states deadlocked over direct client-side scanning mandates, the Belgian Council Presidency in May–June 2024 advanced a compromise reframing scanning as <b>"upload moderation,"</b> requiring users to consent to automated pre-encryption scanning or lose the ability to send images, videos, and links. On June 17, 2024, Signal President Meredith Whittaker publicly condemned the tactic as client-side scanning by another name, demonstrating that forcing a device to evaluate private media against centralized databases before encryption introduces the exact same structural vulnerability as a cryptographic backdoor—mirroring the endpoint compromise model exploited by commercial spyware ecosystems such as <a href="#dossier/pegasus-spyware">Pegasus spyware</a>.</li>
+                    <li><b>European Parliament LIBE Resistance vs. Council Persistence:</b> On November 22, 2023, the European Parliament plenary confirmed the negotiating mandate adopted by its Committee on Civil Liberties, Justice and Home Affairs (LIBE), voting to explicitly exclude end-to-end encrypted communications from detection orders and restricting surveillance to targeted, court-authorized measures based on reasonable suspicion. Despite Parliament's rejection of indiscriminate scanning, successive Council presidencies and the November 26, 2025 Council negotiating position preserved voluntary scanning frameworks, risk-mitigation obligations, and the EU Centre architecture—while temporary ePrivacy derogations (culminating in Regulation (EU) 2026/1881 in mid-2026) kept automated scanning legally operational throughout protracted trilogue deadlocks.</li>
+                    <li><b>Conflict-of-Interest Lobbying by Thorn and Surveillance-Tech Vendors:</b> Collaborative investigations published by Balkan Investigative Reporting Network (BIRN / Balkan Insight) on September 25, 2023, and <i>netzpolitik.org</i> revealed intense, behind-the-scenes coordination between EU Home Affairs Commissioner Ylva Johansson's cabinet and <b>Thorn</b>, a U.S.-based organization co-founded by actor Ashton Kutcher. Although publicly promoted as a philanthropic charity, Thorn operates as a commercial vendor marketing proprietary detection software ("Safer") to platforms and law enforcement agencies. Freedom-of-information disclosures documented privileged ministerial access, revolving-door hires from Europol, and lobbying efforts advocating scanning architectures inside encrypted environments that could create a captive regulatory market and be expanded beyond CSAM.</li>
+                </ul>
+            </section>
+
+            <!-- Section 2: Broader surveillance architecture and narrative analysis -->
+            <section class="u-mt-3">
+                <h2 class="section-title">Narrative Context</h2>
+                <p>Within independent digital-rights and privacy research, Chat Control is analyzed as a textbook case of laundering mass surveillance infrastructure through an emotionally unassailable pretext. Once automated, real-time content inspection is embedded directly into operating systems and messaging clients under statutory authority, the cryptographic guarantee that only the sender and recipient can read a message is permanently broken. Security researchers emphasize that a client-side scanning pipeline cannot technically restrict itself to a single category of contraband: updating the centralized hash list or AI classifier managed by an EU agency instantly turns every citizen's phone into an active enforcement sensor for political speech, copyright, financial dissent, or any future category mandated by regulators.</p>
+                <p>Rather than operating in isolation, the CSAR architecture interlocks directly with parallel Western surveillance and identity initiatives. Where <a href="#dossier/fisa-702-reauthorization">FISA Section 702</a> institutionalizes warrantless upstream interception at the network backbone and the <a href="#dossier/eu-ai-act">EU AI Act</a> carves out law-enforcement exemptions for real-time biometric scanning in public spaces, Chat Control extends automated inspection to the final protected frontier: private, device-to-device speech. Combined with mandatory <a href="#dossier/digital-id">Digital ID (eIDAS 2.0)</a> wallets that tie online speech and age verification to state-issued biometric credentials, device-level scanning eliminates anonymous digital association and completes the communications-monitoring layer required for a fully enforceable <a href="#dossier/social-credit">Social Credit System</a>.</p>
+            </section>
+
+            <!-- Section 3: Authoritative primary and investigative sources -->
+            <section id="sources" class="dossier-sources u-mt-3">
+                <h2 class="section-title">Sources</h2>
+                <div class="source-item">
+                    <p><b>Title:</b> Proposal for a Regulation of the European Parliament and of the Council laying down rules to prevent and combat child sexual abuse (COM(2022) 209 final)</p>
+                    <p><b>Publisher:</b> European Commission / EUR-Lex</p>
+                    <p><b>Date:</b> May 11, 2022</p>
+                    <p><b>Link:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=COM:2022:209:FIN" target="_blank" rel="noopener noreferrer">https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=COM:2022:209:FIN</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> EDPB-EDPS Joint Opinion 04/2022 on the Proposal for a Regulation laying down rules to prevent and combat child sexual abuse</p>
+                    <p><b>Publisher:</b> European Data Protection Board (EDPB) &amp; European Data Protection Supervisor (EDPS)</p>
+                    <p><b>Date:</b> July 28, 2022</p>
+                    <p><b>Link:</b> <a href="https://www.edpb.europa.eu/system/files/documents/2022-07/edpb_edps_jointopinion_202204_csam_en_0.pdf" target="_blank" rel="noopener noreferrer">https://www.edpb.europa.eu/system/files/documents/2022-07/edpb_edps_jointopinion_202204_csam_en_0.pdf</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> Procedure 2022/0155(COD): Combating child sexual abuse online (LIBE Report &amp; Plenary Mandate)</p>
+                    <p><b>Publisher:</b> European Parliament Legislative Observatory (OEIL)</p>
+                    <p><b>Date:</b> November 22, 2023</p>
+                    <p><b>Link:</b> <a href="https://oeil.secure.europarl.europa.eu/oeil/popups/ficheprocedure.do?reference=2022/0155(COD)&amp;l=en" target="_blank" rel="noopener noreferrer">https://oeil.secure.europarl.europa.eu/oeil/popups/ficheprocedure.do?reference=2022/0155(COD)&amp;l=en</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> Who Benefits? Inside the EU's Fight over Scanning for Child Sex Content</p>
+                    <p><b>Publisher:</b> Balkan Investigative Reporting Network (Balkan Insight)</p>
+                    <p><b>Date:</b> September 25, 2023</p>
+                    <p><b>Link:</b> <a href="https://balkaninsight.com/2023/09/25/who-benefits-inside-the-eus-fight-over-scanning-for-child-sex-content/" target="_blank" rel="noopener noreferrer">https://balkaninsight.com/2023/09/25/who-benefits-inside-the-eus-fight-over-scanning-for-child-sex-content/</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> Dude, where's my privacy?: How a Hollywood star lobbies the EU for more surveillance</p>
+                    <p><b>Publisher:</b> netzpolitik.org</p>
+                    <p><b>Date:</b> May 12, 2022</p>
+                    <p><b>Link:</b> <a href="https://netzpolitik.org/2022/dude-wheres-my-privacy-how-a-hollywood-star-lobbies-the-eu-for-more-surveillance/" target="_blank" rel="noopener noreferrer">https://netzpolitik.org/2022/dude-wheres-my-privacy-how-a-hollywood-star-lobbies-the-eu-for-more-surveillance/</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> New Branding, Same Scanning: 'Upload Moderation' Undermines End-to-End Encryption</p>
+                    <p><b>Publisher:</b> Signal Messenger</p>
+                    <p><b>Date:</b> June 17, 2024</p>
+                    <p><b>Link:</b> <a href="https://signal.org/blog/upload-moderation/" target="_blank" rel="noopener noreferrer">https://signal.org/blog/upload-moderation/</a></p>
+                </div>
+                <div class="source-item u-mt-1">
+                    <p><b>Title:</b> Child sexual abuse: Council reaches position on law protecting children from online abuse</p>
+                    <p><b>Publisher:</b> Council of the European Union</p>
+                    <p><b>Date:</b> November 26, 2025</p>
+                    <p><b>Link:</b> <a href="https://www.consilium.europa.eu/en/press/press-releases/2025/11/26/child-sexual-abuse-council-reaches-position-on-law-protecting-children-from-online-abuse/" target="_blank" rel="noopener noreferrer">https://www.consilium.europa.eu/en/press/press-releases/2025/11/26/child-sexual-abuse-council-reaches-position-on-law-protecting-children-from-online-abuse/</a></p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

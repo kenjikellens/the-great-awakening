@@ -145,6 +145,21 @@ This dossier is a comprehensive collection of documented information regarding t
 - **Narrative**: A consumer-funded lateral surveillance panopticon that profiles neighborhood entrants and shares raw video files with law enforcement without judicial warrants.
 - **Size**: medium size
 
+### NSA PRISM & Upstream Bulk Surveillance
+- **Documented Facts**: Revealed in June 2013 via Edward Snowden disclosures and detailed in PCLOB/ODNI reports under FISA Section 702. Collects user data directly from major U.S. technology providers (PRISM) and taps fiber-optic internet backbones (Upstream).
+- **Narrative**: Exposes how secret executive surveillance authorities and Big Tech data pipelines bypass Fourth Amendment warrant protections for bulk domestic monitoring.
+- **Size**: large size
+
+### Clearview AI & Biometric Facial Scraping
+- **Documented Facts**: Scraped tens of billions of public facial images without consent to sell facial recognition to law enforcement. Fined €30.5M by the Dutch DPA (2024), €20M each by France, Italy, and Greece, and settled Illinois BIPA litigation.
+- **Narrative**: Exposes the privatization of universal biometric identification and how police agencies circumvent legislative bans by licensing scraped private databases.
+- **Size**: large size
+
+### EU Chat Control (CSAR Regulation)
+- **Documented Facts**: European Commission proposal COM(2022) 209 mandating automated client-side scanning of encrypted communications, criticized by EDPB/EDPS Joint Opinion 04/2022 and contested across EU Council negotiations through 2025.
+- **Narrative**: Exposes how mandatory client-side scanning proposals dismantle end-to-end encryption and normalize generalized surveillance on citizen devices.
+- **Size**: large size
+
 ---
 
 ## 🏦 Monetary & Financial Apex
@@ -211,6 +226,11 @@ This dossier is a comprehensive collection of documented information regarding t
 - **Documented Facts**: Environmental, Social, and Governance metrics used to evaluate corporate sustainability and ethical impact.
 - **Narrative**: A centralized behavioral scoring system for corporations, mirroring the Chinese Social Credit System for individuals.
 - **Size**: small size
+
+### Boeing Safety Crisis & FAA Regulatory Capture
+- **Documented Facts**: Documented in the 2020 House Transportation Committee report, 2024 FAA Section 103 ODA Expert Panel review, and U.S. DOJ criminal proceedings (`United States v. The Boeing Company`) following two fatal 737 MAX crashes (346 deaths) and whistleblower hearings.
+- **Narrative**: Exposes how delegated corporate self-certification (ODA) captured federal aviation oversight and shielded aerospace monopolies from meaningful criminal accountability.
+- **Size**: large size
 
 ---
 
@@ -284,6 +304,11 @@ This dossier is a comprehensive collection of documented information regarding t
 - **Narrative**: Conflation of peaceful dissent with domestic terrorism to protect corporate tech infrastructure and shield AI development from public oversight.
 - **Size**: small size
 
+### COINTELPRO (FBI Domestic Operations)
+- **Documented Facts**: Covert FBI counterintelligence program (1956–1971) exposed after the 1971 Media, PA burglary and investigated by the U.S. Senate Church Committee (Book III, 1976). Targeted civil rights, anti-war, and political groups via wiretaps, infiltration, blackmail, and police collusion (e.g., Fred Hampton).
+- **Narrative**: Exposes systemic, warrantless targeting and psychological disruption of domestic political movements outside constitutional law.
+- **Size**: large size
+
 ---
 
 ## 🎖️ Military & False Flags
@@ -307,6 +332,11 @@ This dossier is a comprehensive collection of documented information regarding t
 - **Documented Facts**: 1967 Israeli attack on a US Navy research ship. Resulted in 34 deaths and 171 injuries. Israel claimed it was a mistake; survivors and many researchers dispute this claim.
 - **Status**: **FACT**.
 - **Size**: medium size
+
+### Anduril Industries & Autonomous Defense AI
+- **Documented Facts**: Venture-backed defense contractor deploying autonomous Lattice AI surveillance towers for U.S. CBP (including $363M XRST expansion in 2026) and DoD autonomous weapons contracts (Roadrunner-M, Pulsar, Arsenal-1), audited by GAO-25-107302.
+- **Narrative**: Exposes the Silicon Valley–Pentagon fusion deploying autonomous surveillance domestically at borders and accelerating unaccountable AI warfare systems.
+- **Size**: large size
 
 ---
 

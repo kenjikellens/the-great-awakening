@@ -1,1788 +1,360 @@
-/* 
+/*
     ==========================================================================
-    THE GREAT AWAKENING - MASTER STYLESHEET
-    Organized by functional modules for maximum maintainability.
-    ========================================================================== 
-*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
-/* 
-    1. VARIABLES & THEMES 
-    Centralized design tokens for colors, spacing, and effects.
+    THE GREAT AWAKENING — OFFICIAL ARCHIVE STYLESHEET
+    Quiet, high-contrast Read & Operate design system with full light/dark parity.
+    ==========================================================================
 */
 
+/* Design tokens for official archival paper (light) and slate (dark) themes. */
 :root {
-    /* Base Colors & Layout */
-    --bg-page: #f0f2f5;
+    --font-ui: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-prose: Georgia, 'Times New Roman', serif;
+
+    --bg-page: #faf9f5;
     --bg-card: #ffffff;
-    --text-main: #1a1a1a;
-    --text-muted: #65676b;
-    --accent-blue: #0044cc;
-    --accent-blue-dark: #0033aa;
-    --accent-gold: #c5a059;
-    --border-light: rgba(0, 0, 0, 0.1);
-    --header-height: 56px;
-    --max-width: 1400px;
+    --accent-bg: #f1efe8;
+    --text-main: #181a1f;
+    --text-muted: #525866;
 
-    /* Glassmorphism & UI Accents */
-    --glass-bg: rgba(255, 255, 255, 0.8);
-    --glass-border: transparent;
-    --nav-button-border: rgba(0, 0, 0, 0.4);
-    --mega-menu-bg: rgba(242, 244, 248, 0.01);
+    --accent-primary: #1d3557;
+    --accent-primary-hover: #14263f;
+    --accent-brass: #8a692b;
+    --accent-hover: #1d3557;
+    --accent-hover-bg: rgba(29, 53, 87, 0.06);
+    --accent-hover-tint: rgba(29, 53, 87, 0.16);
+    --accent-blue: #1d3557;
+    --accent-blue-dark: #14263f;
+    --accent-gold: #8a692b;
 
-    /* Notification & Note Blocks */
-    --note-bg: #fffcf0;
-    --note-border: #e6db55;
-    --accent-bg: #f8f9fa;
+    --border-light: rgba(24, 26, 31, 0.12);
+    --border-strong: rgba(24, 26, 31, 0.24);
+    --note-bg: #f6f3e8;
+    --note-border: rgba(138, 105, 43, 0.35);
 
-    /* Shadows & Elevation */
-    --card-shadow: rgba(0, 0, 0, 0.06);
-    --card-shadow-hover: rgba(0, 0, 0, 0.15);
-    --card-border-deco: rgba(0, 0, 0, 0.08);
-    --search-border: #71767b;
-    --search-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-
-    /* Hero Section Specifics (Light Mode) */
-    --hero-bg: radial-gradient(circle at 50% 45%, #ffffff 0%, #737373 100%);
-    --hero-text: #000000;
-    --hero-text-muted: #404040;
-    --hero-shadow: rgba(0, 0, 0, 0.05);
-    --hero-icon-filter: brightness(0) opacity(0.5);
-    --hero-map-opacity: 0.12;
+    --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.09);
+    --hero-map-opacity: 0.06;
     --hero-map-filter: none;
-    --button-hover-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    --card-link-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    --card-text-muted: #3f3f46;
-    --card-text-hover: #000000;
+
+    --header-height: 60px;
+    --max-width: 1180px;
+    --prose-measure: 68ch;
+    --radius-sm: 4px;
+    --radius-md: 6px;
 }
 
-/* 
-    Dark Theme Overrides 
-    Global modifications for high-contrast dark mode.
-*/
+/* Dark theme token overrides for low-glare reading. */
 :root.dark-theme {
-    --bg-page: #0d1117;
-    --bg-card: #161b22;
-    --text-main: #e6edf3;
-    --text-muted: #8b949e;
-    --accent-blue: #58a6ff;
-    --accent-blue-dark: #388bfd;
-    --border-light: rgba(255, 255, 255, 0.1);
-    --glass-bg: rgba(22, 27, 34, 0.8);
-    --mega-menu-bg: rgba(25, 30, 38, 0.01);
-    --glass-border: transparent;
-    --note-bg: rgba(230, 219, 85, 0.08);
-    --note-border: rgba(230, 219, 85, 0.3);
-    --accent-bg: #21262d;
-    --card-shadow: rgba(255, 255, 255, 0.05);
-    --card-shadow-hover: rgba(255, 255, 255, 0.12);
-    --card-border-deco: rgba(255, 255, 255, 0.06);
-    --search-border: rgba(255, 255, 255, 0.35);
-    --search-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
-    --hero-bg: radial-gradient(circle at 50% 45%, #0d1117 0%, #000000 100%);
-    --hero-text: #ffffff;
-    --hero-text-muted: rgba(255, 255, 255, 0.7);
-    --hero-shadow: rgba(0, 0, 0, 0.6);
-    --hero-icon-filter: brightness(0) invert(1) opacity(0.8);
-    --nav-button-border: rgba(255, 255, 255, 0.4);
-    --hero-map-opacity: 0.07;
-    --hero-map-filter: invert(1) brightness(1.2);
-    --button-hover-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    --card-link-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
-    --card-text-muted: #d4d4d8;
-    --card-text-hover: #ffffff;
+    --bg-page: #111316;
+    --bg-card: #181b20;
+    --accent-bg: #20242b;
+    --text-main: #e9e7e2;
+    --text-muted: #9ba1ac;
+
+    --accent-primary: #7aa2f7;
+    --accent-primary-hover: #9ab8fa;
+    --accent-brass: #c9a45c;
+    --accent-hover: #7aa2f7;
+    --accent-hover-bg: rgba(122, 162, 247, 0.1);
+    --accent-hover-tint: rgba(122, 162, 247, 0.22);
+    --accent-blue: #7aa2f7;
+    --accent-blue-dark: #9ab8fa;
+    --accent-gold: #c9a45c;
+
+    --border-light: rgba(233, 231, 226, 0.12);
+    --border-strong: rgba(233, 231, 226, 0.24);
+    --note-bg: rgba(201, 164, 92, 0.08);
+    --note-border: rgba(201, 164, 92, 0.32);
+
+    --shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --hero-map-opacity: 0.05;
+    --hero-map-filter: invert(1);
 }
 
-/* 
-    2. BASE RESET & TYPOGRAPHY 
-    Foundational styles and cross-browser resets.
-*/
-
-* {
+/* Base reset, browser surface theming, and focus visibility. */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* 
-    Html Base Configuration 
-    Sets up scroll padding and ensures the viewport is at least full height.
-*/
 html {
     scroll-padding-top: var(--header-height);
     min-height: 100vh;
     scrollbar-gutter: stable;
 }
 
-/* 
-    Body Layout 
-    Establishes the core typography and flexbox wrapper for sticky footers.
-*/
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-ui);
     background-color: var(--bg-page);
     color: var(--text-main);
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* 
-    Content Shell 
-    Main wrapper that expands to fill available space.
-*/
-#content-shell {
-    flex: 1 0 auto;
+::selection {
+    background-color: var(--accent-hover-tint);
+    color: var(--text-main);
 }
 
-/* 
-    Home Scroll Lock 
-    Prevents scrolling on the home page when using the layer system.
-*/
-body.is-home {
-    overflow: hidden;
+:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }
 
-/* 
-    Inner Content Padding 
-    Ensures non-home pages don't slide under the fixed header.
-*/
-body:not(.is-home) #content-shell {
-    padding-top: var(--header-height);
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
 }
 
-/* 
-    Webkit Scrollbar 
-    Custom scrollbar styling for Chrome/Safari.
-*/
 ::-webkit-scrollbar {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
 }
 
-/* 
-    Webkit Scrollbar Track 
-    The background area of the scrollbar.
-*/
 ::-webkit-scrollbar-track {
     background: transparent;
 }
 
-/* 
-    Webkit Scrollbar Thumb 
-    The draggable handle of the scrollbar.
-*/
 ::-webkit-scrollbar-thumb {
-    background-color: var(--text-muted);
-    border-radius: 100px;
-    border: 4px solid transparent;
+    background-color: var(--border-strong);
+    border-radius: 5px;
+    border: 2px solid transparent;
     background-clip: content-box;
-    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 
-    Webkit Scrollbar Thumb Hover 
-    Interactive state for the scrollbar handle.
-*/
-/* 
-    Webkit Scrollbar Thumb Hover 
-    Applies the theme-adaptive hover color (brown/yellow) to the scrollbar thumb when hovered.
-*/
-::-webkit-scrollbar-thumb:hover {
-    background-color: var(--accent-hover);
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-prose);
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
 }
 
-/* 
-    Firefox Scrollbar Support 
-    Standard scrollbar properties for Firefox.
-*/
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--text-muted) transparent;
+a {
+    color: var(--accent-primary);
+    text-underline-offset: 0.18em;
 }
 
-/* 
-    3. HEADER & NAVIGATION 
-    Main site navigation and theme management.
-*/
+a:hover {
+    color: var(--accent-primary-hover);
+}
 
-/* 
-    Site Header 
-    Fixed top navigation bar with theme-aware transparency.
-*/
+#content-shell {
+    flex: 1 0 auto;
+    padding-top: var(--header-height);
+}
+
+body.is-home #content-shell {
+    padding-top: 0;
+}
+
+/* Header and navigation bar (primary consumer: index.html, pages/dossiers.html). */
 .site-header {
-    background-color: var(--bg-card);
-    border-bottom: 1px solid var(--border-light);
-    height: var(--header-height);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
+    height: var(--header-height);
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
     z-index: 1000;
     display: flex;
     align-items: center;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* 
-    Header Hero Mode 
-    Specific styling for the header when it overlaps the hero section.
-*/
-.header-hero-mode {
-    background-color: var(--bg-card);
-    border-bottom-color: var(--border-light);
-}
-
-/* 
-    Nav Container 
-    Centering wrapper for header content with responsive padding.
-*/
 .nav-container {
-    width: 100%;
-    max-width: var(--max-width);
+    width: min(var(--max-width), calc(100% - 3rem));
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 0 3rem;
-    position: relative;
-    z-index: 10;
+    justify-content: space-between;
+    gap: 1.5rem;
 }
 
-/* 
-    Header Brand 
-    Logo/title area with bold typography.
-*/
 .header-brand {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 800;
+    font-family: var(--font-prose);
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     text-decoration: none;
     color: var(--text-main);
-    transition: color 0.3s ease;
-    letter-spacing: -0.5px;
-    position: relative;
-    padding-right: 2rem;
+    white-space: nowrap;
 }
 
-/* 
-    Hero Mode Brand 
-    Overrides brand color in hero mode.
-*/
-.header-hero-mode .header-brand {
-    color: var(--hero-text);
-}
-
-/* 
-    Header Links List 
-    Unordered list containing the primary navigation items.
-*/
 .header-links {
     list-style: none;
     display: flex;
-    gap: 3rem;
+    align-items: center;
+    gap: 0.5rem;
     margin-left: auto;
 }
 
-/* 
-    Nav Link Item 
-    Individual navigation link with pill-style borders.
-*/
-.header-links>li>a {
+.header-links > li > a {
+    display: inline-block;
     text-decoration: none;
-    color: var(--text-main);
-    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 6px 16px;
-    display: block;
-    position: relative;
-    transition: all 0.3s ease;
-    border: 1px solid var(--nav-button-border);
-    border-radius: 6px;
-    background: transparent;
+    letter-spacing: 0.06em;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-/* 
-    Hero Mode Links 
-    Adjusts link colors for high-contrast hero backgrounds.
-*/
-.header-hero-mode .header-links>li>a {
-    color: var(--hero-text-muted);
-}
-
-/* 
-    Nav Link Hover 
-    Gives the button a solid white background, a stronger border, and casts an external 
-    elevation shadow to make the pill button appear to float without bleeding shadows internally.
-*/
-.header-links>li>a:hover {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-/* 
-    Dark Mode Nav Link Hover 
-    Provides a solid, warm charcoal-brown background, cream text pop, 
-    and a distinct warm shadow for active visibility in dark mode.
-*/
-.dark-theme .header-links>li>a:hover {
-    color: #f4eee5;
-    background-color: #2d2822;
-    border-color: rgba(238, 231, 220, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 1px rgba(238, 231, 220, 0.15);
-}
-
-/* 
-    Hero Mode Link Hover 
-    Gives the button a solid theme-based background and shadow when hovered in hero mode.
-*/
-.header-hero-mode .header-links>li>a:hover {
-    color: var(--hero-text);
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: var(--hero-text);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-
-
-/* 
-    Theme Toggle Button 
-    Switcher for light/dark modes.
-*/
-.theme-toggle {
-    background: none;
-    border: 1px solid var(--nav-button-border);
-    cursor: pointer;
+.header-links > li > a:hover {
     color: var(--text-main);
-    display: flex;
+    background-color: var(--accent-bg);
+}
+
+.header-links > li > a.active {
+    color: var(--text-main);
+    border-color: var(--border-light);
+    background-color: var(--accent-bg);
+}
+
+/* Theme toggle button and SVG mask icons (primary consumer: index.html). */
+.theme-toggle {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-    margin-left: 2rem;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-/* 
-    Theme Toggle Hover 
-    Gives the toggle a solid white background, a stronger border, and casts an external 
-    elevation shadow to make the button appear to float.
-*/
 .theme-toggle:hover {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: var(--accent-bg);
+    border-color: var(--border-strong);
 }
 
-/* 
-    Dark Mode Theme Toggle Hover 
-    Gives the toggle a solid, warm charcoal-brown background, cream icon coloring, 
-    and a prominent warm external elevation shadow in dark theme.
-*/
-.dark-theme .theme-toggle:hover {
-    color: #f4eee5;
-    background-color: #2d2822;
-    border-color: rgba(238, 231, 220, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 1px rgba(238, 231, 220, 0.15);
-}
-
-/* 
-    Hero Mode Theme Toggle 
-    Contrast adjustments for the toggle button in hero mode.
-*/
-.header-hero-mode .theme-toggle {
-    color: var(--hero-text);
-}
-
-/* 
-    Hero Mode Theme Toggle Hover 
-    Enhances borders and adds solid shadows when hovering the toggle in hero overlay mode.
-*/
-.header-hero-mode .theme-toggle:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: var(--hero-text);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* 
-    Theme Icon
-*/
 .theme-icon {
-    display: block !important;
-    width: 20px !important;
-    height: 20px !important;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
 }
 
-.theme-icon.is-hidden {
-    display: none !important;
+.theme-icon.icon-sun {
+    mask-image: url('../svg/sun.svg');
+    -webkit-mask-image: url('../svg/sun.svg');
 }
 
-/* 
-    4. MEGA MENU SYSTEM 
-    Large multi-column dropdowns for detailed navigation.
-*/
+.theme-icon.icon-moon {
+    mask-image: url('../svg/moon.svg');
+    -webkit-mask-image: url('../svg/moon.svg');
+}
 
-/* 
-    Mega Menu Trigger 
-    Identifies a nav item that contains a mega menu.
-*/
+/* Mega-menu quick index (primary consumer: index.html, js/dossier-manager.js). */
 .has-mega-menu {
     position: static;
 }
 
-/* 
-    Mega Menu Panel 
-    Full-width dropdown container with visibility management.
-*/
 .mega-menu {
     position: fixed;
-    top: 0;
+    top: var(--header-height);
     left: 0;
-    width: 100vw;
+    width: 100%;
     background-color: var(--bg-card);
-    border-bottom: 1px solid var(--card-border-deco);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-popover);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.15s ease, visibility 0s linear 0.15s;
-    padding: 0;
     z-index: 950;
-    max-height: 80vh;
+    max-height: 75vh;
     overflow-y: auto;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
 }
 
-/* 
-    Mega Menu Hover Logic 
-    Triggers display based on parent hover or menu hover.
-*/
-.site-header:has(.has-mega-menu:hover)+.mega-menu,
-.mega-menu:hover {
+.site-header:has(.has-mega-menu:hover) + .mega-menu,
+.site-header:has(.has-mega-menu:focus-within) + .mega-menu,
+.mega-menu:hover,
+.mega-menu:focus-within {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.15s ease, visibility 0s linear 0s;
+    transition: opacity 150ms ease, visibility 0s linear 0s;
 }
 
-/* 
-    Mega Menu Content Wrapper 
-    Internal padding and centering for mega menu content.
-*/
 .mega-menu-content {
-    max-width: var(--max-width);
+    width: min(var(--max-width), calc(100% - 3rem));
     margin: 0 auto;
+    padding: 1.75rem 2.5rem;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
-    padding: calc(var(--header-height) + 3rem) 4rem 3rem 4rem;
-    position: relative;
+    gap: 1.25rem;
 }
 
-/* 
-    Mega Menu Navigation Arrows 
-    Interactive controls for switching between menu pages/categories.
-*/
-.mega-menu-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    /* Vertical center only - allowed */
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    transition: color 0.2s ease, padding 0.2s ease;
-    padding: 1rem;
-    z-index: 10001;
-}
-
-/* 
-    Mega Menu Nav Arrows (Prev/Next) 
-    Specific positioning for the directional arrows.
-*/
-.mega-menu-nav.prev {
-    left: 0.5rem;
-}
-
-.mega-menu-nav.next {
-    right: 0.5rem;
-}
-
-/* 
-    Mega Menu Nav Hover 
-    Feedback on arrow interaction.
-*/
-.mega-menu-nav:hover:not(.disabled) {
-    color: var(--text-main);
-}
-
-/* 
-    Mega Menu Nav Arrow Hover Effects 
-    Uses margin/padding instead of translate for directional feedback.
-*/
-.mega-menu-nav.next:hover:not(.disabled) {
-    padding-right: 1.25rem;
-}
-
-.mega-menu-nav.prev:hover:not(.disabled) {
-    padding-left: 1.25rem;
-}
-
-/* 
-    Disabled Nav Arrow 
-    Visual state for inactive controls.
-*/
-.mega-menu-nav.disabled {
-    opacity: 0.1;
-    cursor: default;
-}
-
-/* Layout grid inside the mega menu organizing dossier links into dynamic columns. */
 .mega-menu-grid {
     display: grid;
-    grid-auto-flow: row;
-    gap: 0.5rem 3rem;
-    flex-grow: 1;
+    gap: 0.45rem 2rem;
     width: 100%;
 }
 
-/* Configures the mega menu grid columns for 4-column layouts. */
-.mega-menu-grid.columns-4 {
-    grid-template-columns: repeat(4, 1fr);
-}
+.mega-menu-grid.columns-4 { grid-template-columns: repeat(4, 1fr); }
+.mega-menu-grid.columns-3 { grid-template-columns: repeat(3, 1fr); }
+.mega-menu-grid.columns-2 { grid-template-columns: repeat(2, 1fr); }
+.mega-menu-grid.columns-1 { grid-template-columns: 1fr; }
 
-/* Configures the mega menu grid columns for 3-column layouts. */
-.mega-menu-grid.columns-3 {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-/* Configures the mega menu grid columns for 2-column layouts. */
-.mega-menu-grid.columns-2 {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-/* Configures the mega menu grid columns for 1-column mobile layouts. */
-.mega-menu-grid.columns-1 {
-    grid-template-columns: repeat(1, 1fr);
-}
-
-/* 
-    Mega Menu Link Item 
-    Individual entry in the mega menu grid.
-*/
 .mega-menu-item-link a {
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: color 0.2s ease, text-shadow 0.2s ease;
     display: block;
-    padding: 1px 0;
+    padding: 0.25rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* 
-    Mega Menu Link Hover 
-    Focus effect for grid links.
-*/
 .mega-menu-item-link a:hover {
-    color: var(--text-main);
-    text-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
+    color: var(--accent-primary);
     text-decoration: underline;
 }
 
-/* 
-    Mega Menu Category 
-    Group header within the mega menu.
-*/
-.mega-menu-category h4 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 0.25rem;
-    padding-bottom: 0.2rem;
-    border-bottom: 1px solid var(--border-light);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* 
-    Mega Menu List 
-    Simple vertical list for categorized links.
-*/
-.mega-menu-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-/* 
-    Mega Menu More Link 
-    Centering for 'view all' style buttons in menus.
-*/
-.mega-menu-more {
-    margin: 0.25rem auto 0 auto;
-}
-
-/* 
-    Mega Menu Animation 
-    Reveal effect using opacity (no translate).
-*/
-@keyframes megaMenuReveal {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* 
-    5. HERO & HOME SYSTEM 
-    Full-screen experiential layouts for the landing page.
-*/
-
-/* 
-    Home Viewport Container 
-    The main container for the home page's layered architecture.
-*/
-.home-viewport {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-}
-
-/* 
-    Home Layer Base 
-    Shared properties for the hero and dashboard layers.
-*/
-.home-layer {
+.mega-menu-nav {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    will-change: opacity, transform, filter;
-}
-
-/* 
-    Hero Layer 
-    The primary landing section with background and interactive canvas.
-*/
-.hero-layer {
-    z-index: 2;
-    background: var(--hero-bg);
-    text-align: center;
-    padding: 0 2rem;
-    transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
-        filter 600ms cubic-bezier(0.4, 0, 0.2, 1),
-        background 0.3s ease;
-    overflow: hidden;
-}
-
-/* 
-    Hero Layer Noise Overlay 
-    Subtle texture to add depth to the hero background.
-*/
-.hero-layer::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0.04;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-}
-
-/* 
-    Hero Map Overlay
-    Renders a subtle world map outline in the background of the hero section,
-    with theme-specific filters and opacity levels for maximum contrast.
-*/
-.hero-map-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: url('../svg/world-map-outline-isolated-on-transparent-background-free-png.webp');
-    background-repeat: no-repeat;
-    background-position: center 45%;
-    background-size: min(90%, 1100px);
-    opacity: var(--hero-map-opacity);
-    filter: var(--hero-map-filter);
-    pointer-events: none;
-}
-
-/* 
-    Responsive Hero Map Overlay
-    Swaps the background world map to a half-resolution image on mobile screens 
-    and tablets (under 768px width) to reduce memory overhead and load times.
-*/
-@media (max-width: 768px) {
-    .hero-map-overlay {
-        background-image: url('../svg/world-map-outline-isolated-on-transparent-background-free-png-small.webp');
-    }
-}
-
-/* 
-    Hero Layer Exit Animation 
-    Smoothly fades and blurs the hero when entering the dashboard.
-*/
-.hero-layer.is-exiting {
-    opacity: 0;
-    filter: blur(8px);
-    pointer-events: none;
-    animation: heroZoomOut 650ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* 
-    Hero Layer Hide 
-    Complete removal from visibility.
-*/
-.hero-layer.is-hidden {
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* 
-    Hero Layer Entry Animation 
-    Reverse of the exit animation for returning to home.
-*/
-.hero-layer.is-entering {
-    visibility: visible;
-    pointer-events: auto;
-    animation: heroZoomIn 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* 
-    Hero Main Container 
-    Wrapper for centered text and search content in the hero.
-*/
-.hero-main-container {
-    position: absolute;
-    inset: 0;
-    z-index: 950;
-    pointer-events: none;
-}
-
-/* 
-    Hero Content 
-    Text block containing the main headline and subtext.
-*/
-.hero-content {
-    position: absolute;
-    bottom: calc(55% + 4rem);
-    left: 50%;
-    transform: translateX(-50%);
-    /* Allowed for static centering */
-    width: 100%;
-    max-width: 900px;
-    text-align: center;
-    padding: 0 2rem;
-    pointer-events: auto;
-}
-
-/* 
-    Hero Headline 
-    Main title with responsive sizing.
-*/
-.hero-content h1 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    color: var(--hero-text);
-    letter-spacing: -1.2px;
-    text-shadow: 0 4px 30px var(--hero-shadow);
-}
-
-/* 
-    Hero Paragraph 
-    Subtext describing the site's purpose.
-*/
-.hero-content p {
-    font-size: clamp(0.82rem, 1.2vw, 0.96rem);
-    color: var(--hero-text-muted);
-    max-width: 580px;
-    margin: 0 auto;
-    line-height: 1.4;
-}
-
-/* 
-    Dashboard Layer 
-    The secondary layer containing dossiers and main content.
-*/
-.dashboard-layer {
-    z-index: 1;
-    background-color: var(--bg-page);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    overflow-y: auto;
-    overflow-x: hidden;
-    transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1),
-        filter 500ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 
-    Dashboard Layer Reveal 
-    Animation for transitioning into the dashboard view.
-*/
-.dashboard-layer.is-entering {
-    z-index: 3;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    animation: dashboardReveal 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* 
-    Dashboard Visibility 
-    Static visible state.
-*/
-.dashboard-layer.is-visible {
-    z-index: 3;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* 
-    Dashboard Exit Animation 
-    Smoothly hides the dashboard when returning to hero.
-*/
-.dashboard-layer.is-exiting {
-    z-index: 3;
-    animation: dashboardExit 400ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    pointer-events: none;
-}
-
-/* 
-    Dashboard Back Strip 
-    Interactive link to return to the hero landing page.
-*/
-.dashboard-back-strip {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 0;
-    margin-bottom: 1.5rem;
-    cursor: default;
-    color: var(--accent-gold);
-    font-size: 1.35rem;
-    font-weight: 700;
-    text-transform: none;
-    letter-spacing: 0.02em;
-    opacity: 1;
-    transition: none;
-    width: 100%;
-    pointer-events: none;
-}
-
-.dashboard-back-strip:hover {
-    color: var(--accent-gold);
-    opacity: 1;
-}
-
-/* 
-    Hero Zoom & Dashboard Transitions 
-    Scale-based animations for the home experience (allowed).
-*/
-@keyframes heroZoomOut {
-    0% {
-        opacity: 1;
-        scale: 1;
-        filter: blur(0);
-    }
-
-    100% {
-        opacity: 0;
-        scale: 1.15;
-        filter: blur(8px);
-    }
-}
-
-@keyframes heroZoomIn {
-    0% {
-        opacity: 0;
-        scale: 1.15;
-        filter: blur(8px);
-    }
-
-    100% {
-        opacity: 1;
-        scale: 1;
-        filter: blur(0);
-    }
-}
-
-@keyframes dashboardReveal {
-    0% {
-        opacity: 0;
-        scale: 0.93;
-        filter: blur(4px);
-    }
-
-    100% {
-        opacity: 1;
-        scale: 1;
-        filter: blur(0);
-    }
-}
-
-@keyframes dashboardExit {
-    0% {
-        opacity: 1;
-        scale: 1;
-        filter: blur(0);
-    }
-
-    100% {
-        opacity: 0;
-        scale: 0.93;
-        filter: blur(4px);
-    }
-}
-
-/* 
-    6. SEARCH & SUGGESTIONS 
-    Unified search interface for navigating the dossier database.
-*/
-
-/* 
-    Hero Search Wrapper 
-    Centralized positioning for the main search bar on the hero.
-*/
-.hero-search-wrapper {
-    position: absolute;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    max-width: 760px;
-    padding: 0 2rem;
-    pointer-events: auto;
-}
-
-/* 
-    Search Input Pill 
-    Premium, rounded search input used on the hero page.
-*/
-.search-input-pill {
-    width: 100%;
-    padding: 1.1rem 2.35rem;
-    font-family: 'Noto Sans', sans-serif;
-    font-size: 1.08rem;
-    border: 2px solid var(--search-border);
-    border-radius: 50px;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    outline: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: var(--search-shadow);
-}
-
-.search-input-pill::placeholder {
-    color: #9ca3af;
-}
-
-/* 
-    Search Input Pill States 
-    Interactive feedback (Scale is allowed for tactile depth).
-*/
-/* 
-    Search Input Pill Hover State (Legacy)
-    Applies a theme-adaptive warm hover shadow to the search input pill.
-*/
-.search-input-pill:hover {
-    box-shadow: var(--search-shadow), 0 0 15px var(--accent-hover-shadow-tint);
-}
-
-/* 
-    Search Input Pill Focus State (Legacy)
-    Applies the theme-adaptive accent hover border color and a distinct halo on focus.
-*/
-.search-input-pill:focus {
-    border-color: var(--accent-hover);
-    box-shadow: 0 10px 30px var(--accent-hover-shadow-tint);
-    scale: 1.01;
-}
-
-/* 
-    Generic Search Input 
-    Standard squared input for inventory and legend pages.
-*/
-.search-input {
-    width: 100%;
-    padding: 0.8rem 1.25rem;
-    border: 2px solid var(--search-border);
-    border-radius: 8px;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: var(--search-shadow);
-}
-
-/* 
-    Generic Search Input Focus State (Legacy)
-    Applies the theme-adaptive accent hover border color and focus halo shadow when the input is focused.
-*/
-.search-input:focus {
-    border-color: var(--accent-hover);
-    box-shadow: 0 0 0 3px var(--accent-hover-shadow-tint);
-}
-
-/* 
-    Search Suggestions Container 
-    Glassmorphic dropdown panel for real-time search results.
-*/
-.search-suggestions {
-    position: absolute;
-    top: calc(100% + 0.75rem);
-    left: 0;
-    right: 0;
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-light);
-    border-radius: 24px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-    overflow: hidden;
-}
-
-/* 
-    Search Suggestion Item 
-    Individual interactive result within the suggestion list.
-*/
-.search-suggestion {
-    appearance: none;
-    width: 100%;
-    border: 0;
+    top: 50%;
+    transform: translateY(-50%);
     background: transparent;
-    display: flex;
-    align-items: center;
-    text-align: left;
-    padding: 0.65rem 1.25rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-/* 
-    Search Suggestion Item Hover and Focus States (Legacy)
-    Applies a theme-adaptive light background tint when hovering search suggestions.
-*/
-.search-suggestion:hover,
-.search-suggestion:focus-visible {
-    background: var(--accent-hover-bg);
-    outline: none;
-}
-
-.search-suggestion+.search-suggestion {
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.search-suggestion-title {
-    color: var(--text-main);
-    font-weight: 700;
-    font-size: 0.98rem;
-}
-
-.search-suggestions-empty {
-    padding: 1rem 1.25rem;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
-/* 
-    7. DASHBOARD & GRID 
-    Main layout systems for content browsing.
-*/
-
-/* 
-    Dashboard Section 
-    Large outer container for dossier cards and primary landing content.
-*/
-.dashboard-section {
-    width: 96%;
-    max-width: 1320px;
-    margin: 2rem auto;
-    padding: 2rem 0 4rem 0;
-}
-
-/* 
-    Card Grid 
-    Responsive grid for displaying info cards across the dashboard.
-*/
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-/* 
-    Info Card 
-    Premium card component with unique rounded corners, doubled border thickness (2px), 
-    and hover elevation.
-*/
-.info-card {
-    background: var(--bg-card);
-    border: 2px solid var(--card-border-deco);
-    border-right: 4px solid var(--card-border-deco);
-    border-bottom: 4px solid var(--card-border-deco);
-    padding: 1.5rem 1.5rem 4rem 1.5rem;
-    border-radius: 0 24px 0 0;
-    box-shadow: 0 8px 25px var(--card-shadow);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
-    opacity: 0;
-    /* Default hidden for reveal animation */
-}
-
-/* 
-    Info Card Reveal 
-    Trigger class for the stagger-in animation.
-*/
-.info-card.card-reveal {
-    animation: cardStaggerIn 225ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes cardStaggerIn {
-    0% {
-        opacity: 0;
-        scale: 0.96;
-    }
-
-    100% {
-        opacity: 1;
-        scale: 1;
-    }
-}
-
-.info-card:hover {
-    box-shadow: 0 15px 40px var(--card-shadow-hover);
-}
-
-.info-card h3 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--text-main);
-}
-
-/* 
-    Info Card Paragraph 
-    Styles the description text inside the card with a highly legible, 
-    theme-aware text color (darker in light mode, lighter in dark mode).
-    Smoothly transitions color on hover of the parent card.
-*/
-.info-card p {
-    font-size: 0.9rem;
-    color: var(--card-text-muted);
-    margin-bottom: 0.5rem;
-    transition: color 0.25s ease;
-}
-
-/* 
-    Info Card Paragraph Hover State 
-    Transitions the card paragraph description text to a darker color in light mode 
-    (and a brighter white in dark mode) for improved emphasis when hovered.
-*/
-.info-card:hover p {
-    color: var(--card-text-hover);
-}
-
-/* 
-    Card Link 
-    Centrally anchored action button within an info card.
-*/
-/* 
-    Card Link (Legacy)
-    Interactive link block nested inside the card component, using theme-adaptive hover colors.
-*/
-.card-link {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: fit-content;
-    text-transform: none;
-    letter-spacing: normal;
-    background-color: transparent !important;
-    background-image: linear-gradient(var(--accent-hover), var(--accent-hover));
-    background-size: 0 3px;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid #b1b4b9;
-}
-
-/* 
-    Card Link Hover State (Legacy)
-    Displays a theme-adaptive 1px border highlight, casts a more prominent 
-    elevation shadow, and shifts the link color on cursor focus. It also transitions 
-    to a solid background color using the theme-aware card background to prevent 
-    the shadow from bleeding through transparent areas, sets font weight to 700 
-    for bolder text, and scales the entire element to 1.02.
-*/
-.card-link:hover {
-    background-size: 100% 3px !important;
-    border-color: var(--accent-hover) !important;
-    color: var(--accent-hover) !important;
-    background-color: var(--bg-card) !important;
-    box-shadow: var(--card-link-hover-shadow);
-    font-weight: 700 !important;
-    scale: 1.02;
-}
-
-/* 
-    8. SEARCH RESULTS PAGE 
-    Specific layout for the dedicated search results view.
-*/
-
-.results-page {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.results-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.results-kicker {
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    color: var(--accent-blue);
-    font-size: 0.72rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.results-search-panel {
-    position: sticky;
-    top: calc(var(--header-height) + 0.75rem);
-    z-index: 940;
-    padding-top: 0.25rem;
-}
-
-.results-summary {
-    display: flex;
-    justify-content: flex-start;
-}
-
-.results-count {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.results-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-/* 
-    Search Result Card 
-    Horizontal layout for dossier results on the results page.
-*/
-.search-result-card {
-    background: var(--bg-card);
     border: 1px solid var(--border-light);
-    padding: 1rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.3s ease;
-}
-
-.search-result-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-.search-result-card__body {
-    flex: 1;
-    min-width: 0;
-}
-
-.search-result-title {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-}
-
-.search-result-summary {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    margin-bottom: 0.5rem;
-}
-
-.search-result-card__actions {
-    display: flex;
-    align-items: flex-start;
-}
-
-.results-empty {
-    text-align: left;
-}
-
-/* 
-    9. LEGEND & INVENTORY 
-    Comprehensive list and table views of the research database.
-*/
-
-.legend-section {
-    margin-top: 3rem;
-}
-
-/* 
-    Alphabet Bar 
-    Horizontal row of filter buttons for finding dossiers by initial letter.
-*/
-.alphabet-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 0.5rem 0;
-}
-
-.alphabet-btn {
-    background: transparent;
-    border: 1px solid var(--card-border-deco);
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    min-width: 30px;
-    text-align: center;
-}
-
-.alphabet-btn:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    color: var(--text-main);
-    border-color: var(--nav-button-border);
-}
-
-.dark-theme .alphabet-btn:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-}
-
-.alphabet-btn.active {
-    background-color: var(--text-main);
-    color: var(--bg-card);
-    border-color: var(--text-main);
-}
-
-.alphabet-btn.disabled {
-    opacity: 0.25;
-    cursor: default;
-    pointer-events: none;
-}
-
-/* 
-    Alphabetical Index Container 
-    Multi-column layout for the legend listing.
-*/
-.alphabet-index-container {
-    columns: 3;
-    column-gap: 4rem;
-}
-
-.alphabet-group {
-    break-inside: avoid;
-    margin-bottom: 2.5rem;
-}
-
-/* 
-    Legend Filter Row 
-    Combines search and category filters for the inventory.
-*/
-.legend-filter-row {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-}
-
-/* 
-    Legend Filter & Sort Controls Selectors
-    Styles the dropdown select components (category, place, and sort) 
-    in the database inventory filter row, matching other system inputs.
-*/
-.category-filter-select {
-    padding: 0.8rem 1.25rem;
-    border: 2px solid var(--search-border);
-    border-radius: 8px;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    outline: none;
-    font-size: 0.9rem;
-    cursor: pointer;
-    min-width: 200px;
-    transition: border-color 0.2s ease;
-}
-
-/* 
-    Legend Filter & Sort Controls Focus Selectors
-    Highlights active select borders using the standard system accent blue color.
-*/
-.category-filter-select:focus {
-    border-color: var(--accent-blue);
-}
-
-
-/* 
-    Legend Table 
-    Institutional-style table for displaying dossier metadata.
-*/
-.legend-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--card-border-deco);
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.legend-table thead th {
-    text-align: left;
-    padding: 0.75rem 1.2rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-    background-color: rgba(0, 0, 0, 0.03);
-    border-bottom: 2px solid var(--card-border-deco);
-}
-
-.dark-theme .legend-table thead th {
-    background-color: rgba(255, 255, 255, 0.03);
-}
-
-.legend-table tbody tr {
-    border-bottom: 1px solid var(--card-border-deco);
-}
-
-.legend-table tbody tr:last-child {
-    border-bottom: none;
-}
-
-.legend-table tbody tr:nth-child(even) {
-    background-color: rgba(0, 0, 0, 0.015);
-}
-
-.dark-theme .legend-table tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.02);
-}
-
-.legend-table td {
-    padding: 0.65rem 1.2rem;
-    vertical-align: top;
-    font-size: 0.9rem;
-}
-
-.legend-link {
-    color: var(--accent-blue);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.legend-link:hover {
-    text-decoration: underline;
-}
-
-/* 
-    Legend Item Description 
-    Styles the dossier summary description column in the database inventory table using an elegant, italicized serif font (Lora/cursive).
-*/
-.legend-desc {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-family: var(--font-heading);
-    font-style: italic;
-}
-
-/* 
-    10. DOSSIER DESIGN SYSTEM 
-    Specialized styles for individual research document pages.
-*/
-
-/* 
-    Dossier Layout 
-    The main container for a dossier page, mimicking an official document.
-*/
-.dossier-layout {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    background: var(--bg-card);
-    padding: 2.25rem;
-    border: 1px solid var(--border-light);
-    margin-bottom: 3rem;
-    font-size: 0.88rem;
-    line-height: 1.55;
-}
-
-/* 
-    Infobox Metadata 
-    Sidebar panel for key dossier facts (Wikipedia-style).
-*/
-.infobox-metadata {
-    float: right;
-    width: 280px;
-    margin-left: 1.5rem;
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--border-light);
-    padding: 0.85rem;
-    background: var(--bg-page);
-    font-size: 0.82rem;
-}
-
-.infobox-metadata h4 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    border-bottom: 1px solid var(--border-light);
-    padding-bottom: 0.4rem;
-    margin-bottom: 0.75rem;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.infobox-table {
-    width: 100%;
-    font-size: 0.8rem;
-    border-collapse: collapse;
-}
-
-.infobox-table th {
-    text-align: left;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border-light);
-    width: 40%;
-}
-
-.infobox-table td {
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border-light);
-}
-
-/* 
-    Dossier Header 
-    Title block for individual dossiers.
-*/
-.dossier-header {
-    margin-bottom: 1.5rem;
-}
-
-.dossier-header h1 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
-    border-bottom: 2px solid var(--text-main);
-    color: var(--text-main);
-    padding-bottom: 0.4rem;
-    margin: 0;
-    letter-spacing: -0.5px;
-}
-
-.dossier-header p {
-    color: var(--text-muted);
-    font-style: italic;
-    margin-top: 0.4rem;
-    font-size: 0.85rem;
-}
-
-/* 
-    Dossier Section Elements 
-    Sub-headings and typographic blocks for research text.
-*/
-.section-title {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border-light);
-    padding-bottom: 0.3rem;
-    letter-spacing: -0.2px;
-}
-
-.dossier-subsection {
-    margin-top: 1rem;
-}
-
-.dossier-subsection h3 {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-bottom: 0.35rem;
-    letter-spacing: -0.1px;
-}
-
-/* 
-    Dossier Quotes 
-    Styled blockquotes for witness testimony or extracted text.
-*/
-.pillar-quote {
-    margin: 1.5rem 0;
-    border-left: 4px solid var(--accent-blue);
-    padding-left: 1rem;
-}
-
-.dossier-quote {
-    font-style: italic;
-    background: var(--bg-page);
-    padding: 1.5rem;
-    border-left: 5px solid #ccc;
-    margin: 1.5rem 0;
-}
-
-/* 
-    Dossier Sources 
-    Reference section at the bottom of dossier documents.
-*/
-.dossier-sources {
-    background: var(--note-bg);
-    border: 1px solid var(--note-border);
-    padding: 0.85rem 1rem;
-}
-
-.dossier-sources .section-title {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
-}
-
-.dossier-sources>p {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-}
-
-.source-item {
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    padding: 0.55rem 0.7rem;
-    font-size: 0.78rem;
-}
-
-.source-item p {
-    margin-bottom: 0.15rem;
-    line-height: 1.4;
-}
-
-/* 
-    11. COMPONENTS & MODULES 
-    Reusable UI blocks used across various pages.
-*/
-
-/* 
-    Common Buttons 
-    Primary and interactive action controls.
-*/
-.btn {
-    appearance: none;
+    border-radius: var(--radius-sm);
+    width: 32px;
+    height: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.8rem 1.5rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border: none;
-    border-radius: 4px;
     cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-/* 
-    Primary Action Button 
-    Styles primary action buttons with the theme-adaptive accent hover color (brown in light mode, yellow in dark mode).
-*/
-.btn-primary {
-    background-color: var(--accent-hover);
-    color: var(--bg-card);
-}
-/* 
-    Primary Action Button in Dark Theme 
-    Ensures primary action button text has high contrast in dark mode.
-*/
-.dark-theme .btn-primary {
-    color: #11100d;
-}
-
-/* 
-    Primary Action Button Hover State 
-    Changes primary button backgrounds to a theme-adaptive darker/brighter hover state background.
-*/
-.btn-primary:hover {
-    background-color: var(--btn-primary-hover);
-}
-
-/* 
-    Action Button 
-    Used for secondary or inline actions (e.g., dossier links).
-*/
-.btn-action {
     color: var(--text-main);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    padding: 0.35rem 1rem;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid var(--border-light);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    width: fit-content;
 }
 
-/* 
-    Action Button Hover State 
-    Highlights action buttons (secondary/inline actions) with the theme-adaptive hover color and a translucent background tint.
-*/
-.btn-action:hover {
-    color: var(--accent-hover);
-    background: var(--accent-hover-bg);
-    border-color: var(--accent-hover);
-}
+.mega-menu-nav.prev { left: 0; }
+.mega-menu-nav.next { right: 0; }
 
-/* 
-    Action Icon 
-    SVG mask icon with directional hover feedback (margin-based).
-*/
-.btn-action .icon,
-.btn-action .icon-inline {
+.mega-menu-nav .icon-left,
+.mega-menu-nav .icon-right {
     display: inline-block;
     width: 14px;
     height: 14px;
@@ -1791,170 +363,830 @@ body:not(.is-home) #content-shell {
     mask-size: contain;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-size: contain;
-    transition: margin 0.2s ease;
 }
 
-.btn-action:hover .icon,
-.btn-action:hover .icon-inline {
-    margin-left: 4px;
+.mega-menu-nav .icon-left {
+    mask-image: url('../svg/arrow-left.svg');
+    -webkit-mask-image: url('../svg/arrow-left.svg');
 }
 
-/* 
-    Action Button Arrow Icon Mask
-    Applies the mask image pointing to the arrow-right SVG for buttons.
-*/
-.btn-action .icon-right,
-.btn-action .icon {
+.mega-menu-nav .icon-right {
     mask-image: url('../svg/arrow-right.svg');
     -webkit-mask-image: url('../svg/arrow-right.svg');
 }
 
-/* 
-    Content Cards 
-    Modular blocks for secondary page content.
-*/
-.content-card {
-    background: var(--bg-card);
+.mega-menu-nav.disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+/* Home frontdesk & search surface (primary consumer: pages/fragments/home.html). */
+.archive-home {
+    width: 100%;
+}
+
+.archive-frontdesk {
+    position: relative;
+    padding: calc(var(--header-height) + 4rem) 1.5rem 3.5rem;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.hero-map-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url('../svg/world-map-outline-isolated-on-transparent-background-free-png.webp');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(85%, 1040px);
+    opacity: var(--hero-map-opacity);
+    filter: var(--hero-map-filter);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .hero-map-overlay {
+        background-image: url('../svg/world-map-outline-isolated-on-transparent-background-free-png-small.webp');
+    }
+}
+
+.hero-main-container {
+    position: relative;
+    z-index: 1;
+    width: min(820px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.hero-content p {
+    max-width: 60ch;
+    margin: 0 auto;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.hero-search-wrapper {
+    position: relative;
+    width: min(640px, 100%);
+}
+
+.archive-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.archive-count-label {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.category-chip-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 760px;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.75rem;
     border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.category-chip:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-hover-bg);
+    color: var(--text-main);
+}
+
+.category-chip-count {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+}
+
+/* Search inputs & dropdown suggestions (primary consumers: home.html, results.html, dossiers.html). */
+.search-input-pill,
+.search-input {
+    width: 100%;
+    padding: 0.85rem 1.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.96rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: border-color 150ms ease;
+}
+
+.search-input-pill:focus,
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-hover-tint);
+}
+
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-popover);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 940;
+    text-align: left;
+}
+
+.search-suggestion {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--border-light);
+    background: transparent;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.search-suggestion:last-child {
+    border-bottom: 0;
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus-visible {
+    background-color: var(--accent-hover-bg);
+    outline: none;
+}
+
+.search-suggestion-title {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.search-suggestion-cat {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.search-suggestions-empty {
+    padding: 0.9rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Dashboard container, cards, and shared buttons (primary consumers: home.html, dossiers.html, about.html). */
+.dashboard-section {
+    width: min(var(--max-width), calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 2.5rem 0 4rem;
+}
+
+.section-header-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-header-row .section-title {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.section-header-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.section-header-link:hover {
+    text-decoration: underline;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.info-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.35rem 1.35rem 3.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: border-color 150ms ease;
+}
+
+.info-card:hover {
+    border-color: var(--border-strong);
+}
+
+.archive-card-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-brass);
+    margin-bottom: 0.45rem;
+}
+
+.info-card h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.info-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.card-link {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.35rem;
+}
+
+.btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+}
+
+.dark-theme .btn-primary {
+    color: #111316;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-primary-hover);
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.8rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-action:hover {
+    background-color: var(--accent-hover-bg);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.btn-action .icon,
+.btn-action .icon-inline {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    background-color: currentColor;
+    mask-image: url('../svg/arrow-right.svg');
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-image: url('../svg/arrow-right.svg');
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+}
+
+.content-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
     padding: 2rem;
 }
 
-/* 
-    Stats Bar 
-    Key metrics visualization.
-*/
-.stats-bar {
-    background-color: var(--glass-bg);
-    border: 1px solid var(--border-light);
-    padding: 1.5rem;
-    margin-bottom: 3rem;
-    display: flex;
-    justify-content: space-around;
+.archive-page-header {
+    max-width: 720px;
+    margin: 0 auto 2rem;
     text-align: center;
 }
 
-.stat-item .label {
-    display: block;
-    font-size: 0.75rem;
-    text-transform: uppercase;
+.archive-page-header h1 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    margin-bottom: 0.6rem;
+}
+
+.archive-page-header p {
     color: var(--text-muted);
-    margin-bottom: 0.25rem;
+    font-size: 0.98rem;
 }
 
-.stat-item .value {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 1.5rem;
+/* Research Database index, alphabet filter, and table (primary consumer: pages/fragments/dossiers.html). */
+.alphabet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.alphabet-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.35rem 0.55rem;
+    min-width: 32px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.alphabet-btn:hover:not(:disabled) {
+    color: var(--text-main);
+    border-color: var(--border-strong);
+    background-color: var(--accent-bg);
+}
+
+.alphabet-btn.active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+}
+
+.dark-theme .alphabet-btn.active {
+    color: #111316;
+}
+
+.alphabet-btn.disabled,
+.alphabet-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.legend-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: var(--accent-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+.category-filter-select {
+    padding: 0.6rem 0.85rem;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.legend-filter-row .search-input {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.88rem;
+    flex: 1 1 220px;
+}
+
+.legend-toolbar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.results-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.legend-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+}
+
+.legend-table thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background-color: var(--accent-bg);
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.74rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
 }
 
-/* 
-    Loaders 
-    Visual indicators for background operations.
-*/
-.loader {
-    width: 48px;
-    height: 48px;
-    background-image: url('../svg/loader.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
+.legend-table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.legend-table tbody tr:last-child {
+    border-bottom: 0;
+}
+
+.legend-table td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    font-size: 0.9rem;
+}
+
+.legend-link {
+    color: var(--accent-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.legend-link:hover {
+    text-decoration: underline;
+}
+
+.legend-category {
     display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent-brass);
+    white-space: nowrap;
 }
 
-.loader-small {
-    width: 24px;
-    height: 24px;
+.legend-desc {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
 }
 
-/* 
-    12. PAGE-SPECIFIC LAYOUTS 
-    Specialized grid systems for secondary pages.
-*/
+.legend-date {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
 
-/* 
-    About Page Grid 
-    Two-column layout for institutional information.
-*/
+/* Dossier reader layout, breadcrumbs, infobox, and sources (primary consumer: pages/dossiers/*.html). */
+.dossier-breadcrumb {
+    max-width: 980px;
+    margin: 0 auto 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.dossier-breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.dossier-breadcrumb a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+
+.breadcrumb-current {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.dossier-layout {
+    max-width: 980px;
+    margin: 0 auto 2.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.98rem;
+    line-height: 1.72;
+}
+
+.dossier-layout::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.dossier-layout p,
+.dossier-layout ul,
+.dossier-layout ol {
+    max-width: var(--prose-measure);
+    margin-bottom: 1rem;
+}
+
+.dossier-layout p:last-child,
+.dossier-layout ul:last-child {
+    margin-bottom: 0;
+}
+
+.dossier-header {
+    border-bottom: 2px solid var(--text-main);
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.dossier-header h1 {
+    font-size: clamp(1.85rem, 4vw, 2.65rem);
+    margin-bottom: 0.55rem;
+}
+
+.dossier-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding-bottom: 0.45rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.dossier-layout h3 {
+    font-family: var(--font-ui);
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.dossier-list-styled,
+.fact-list {
+    padding-left: 1.35rem;
+}
+
+.dossier-list-styled li,
+.fact-list li {
+    margin-bottom: 0.65rem;
+}
+
+.infobox-metadata {
+    float: right;
+    width: 290px;
+    margin: 0 0 1.5rem 2rem;
+    padding: 1rem 1.15rem;
+    background-color: var(--accent-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+}
+
+.infobox-metadata h4 {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.infobox-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.infobox-table th {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.4rem 0.5rem 0.4rem 0;
+    width: 38%;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.infobox-table td {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border-light);
+    overflow-wrap: anywhere;
+}
+
+.infobox-table tr:last-child th,
+.infobox-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.infobox-note {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.pillar-quote,
+.dossier-quote {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.35rem;
+    background-color: var(--accent-bg);
+    border-left: 3px solid var(--accent-brass);
+    font-style: italic;
+}
+
+.dossier-sources {
+    max-width: none;
+    padding: 1.25rem;
+    background-color: var(--note-bg);
+    border: 1px solid var(--note-border);
+    border-radius: var(--radius-md);
+}
+
+.dossier-sources .section-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.85rem;
+}
+
+.source-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.source-item p {
+    max-width: none;
+    margin-bottom: 0.2rem;
+}
+
+.source-item a,
+.cite-link {
+    overflow-wrap: anywhere;
+}
+
+.dossier-related {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* Search results, About, Contact, and Sitemap views. */
+.results-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.results-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.results-search-panel {
+    position: relative;
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.search-result-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+.search-result-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-title {
+    font-size: 1.15rem;
+    margin: 0.25rem 0 0.35rem;
+}
+
+.search-result-summary {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.search-result-card__actions {
+    flex-shrink: 0;
+}
+
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 350px;
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
     gap: 3rem;
     align-items: start;
 }
 
-/* 
-    Contact Page Layout 
-    Split layout for contact info and the feedback form.
-*/
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 4rem;
-    align-items: start;
-}
-
-/* 
-    Sitemap Grid 
-    Hierarchical display of all site content.
-*/
-.sitemap-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2.5rem;
-    align-items: start;
-}
-
-.sitemap-category-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-main);
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-light);
-    margin-bottom: 0.25rem;
-}
-
-.sitemap-list {
-    list-style: none;
+.form-group {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
 }
 
-/* 
-    Form Styles 
-    Interactive elements for data entry.
-*/
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
 .form-label {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--text-main);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.05em;
+    color: var(--text-main);
 }
 
 .form-input {
     width: 100%;
-    padding: 0.8rem 1rem;
-    font-family: inherit;
-    font-size: 1rem;
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
     background-color: var(--bg-page);
     color: var(--text-main);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-input:focus {
     outline: none;
-    border-color: var(--accent-blue);
-    box-shadow: 0 0 0 3px rgba(0, 68, 204, 0.1);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-hover-tint);
 }
 
 textarea.form-input {
@@ -1962,11 +1194,49 @@ textarea.form-input {
     min-height: 120px;
 }
 
-/* 
-    13. AI CHAT WIDGET 
-    Floating assistant interface with glassmorphism.
-*/
+.contact-form-status {
+    padding: 0.65rem 0.85rem;
+    background-color: var(--note-bg);
+    border: 1px solid var(--note-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+}
 
+.sitemap-list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sitemap-category-title {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.sitemap-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.45rem 1.5rem;
+}
+
+.sitemap-list a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.sitemap-list a:hover {
+    text-decoration: underline;
+}
+
+/* Archive Assistant floating widget (primary consumer: index.html, js/ai-chat.js). */
 .ai-chat-widget {
     position: fixed;
     bottom: 1.5rem;
@@ -1980,1835 +1250,280 @@ textarea.form-input {
 }
 
 .chat-toggle {
-    width: 44px;
-    height: 44px;
-    border-radius: 6px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     background-color: var(--bg-card);
-    border: 1px solid var(--nav-button-border);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    box-shadow: var(--shadow-popover);
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--card-shadow);
-    transition: all 0.3s ease;
-    color: var(--text-main);
     pointer-events: auto;
+    transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-/* 
-    AI Chat Toggle Hover State (Legacy)
-    Applies theme-adaptive accent colors to the chat widget toggle trigger on cursor hover.
-*/
 .chat-toggle:hover {
-    background-color: var(--accent-hover-bg);
-    border-color: var(--accent-hover);
-    color: var(--accent-hover);
+    border-color: var(--accent-primary);
+    background-color: var(--accent-bg);
+}
+
+.chat-toggle .chat-icon,
+.chat-close .close-icon,
+.chat-send .send-icon {
+    display: inline-block;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+}
+
+.chat-toggle .chat-icon {
+    width: 20px;
+    height: 20px;
+    mask-image: url('../svg/chat.svg');
+    -webkit-mask-image: url('../svg/chat.svg');
+}
+
+.chat-close .close-icon {
+    width: 14px;
+    height: 14px;
+    mask-image: url('../svg/close.svg');
+    -webkit-mask-image: url('../svg/close.svg');
+}
+
+.chat-send .send-icon {
+    width: 16px;
+    height: 16px;
+    mask-image: url('../svg/send.svg');
+    -webkit-mask-image: url('../svg/send.svg');
 }
 
 .chat-window {
-    width: 320px;
+    width: 340px;
     height: 460px;
-    max-height: calc(85vh - 100px);
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    display: flex;
+    max-height: calc(85vh - 90px);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-popover);
+    display: none;
     flex-direction: column;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
     overflow: hidden;
-    transform-origin: bottom right;
-    scale: 0.9;
-    /* Allowed */
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
     pointer-events: auto;
 }
 
 .chat-window.is-open {
-    opacity: 1;
-    visibility: visible;
-    scale: 1;
-}
-
-.chat-messages {
-    flex: 1;
-    padding: 1.5rem;
-    overflow-y: auto;
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
 }
 
-.message {
-    max-width: 85%;
-    padding: 0.75rem 1rem;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    word-wrap: break-word;
-}
-
-.ai-message {
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    align-self: flex-start;
-    border-bottom-left-radius: 2px;
-    border: 1px solid var(--border-light);
-}
-
-.user-message {
-    background-color: var(--accent-blue);
-    color: #ffffff;
-    align-self: flex-end;
-    border-bottom-right-radius: 2px;
-    box-shadow: 0 4px 12px rgba(0, 68, 204, 0.15);
-}
-
-/* 
-    14. FOOTER 
-    Global site footer and link hierarchies.
-*/
-
-.site-footer {
-    border-top: 1px solid var(--border-light);
-    padding: 2rem 0 1.5rem 0;
-    background: var(--bg-card);
-    flex-shrink: 0;
-    width: 100%;
-    margin-top: auto;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.03);
-}
-
-.footer-container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.footer-header {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-light);
-}
-
-.footer-slogan {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-main);
-    max-width: 600px;
-    line-height: 1.4;
-    margin: 0;
-}
-
-.footer-main {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-.footer-links-vertical {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    list-style: none;
-}
-
-.footer-links-vertical li a {
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-.footer-bottom {
-    width: 100%;
-    text-align: center;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-light);
-    color: var(--text-muted);
-    font-size: 0.85rem;
-}
-
-/* 
-    15. UTILITIES 
-    Global helper classes for common layout needs.
-*/
-
-.hidden,
-.is-hidden {
-    display: none !important;
-}
-
-.u-mt-3 {
-    margin-top: 3rem !important;
-}
-
-.u-mt-1 {
-    margin-top: 1rem !important;
-}
-
-.u-mb-2 {
-    margin-bottom: 2rem !important;
-}
-
-.u-mb-1 {
-    margin-bottom: 1rem !important;
-}
-
-.u-text-center {
-    text-align: center !important;
-}
-
-.u-text-muted {
-    color: var(--text-muted) !important;
-}
-
-.u-font-serif {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
-    font-weight: 700 !important;
-}
-
-.u-uppercase {
-    text-transform: uppercase !important;
-}
-
-.u-flex-column {
-    display: flex;
-    flex-direction: column;
-}
-
-.u-justify-center {
-    justify-content: center !important;
-}
-
-.u-align-start {
-    align-items: flex-start !important;
-}
-
-.u-w-full {
-    width: 100% !important;
-}
-
-/* 
-    Responsive Breakpoints 
-    Adjustments for smaller screens across all modules.
-*/
-
-@media (max-width: 1100px) {
-    .nav-container {
-        padding: 0 1.5rem;
-    }
-
-    .header-links {
-        gap: 1.5rem;
-    }
-
-    .alphabet-index-container {
-        columns: 2;
-    }
-}
-
-@media (max-width: 900px) {
-    .hero-content {
-        bottom: 60%;
-    }
-
-    .hero-search-wrapper {
-        width: 90vw;
-    }
-
-    .about-grid,
-    .contact-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 650px) {
-    .header-links {
-        gap: 0.6rem;
-    }
-
-    .header-brand {
-        font-size: 1rem;
-    }
-
-    .header-links>li>a {
-        font-size: 0.75rem;
-        padding: 4px 8px;
-    }
-
-    .footer-container {
-        padding: 0 2rem;
-    }
-}
-
-/* 
-    16. PREMIUM ARCHIVE REDESIGN (THE ORACLE CYBER-GLASSMORPHIC PORTAL)
-    This section completely overrides earlier dashboard-era and legacy vintage styling.
-    It builds an ultra-premium, high-contrast, modern glassmorphic intelligence HUD interface
-    while maintaining full compatibility with the existing single page application (SPA) routing, 
-    ids, and classes.
-*/
-
-/*
-    :root Selector (Light Theme Design Tokens)
-    Establishes the design tokens, fonts, spacing values, glass effect properties,
-    and light mode color palette using professional slate, neon royal blue, and gold accents.
-*/
-:root {
-    /* Premium Modern Typography Families */
-    --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-    /* Base Colors & Layout */
-    --bg-page: #fbfaf7;
-    --bg-card: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --accent-blue: #1e3a8a;
-    --accent-gold: #b45309;
-    --accent-hover: #92400e; /* Darker warm brown for light mode hover states */
-    --accent-hover-bg: rgba(146, 64, 14, 0.08); /* Translucent warm brown background for hover states */
-    --accent-hover-shadow-tint: rgba(146, 64, 14, 0.15); /* Warm brown shadow tint for hover states */
-    --btn-primary-hover: #78350f; /* Darker brown for primary button hover in light mode */
-    --border-light: rgba(30, 41, 59, 0.1);
-    --header-height: 64px;
-    --max-width: 1200px;
-
-    /* Glassmorphism & UI Accents */
-    --glass-bg: rgba(255, 255, 255, 0.92);
-    --glass-border: rgba(30, 41, 59, 0.1);
-    --nav-button-border: rgba(30, 41, 59, 0.12);
-    --mega-menu-bg: rgba(251, 250, 247, 0.98);
-
-    /* Notification & Note Blocks */
-    --note-bg: rgba(180, 83, 9, 0.05);
-    --note-border: rgba(180, 83, 9, 0.25);
-    --accent-bg: #f1f5f9;
-
-    /* Shadows, Elevation & Glowing Accents */
-    --card-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
-    --card-shadow-hover: 0 18px 36px rgba(30, 41, 59, 0.14), 0 4px 12px rgba(30, 41, 59, 0.06); /* Pronounced double-layered shadow for premium depth on hover */
-    --card-border-deco: rgba(30, 41, 59, 0.12);
-    --search-border: rgba(30, 41, 59, 0.18);
-    --search-shadow: 0 12px 36px rgba(30, 41, 59, 0.06);
-
-    /* Hero Section Specifics (Light Mode) */
-    --hero-bg: linear-gradient(180deg, #fbfaf7 0%, #f0ede4 100%);
-    --hero-text: #1e293b;
-    --hero-text-muted: #64748b;
-    --hero-shadow: rgba(30, 41, 59, 0.05);
-
-    /* Semantic Redesign Tokens */
-    --archive-paper: #ffffff;
-    --archive-ink-soft: #334155;
-    --archive-rule: rgba(30, 41, 59, 0.1);
-    --accent-cyan: #0369a1;
-    --glow-color: transparent;
-    --glass-blur: 8px;
-}
-
-/*
-    :root.dark-theme Selector (Dark Theme Design Tokens)
-    Overrides design tokens for dark theme to implement the premium, scholarly,
-    warm dark-room institutional archive aesthetic.
-*/
-:root.dark-theme {
-    /* Base Colors & Layout */
-    --bg-page: #11100d;
-    --bg-card: #1a1814;
-    --text-main: #eee7dc;
-    --text-muted: #aaa194;
-    --accent-blue: #a4c2a8;
-    --accent-gold: #d5a85c;
-    --accent-hover: #f59e0b; /* Brighter warm yellow/gold for dark mode hover states */
-    --accent-hover-bg: rgba(245, 158, 11, 0.15); /* Translucent bright yellow/gold background for hover states */
-    --accent-hover-shadow-tint: rgba(245, 158, 11, 0.25); /* Warm yellow/gold shadow tint for hover states */
-    --btn-primary-hover: #fbbf24; /* Brighter yellow for primary button hover in dark mode */
-    --border-light: rgba(238, 231, 220, 0.12);
-
-    /* Glassmorphism & UI Accents */
-    --glass-bg: rgba(26, 24, 20, 0.94);
-    --glass-border: rgba(238, 231, 220, 0.12);
-    --nav-button-border: rgba(238, 231, 220, 0.24);
-    --mega-menu-bg: rgba(17, 16, 13, 0.98);
-
-    /* Notification & Note Blocks */
-    --note-bg: rgba(213, 168, 92, 0.1);
-    --note-border: rgba(213, 168, 92, 0.42);
-    --accent-bg: #242119;
-
-    /* Shadows, Elevation & Glowing Accents */
-    --card-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-    --card-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.65), 0 4px 15px rgba(0, 0, 0, 0.45); /* Deep double-layered dark shadow for prominent contrast on dark background hover */
-    --card-border-deco: rgba(238, 231, 220, 0.16);
-    --search-border: rgba(238, 231, 220, 0.24);
-    --search-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
-
-    /* Hero Section Specifics (Dark Mode) */
-    --hero-bg: linear-gradient(180deg, #171511 0%, #0f0e0b 100%);
-    --hero-text: #f4eee5;
-    --hero-text-muted: #b7ad9f;
-    --hero-shadow: rgba(0, 0, 0, 0.35);
-
-    /* Semantic Redesign Tokens */
-    --archive-paper: #1a1814;
-    --archive-ink-soft: #d4cabd;
-    --archive-rule: rgba(238, 231, 220, 0.16);
-    --accent-cyan: #a4c2a8;
-    --glow-color: transparent;
-    --glass-blur: 8px;
-}
-
-/*
-    body Selector (Global Layout and Background)
-    Applies the modern geometric body font, baseline line-height, is-home behavior,
-    and paints a gorgeous futuristic cybernetic grid line pattern on the page background.
-*/
-/* Styles the global document body to set standard typography and default background color. */
-body {
-    font-family: var(--font-body);
-    background: var(--bg-page);
-    color: var(--text-main);
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-/* Styles the global document body in dark mode to apply the dark theme background. */
-.dark-theme body {
-    background: var(--bg-page);
-}
-
-/*
-    body.is-home Selector (Home Page Body Override)
-    Ensures that when on the home view, the body is scrollable organically
-    in the single-page scroll layout.
-*/
-body.is-home {
-    overflow: auto;
-}
-
-/* Styles headings, branded elements, and title selectors with the authoritative serif font family. */
-h1,
-h2,
-h3,
-.u-font-serif,
-.section-title,
-.dossier-header h1,
-.header-brand {
-    font-family: var(--font-heading) !important;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-}
-
-/*
-    .site-header and .header-hero-mode Selector
-    Styles the fixed top header with a sleek glassmorphic container, applying
-    a modern border, low opacity background, and heavy backdrop blur.
-*/
-.site-header,
-.header-hero-mode {
-    background: var(--glass-bg);
-    border-bottom: 1px solid var(--border-light);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    height: var(--header-height);
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-/*
-    .header-brand and .header-hero-mode .header-brand Selector
-    Styles the main portal branding logo, using the tech font, bold weight,
-    and a subtle spacing layout.
-*/
-.header-brand,
-.header-hero-mode .header-brand {
-    color: var(--text-main);
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-/*
-    .header-links Selector
-    Arranges navigation items inside the header flex container with a clean gap.
-*/
-.header-links {
-    gap: 0.75rem;
-    align-items: center;
-}
-
-/*
-    .header-links>li>a and .header-hero-mode .header-links>li>a Selector
-    Formats the nav items as modern capsule outline pills, applying an elegant transition,
-    semi-transparent text, and clear borders.
-*/
-/* Styles the base state of navigation links in the header. */
-.header-links>li>a,
-.header-hero-mode .header-links>li>a {
-    border: 1px solid transparent;
-    border-radius: 4px;
-    padding: 6px 16px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: transparent;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: all 0.25s ease;
-}
-
-/* 
-    Nav Link Hover 
-    Gives the button a solid white background, a stronger border, and casts an external 
-    elevation shadow to make the pill button appear to float without bleeding shadows internally.
-*/
-.header-links>li>a:hover {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-/* 
-    Dark Mode Nav Link Hover 
-    Provides a solid, warm charcoal-brown background, cream text pop, 
-    and a distinct warm shadow for active visibility in dark mode.
-*/
-.dark-theme .header-links>li>a:hover {
-    color: #f4eee5;
-    background-color: #2d2822;
-    border-color: rgba(238, 231, 220, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 1px rgba(238, 231, 220, 0.15);
-}
-
-/* 
-    Active Navigation Links Style
-    Applies the active styling to current navigation link buttons, incorporating a 
-    clean bottom accent indicator (accent gold shadow).
-*/
-.header-links>li>a.active,
-.dark-theme .header-links>li>a.active {
-    box-shadow: inset 0 -2px 0 var(--accent-gold);
-}
-
-
-/* Standardizes borders and sharp border radii for all interactive dashboard controls. */
-.theme-toggle,
-.chat-toggle,
-.btn,
-.btn-action,
-.category-filter-select,
-.search-input,
-.search-input-pill {
-    border-radius: 6px;
-}
-
-/* Styles the theme toggle switcher button container. */
-.theme-toggle {
-    background: transparent;
-    border: 1px solid var(--border-light);
-    color: var(--text-main);
-    transition: all 0.25s ease;
-}
-
-/* Styles the hover state of the theme toggle switcher button in light mode. */
-.theme-toggle:hover {
-    background-color: #ffffff;
-    border-color: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-/* Styles the hover state of the theme toggle switcher button in dark mode. */
-.dark-theme .theme-toggle:hover {
-    color: #f4eee5;
-    background-color: #2d2822;
-    border-color: rgba(238, 231, 220, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 1px rgba(238, 231, 220, 0.15);
-}
-
-/*
-    .mega-menu Selector
-    Formats the dynamic SPA dossier menu panel with modern glassmorphism,
-    thick border separation, and clean floating shadows.
-*/
-.mega-menu {
-    background: var(--mega-menu-bg);
-    border-bottom: 1px solid var(--border-light);
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-}
-
-/*
-    .mega-menu-content Selector
-    Overwrites the category grid container padding and aligns it perfectly.
-*/
-.mega-menu-content {
-    align-items: stretch;
-    padding: calc(var(--header-height) + 2rem) 4rem 2rem;
-}
-
-/*
-    .mega-menu-grid Selector
-    Reduces spacing and configures columns inside the mega menu grid system.
-*/
-/* Overrides mega menu grid spacing to tighten grid gaps inside the premium HUD panel. */
-.mega-menu-grid {
-    gap: 0.5rem 2rem;
-}
-
-/*
-    .mega-menu-item-link a Selector (Mega Menu List Links)
-    Styles the list entries inside the mega menu with a clean body font,
-    muted color, and bottom separator line.
-*/
-.mega-menu-item-link a {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    padding: 0.25rem 0;
-    border-bottom: 1px solid transparent;
-    transition: all 0.2s ease;
-}
-
-/*
-    .mega-menu-item-link a:hover Selector (Mega Menu Link Hover)
-    Highlights links in the mega menu on hover using underlines, text weight,
-    and color shifts without translate Y/X.
-*/
-/*
-    .mega-menu-item-link a:hover Selector (Mega Menu Link Hover)
-    Highlights links in the mega menu on hover with the theme-adaptive hover color (brown/yellow) and a bottom accent line.
-*/
-.mega-menu-item-link a:hover {
-    color: var(--accent-hover);
-    text-decoration: none;
-    border-bottom-color: var(--accent-hover);
-    text-shadow: none;
-}
-
-/*
-    .archive-home and .home-viewport Selector
-    Restructures the SPA Home page viewport to act as a smooth, continuous,
-    non-overlapping single scroll interface.
-*/
-.archive-home,
-.home-viewport {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
-}
-
-/*
-    .archive-home .home-layer, .archive-home .hero-layer, .archive-home .dashboard-layer Selector
-    Deactivates legacy CSS transition animations, making sections appear
-    instantly and scroll organically.
-*/
-.archive-home .home-layer,
-.archive-home .hero-layer,
-.archive-home .dashboard-layer {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    filter: none;
-    animation: none;
-}
-
-/*
-    .archive-frontdesk Selector (Hero Center Desk)
-    Redesigns the main landing section, applying a radiant gradient, deep breathing space,
-    and a clean visual layout.
-*/
-.archive-frontdesk {
-    min-height: 70vh;
-    display: grid;
-    align-items: center;
-    position: relative;
-    padding: calc(var(--header-height) + 5rem) 2rem 5rem;
-    background: var(--hero-bg);
-    border-bottom: 1px solid var(--border-light);
-}
-
-/*
-    .archive-frontdesk::after Selector (Hero Edge Fade Overlay)
-    Adds a subtle dark/light visual gradient strip over the hero area
-    for deep atmospheric integration.
-*/
-.archive-frontdesk::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, transparent 50%, rgba(15, 23, 42, 0.02) 100%);
-    z-index: 1;
-}
-
-/*
-    .hero-main-container Selector
-    Centers the primary text, metadata, and search command pill inside the hero.
-*/
-.hero-main-container {
-    position: relative;
-    inset: auto;
-    z-index: 3;
-    width: min(900px, 100%);
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-}
-
-/*
-    .hero-content Selector
-    Removes fixed absolute coordinates, switching content to static flex flow.
-*/
-.hero-content {
-    position: static;
-    transform: none;
-    padding: 0;
-    max-width: 800px;
-}
-
-/*
-    .archive-kicker, .archive-card-category, .results-kicker Selector
-    Formats meta categories and kickers with uppercase bold lettering,
-    small fonts, and theme accent gold color.
-*/
-.archive-kicker,
-.archive-card-category,
-.results-kicker {
-    display: inline-flex;
-    align-items: center;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-
-
-/*
-    .hero-content h1 Selector (Main Headline Title)
-    Maximizes headline layout with large, clean typography and tight letter spacing.
-*/
-.hero-content h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin: 0.5rem 0 1rem;
-    line-height: 1.1;
-    color: var(--hero-text);
-}
-
-/*
-    .hero-content p Selector (Landing Subtext)
-    Optimizes reading spacing and limits text density on the landing page.
-*/
-.hero-content p {
-    max-width: 620px;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--hero-text-muted);
-}
-
-/*
-    .hero-search-wrapper Selector
-    Formats the center search area, removing absolute coordinates.
-*/
-.hero-search-wrapper {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: min(640px, 100%);
-}
-
-/*
-    .search-input-pill Selector (Command Bar Input)
-    Upgrades the main search input to an ultra-modern command HUD bar,
-    applying a beautiful frame border, deep shadows, and slate background.
-*/
-.search-input-pill {
-    padding: 1.1rem 1.5rem;
-    border: 1px solid var(--search-border);
-    background: var(--bg-card);
-    box-shadow: var(--search-shadow);
-    font-family: inherit;
-    font-size: 1rem;
-    color: var(--text-main);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/*
-    .search-input-pill:focus Selector (Command Bar Focus State)
-    Creates a brilliant cyan/blue neon glowing halo around the input on focus
-    without using unrequested transforms.
-*/
-/* Styles the focused state of the search input bar. */
-.search-input-pill:focus {
-    scale: 1;
-    outline: none;
-    border-color: var(--accent-hover);
-    box-shadow: 0 0 0 3px var(--accent-hover-shadow-tint), var(--search-shadow);
-}
-
-/* Styles the focused state of the search input bar in dark mode. */
-.dark-theme .search-input-pill:focus {
-    border-color: var(--accent-hover);
-    box-shadow: 0 0 0 3px var(--accent-hover-shadow-tint), var(--search-shadow);
-}
-
-/* Styles the floating search suggestions dropdown container. */
-.search-suggestions {
-    border-radius: 6px;
-    border: 1px solid var(--border-light);
-    background: var(--bg-card);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
-}
-
-/* Styles individual rows in the search suggestions dropdown. */
-.search-suggestion {
-    border-bottom: 1px solid var(--border-light);
-    padding: 0.85rem 1.25rem;
-    transition: background 0.2s ease;
-}
-
-/* Styles the hover state of a search suggestion row in light mode. */
-.search-suggestion:hover,
-.search-suggestion:focus-visible {
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the hover state of a search suggestion row in dark mode. */
-.dark-theme .search-suggestion:hover {
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the metadata information grid container in the hero banner. */
-.archive-frontdesk-meta {
-    width: min(640px, 100%);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    background: var(--bg-card);
-    overflow: hidden;
-}
-
-/*
-    .dark-theme .archive-frontdesk-meta Selector (Dark Highlights Panel)
-    Adapts the highlights metadata grid background to dark theme opacity variables.
-*/
-.dark-theme .archive-frontdesk-meta {
-    background: rgba(15, 23, 42, 0.3);
-}
-
-/*
-    .archive-frontdesk-meta > div Selector (Highlights Column)
-    Styles each metadata unit inside the highlights panel with fine separator borders.
-*/
-.archive-frontdesk-meta>div {
-    padding: 0.9rem 1.2rem;
-    border-right: 1px solid var(--border-light);
-    text-align: left;
-}
-
-/*
-    .archive-frontdesk-meta > div:last-child Selector (Highlights Last Column)
-    Removes separator border from the final metadata column.
-*/
-.archive-frontdesk-meta>div:last-child {
-    border-right: 0;
-}
-
-/*
-    .meta-label Selector (Metadata Kicker Label)
-    Formats label headers in columns using the primary body font and small letters.
-*/
-.meta-label {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-}
-
-/*
-    .archive-jump-link Selector (Scroll Jump Indicator)
-    Styles the anchor indicator that scrolls down, formatting it with clean colors.
-*/
-.archive-jump-link {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    margin: 1.5rem auto 0;
-    width: fit-content;
-    color: var(--text-muted);
-    text-decoration: none;
-    z-index: 3;
-    transition: color 0.2s ease;
-}
-
-/*
-    .archive-jump-link:hover Selector (Scroll Indicator Hover)
-    Brightens the text color of the scroll indicator on mouseover.
-*/
-.archive-jump-link:hover {
-    color: var(--text-main);
-}
-
-/*
-    .archive-preview-layer Selector
-    Paints the container of the dossier cards layer with a sleek solid theme color.
-*/
-.archive-preview-layer {
-    background: var(--bg-page);
-}
-
-/*
-    .dashboard-section Selector
-    Applies margins, maximum width limits, and consistent padding for main dashboard views.
-*/
-.dashboard-section {
-    width: min(1180px, calc(100% - 3rem));
-    max-width: none;
-    margin: 0 auto;
-    padding: 4rem 0;
-}
-
-/*
-    .dashboard-back-strip Selector (Featured Header Bar)
-    Formats the subtitle strip above cards, applying a clean color and border-bottom.
-*/
-.dashboard-back-strip {
-    cursor: default;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    opacity: 1;
-    border-bottom: 1px solid var(--border-light);
-    width: 100%;
-    padding-bottom: 1.25rem;
-    margin-bottom: 2rem;
-    text-transform: none;
-    pointer-events: none;
-}
-
-/*
-    .card-grid Selector (Grid Layout)
-    Defines a clean, responsive layout grid for archive record cards.
-*/
-.card-grid {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
-/*
-    .info-card Selector (Futuristic Glass Record Card)
-    Completely transforms the dossier cards into premium glassmorphic HUD capsules,
-    applying a frosted background, accent top border, rounded corners, and glowing shadows.
-*/
-/* Styles the main archive dossier records preview cards with a gold top border. */
-.info-card {
-    align-items: flex-start;
-    min-height: 280px;
-    padding: 1.75rem 1.75rem 4rem;
-    background: var(--bg-card);
-    border: 2px solid var(--border-light);
-    border-top: 3px solid var(--accent-gold);
-    border-radius: 6px;
-    box-shadow: var(--card-shadow);
-    text-align: left;
-    transition: all 0.25s ease;
-}
-
-/* Forces preview cards to be visible on the home screen layout. */
-.archive-home .info-card {
-    opacity: 1;
-}
-
-/* Styles the hover state of the archive dossier card in light mode. */
-.info-card:hover {
-    border-color: var(--accent-hover);
-    box-shadow: var(--card-shadow-hover);
-}
-
-/* Styles the hover state of the archive dossier card in dark mode. */
-.dark-theme .info-card:hover {
-    border-color: var(--accent-hover);
-    box-shadow: var(--card-shadow-hover);
-}
-
-/* Styles the dossier card title on hover. */
-.info-card:hover h3 {
-    color: var(--accent-hover);
-}
-
-/* Styles the dossier card title typography and default margins. */
-.info-card h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin: 0.65rem 0 0.5rem;
-    line-height: 1.3;
-    color: var(--text-main);
-}
-
-/* Styles the description text paragraphs within the dossier cards with a highly legible theme-aware color. */
-.info-card p {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    color: var(--card-text-muted);
-    margin-bottom: 0;
-    transition: color 0.25s ease;
-}
-
-/* 
-    Info Card Paragraph Hover State (Override)
-    Transitions the description text color to be darker in light theme (and lighter in dark theme) 
-    on hover of the parent card.
-*/
-.info-card:hover p {
-    color: var(--card-text-hover);
-}
-
-/* Styles the action button link at the bottom of dossier cards. */
-.card-link {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 1.75rem;
-    right: auto;
-    margin: 0;
-    padding: 6px 16px;
-    border-radius: 4px;
-    border: 1px solid var(--border-light);
-    color: var(--text-muted) !important;
-    background: transparent !important;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 0.2s ease;
-    scale: 1;
-}
-
-/* Styles the hover state of the dossier card action button in light mode when the card is hovered. */
-.info-card:hover .card-link {
-    color: #ffffff !important;
-    border-color: var(--accent-hover);
-    background: var(--accent-hover) !important;
-}
-
-/* Styles the hover state of the dossier card action button in dark mode when the card is hovered. */
-.dark-theme .info-card:hover .card-link {
-    color: #11100d !important;
-    border-color: var(--accent-hover);
-    background: var(--accent-hover) !important;
-}
-
-/* 
-    Card Link Active Hover 
-    Applies the scale (1.02), shadow, and bold font weight (700) only when the user 
-    hovers directly over the button itself.
-*/
-.info-card .card-link:hover {
-    box-shadow: var(--card-link-hover-shadow);
-    font-weight: 700 !important;
-    scale: 1.02;
-}
-
-/*
-    .archive-page-header Selector (Sub-Page Header Section)
-    Centers the titles, kickers, and summaries on all search and database overview pages.
-*/
-.archive-page-header {
-    max-width: 800px;
-    margin: 0 auto 3rem;
-    text-align: center;
-}
-
-/*
-    .archive-page-header h1 Selector
-    Applies massive typography layouts for database catalog heading titles.
-*/
-.archive-page-header h1 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    margin: 0.5rem 0 0.75rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-}
-
-/*
-    .archive-page-header p Selector
-    Styles the subpage header descriptions with a muted grey color.
-*/
-.archive-page-header p {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-}
-
-/*
-    .content-card Selector
-    Redesigns structural cards, applying clean borders, rounded frames, and subtle shadows.
-*/
-.content-card {
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    box-shadow: var(--card-shadow);
-    background: var(--bg-card);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    padding: 2.5rem;
-}
-
-/*
-    .section-title Selector
-    Applies a sleek linear-gradient bottom rule that fades out to the right
-    to produce a modern technical separator.
-*/
-.section-title {
-    border-bottom: 0;
-    position: relative;
-    padding-bottom: 0.5rem;
-    font-size: 1.35rem;
-    color: var(--text-main);
-}
-
-/*
-    .section-title::after Selector (Section Title Gradient Separator Line)
-    Applies the custom accent-to-transparent gradient line under section headings.
-*/
-.section-title::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent-blue) 0%, transparent 100%);
-}
-
-/*
-    .legend-filter-row Selector (Inventory Controls Panel)
-    Paints the background of the filter toolbar with a slate accent backing,
-    applying rounded parameters and comfortable padding.
-*/
-.legend-filter-row {
-    align-items: stretch;
-    padding: 1.25rem;
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    background: var(--accent-bg);
-}
-
-/*
-    .alphabet-bar Selector
-    Lays out alphabet button capsules with optimized gaps.
-*/
-.alphabet-bar {
-    gap: 0.35rem;
-    margin-bottom: 1.5rem !important;
-}
-
-/*
-    .alphabet-btn Selector (Alphabet Filter Capsule)
-    Styles filter letter capsules with small fonts, precise borders, and quick sizing.
-*/
-/* Styles the individual letter filter buttons in the index catalog alphabet bar. */
-.alphabet-btn {
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    background: var(--bg-card);
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    padding: 6px 10px;
-    min-width: 34px;
-    transition: all 0.2s ease;
-}
-
-/* Styles the hover state of the alphabet filter button in light mode. */
-.alphabet-btn:hover {
-    color: var(--text-main);
-    background: var(--accent-hover-bg);
-    border-color: var(--accent-hover);
-}
-
-/* Styles the hover state of the alphabet filter button in dark mode. */
-.dark-theme .alphabet-btn:hover {
-    background: var(--accent-hover-bg);
-    border-color: var(--accent-hover);
-}
-
-/* Styles the active selected state of the alphabet filter button. */
-.alphabet-btn.active {
-    background: var(--accent-hover);
-    color: var(--bg-card) !important;
-    border-color: var(--accent-hover);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-}
-
-/* Styles the active selected state of the alphabet filter button in dark mode. */
-.dark-theme .alphabet-btn.active {
-    color: #11100d !important;
-}
-
-/* Styles the category selectors and search input fields in the library catalog. */
-.category-filter-select,
-.search-input {
-    border: 1px solid var(--border-light);
-    background: var(--bg-card);
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--text-main);
-    transition: all 0.25s ease;
-}
-
-/* Styles the focused outline ring of selectors and input fields in light mode. */
-.category-filter-select:focus,
-.search-input:focus {
-    border-color: var(--accent-hover);
-    outline: none;
-    box-shadow: 0 0 0 3px var(--accent-hover-shadow-tint);
-}
-
-/* Styles the focused outline ring of selectors and input fields in dark mode. */
-.dark-theme .category-filter-select:focus,
-.dark-theme .search-input:focus {
-    border-color: var(--accent-hover);
-    outline: none;
-    box-shadow: 0 0 0 3px var(--accent-hover-shadow-tint);
-}
-
-/* Styles the main inventory record listings database data table. */
-.legend-table {
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-/*
-    .legend-table thead th Selector
-    Applies a clean slate backing, uppercase bold weight, and separator rules
-    for inventory table column headers.
-*/
-.legend-table thead th {
-    background: var(--accent-bg);
-    border-bottom: 1px solid var(--border-light);
-    padding: 1rem 1.25rem;
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-/*
-    .legend-table td Selector
-    Provides spacious padding values inside table data cells.
-*/
-.legend-table td {
-    padding: 1rem 1.25rem;
-}
-
-/*
-    .legend-category Selector (Table Category Capsule)
-    Converts category badges inside the table into a sleek outline label capsule.
-*/
-.legend-category {
-    display: inline-flex;
-    align-items: center;
-    color: var(--accent-gold);
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-
-
-/*
-    .dossier-layout Selector (Intelligence File Layout Redesign)
-    Overhauls dossier document pages to resemble high-profile intelligence reports,
-    applying a beautiful frame width, modern padding, border lines, and floating shadows.
-*/
-.dossier-layout {
-    max-width: 1000px;
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    border: 1px solid var(--border-light);
-    border-radius: 16px;
-    box-shadow: var(--card-shadow);
-    background: var(--bg-card);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    font-size: 0.95rem;
-    line-height: 1.7;
-}
-
-/*
-    .dossier-header Selector (Document Heading Area)
-    Separates the headline area of dossier files with a thick obsidian bottom rule.
-*/
-.dossier-header {
-    border-bottom: 2px solid var(--text-main);
-    padding-bottom: 1.25rem;
-    margin-bottom: 2rem;
-}
-
-/*
-    .dossier-header h1 Selector
-    Applies dense modern typography scales for the main dossier headline.
-*/
-.dossier-header h1 {
-    border-bottom: 0;
-    font-size: clamp(2rem, 5vw, 3rem);
-    padding-bottom: 0;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-}
-
-/*
-    .infobox-metadata Selector (Intelligence Summary Box)
-    Transforms dossier infoboxes into sleek technical telemetry HUD tables,
-    applying a beautiful backing, rounded frames, and clean borders.
-*/
-.infobox-metadata {
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    background: var(--accent-bg);
-    padding: 1.25rem;
-}
-
-/*
-    .infobox-metadata h4, .infobox-table th, .infobox-table td Selector
-    Ensures separator lines inside infobox metadata tables align perfectly
-    with theme glass borders.
-*/
-.infobox-metadata h4,
-.infobox-table th,
-.infobox-table td {
-    border-bottom-color: var(--border-light);
-}
-
-/*
-    .infobox-metadata h4 Selector
-    Formats infobox headers with bold tech font weights and uppercase letters.
-*/
-.infobox-metadata h4 {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-    color: var(--text-main);
-}
-
-/*
-    .pillar-quote and .dossier-quote Selector (Document Blockquotes)
-    Formats extract blockquotes with a technical amber/cyan left-border accent bar
-    and a neat translucent slate background container.
-*/
-.pillar-quote,
-.dossier-quote {
-    border-left: 3px solid var(--accent-gold);
-    background: var(--accent-bg);
-    border-radius: 0 12px 12px 0;
-    padding: 1.5rem;
-    margin: 2rem 0;
-}
-
-/*
-    .dossier-sources Selector (Document Sources Section)
-    Updates source containers with rounded parameters and elegant border-light frames.
-*/
-.dossier-sources {
-    border: 1px solid var(--note-border);
-    background: var(--note-bg);
-    border-radius: 12px;
-    padding: 1.5rem;
-}
-
-/*
-    .source-item Selector (Source Link Pill)
-    Converts list entries inside sources into outlined capsules with circular radii.
-*/
-.source-item {
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    background: var(--bg-card);
-    padding: 0.75rem 1rem;
-}
-
-/* Styles the search result listing cards in the search result viewport. */
-.search-result-card {
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    box-shadow: var(--card-shadow);
-    background: var(--bg-card);
-    padding: 1.75rem;
-    transition: all 0.25s ease;
-}
-
-/* Styles the hover state of the search result listing card in light mode. */
-.search-result-card:hover {
-    border-color: var(--accent-hover);
-    box-shadow: var(--card-shadow-hover);
-}
-
-/* Styles the hover state of the search result listing card in dark mode. */
-.dark-theme .search-result-card:hover {
-    border-color: var(--accent-hover);
-}
-
-/* Styles the main floating AI chat assistant window panel container. */
-.chat-window {
-    border-radius: 6px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-/* Styles the header section within the AI chat window. */
 .chat-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border-light);
-    padding: 0.85rem 1.25rem;
+    background-color: var(--accent-bg);
 }
 
-/* Styles the header title text of the AI chat window. */
-.chat-header h3 {
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-}
-
-/* Styles the floating AI chat window toggle trigger bubble. */
-.chat-toggle {
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--border-light);
-    background: var(--bg-card);
-    transition: all 0.25s ease;
-}
-
-/* Styles the hover state of the floating chat window toggle trigger bubble in light mode. */
-.chat-toggle:hover {
-    border-color: var(--accent-hover);
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the hover state of the floating chat window toggle trigger bubble in dark mode. */
-.dark-theme .chat-toggle:hover {
-    border-color: var(--accent-hover);
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the base layout for each message bubble inside the chat log. */
-.message {
-    border-radius: 4px;
-    font-size: 0.88rem;
-}
-
-/* Styles the AI assistant chat response bubble. */
-.ai-message {
-    background: var(--accent-bg);
-    border: 1px solid var(--border-light);
-    color: var(--text-main);
-    border-bottom-left-radius: 2px;
-}
-
-/* Styles the human user chat query bubble in light mode. */
-.user-message {
-    background: var(--accent-blue);
-    color: #ffffff;
-    border-bottom-right-radius: 2px;
-}
-
-/* Styles the human user chat query bubble in dark mode. */
-.dark-theme .user-message {
-    color: #11100d;
-    background: var(--accent-blue);
-}
-
-/* Styles the custom SVG mask chat icon within the toggle bubble. */
-.chat-toggle .chat-icon {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    background-color: currentColor;
-    mask-image: url('../svg/chat.svg');
-    mask-repeat: no-repeat;
-    mask-size: contain;
-    -webkit-mask-image: url('../svg/chat.svg');
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-    transition: transform 0.25s ease;
-}
-
-/* Styles the horizontal alignment container of the chat status dot and heading text. */
 .chat-header-info {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
-/* Styles the steady green online status indicator dot in the chat header. */
 .chat-header-dot {
-    display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #10b981;
+    background-color: #15803d;
 }
 
+.chat-header h3 {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
 
-/*
-    .chat-close Selector (Chat Header Close Button)
-    Converts close triggers to a highly responsive glass bubble containing the close SVG mask.
-*/
-.chat-close {
+.chat-close,
+.chat-send {
     background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
-    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
 }
 
-.chat-close:hover {
-    background: rgba(255, 255, 255, 0.1);
+.chat-close:hover,
+.chat-send:hover {
     color: var(--text-main);
-    scale: 1.08;
+    background-color: var(--accent-hover-bg);
 }
 
-.dark-theme .chat-close:hover {
-    background: rgba(255, 255, 255, 0.05);
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
-/*
-    .chat-close .close-icon Selector (Close SVG Mask)
-    Applies the mask image pointing to the close SVG for the header exit button.
-*/
-.chat-close .close-icon {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    background-color: currentColor;
-    mask-image: url('../svg/close.svg');
-    mask-repeat: no-repeat;
-    mask-size: contain;
-    -webkit-mask-image: url('../svg/close.svg');
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
+.message {
+    max-width: 88%;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
 }
 
-/*
-    .chat-input-area Selector (Chat Bottom Input Capsule)
-    Styles the input section as a unified frosted capsule that floats elegantly.
-*/
+.ai-message {
+    background-color: var(--accent-bg);
+    border: 1px solid var(--border-light);
+    align-self: flex-start;
+}
+
+.user-message {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+.dark-theme .user-message {
+    color: #111316;
+}
+
+.did-you-mean-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--accent-primary);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .chat-input-area {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
     border-top: 1px solid var(--border-light);
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: var(--bg-card);
 }
 
-/*
-    .chat-input Selector (Borderless Input Field)
-    Overhauls textboxes to be clean, borderless, and perfectly matched to typography.
-*/
-.chat-input,
 .chat-input-area input[type="text"] {
     flex: 1;
-    background: transparent;
-    border: none;
+    border: 0;
     outline: none;
-    color: var(--text-main);
-    font-family: var(--font-body);
-    font-size: 0.88rem;
-    padding: 4px 0;
-}
-
-.chat-input::placeholder,
-.chat-input-area input[type="text"]::placeholder {
-    color: var(--text-muted);
-    opacity: 0.7;
-}
-
-/*
-    .chat-send Selector (Transparent Send Button)
-    Converts action bubbles to a responsive circular layout containing the paper plane SVG mask.
-*/
-/* Styles the submit query action button in the AI chat widget input bar. */
-.chat-send {
     background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
-    padding: 0;
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
 }
 
-/* Styles the hover state of the chat send button in light mode. */
-.chat-send:hover {
-    color: var(--accent-hover);
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the hover state of the chat send button in dark mode. */
-.dark-theme .chat-send:hover {
-    color: var(--accent-hover);
-    background: var(--accent-hover-bg);
-}
-
-/* Styles the custom SVG mask send icon inside the send button container. */
-.chat-send .send-icon {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    background-color: currentColor;
-    mask-image: url('../svg/send.svg');
-    mask-repeat: no-repeat;
-    mask-size: contain;
-    -webkit-mask-image: url('../svg/send.svg');
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-}
-
-/* Styles the global site footer panel at the bottom of pages. */
+/* Global site footer (primary consumer: index.html). */
 .site-footer {
-    background: var(--bg-card);
+    background-color: var(--bg-card);
     border-top: 1px solid var(--border-light);
-    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.02);
-    padding: 5rem 0 3rem;
-    transition: background 0.3s ease, border-color 0.3s ease;
+    padding: 3rem 0 2rem;
+    margin-top: auto;
 }
 
-/*
-    .footer-container Selector (Sizing Wrapper)
-    Controls the horizontal margin margins and centers content boundaries.
-*/
 .footer-container {
     width: min(var(--max-width), calc(100% - 3rem));
     margin: 0 auto;
 }
 
-/*
-    .footer-columns Selector (Flexible 3-Column Grid)
-    Lays out the three columns inside the footer using a modern grid with responsive wrapping,
-    matching the column widths perfectly.
-*/
 .footer-columns {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    gap: 3rem;
-    margin-bottom: 4rem;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
 }
 
-/*
-    .footer-column Selector (Baseline Column Stack)
-    Creates a flexible flex column layout for every footer column module.
-*/
 .footer-column {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.6rem;
 }
 
-/*
-    .footer-column.brand-column Selector (Brand Column Override)
-    Sets visual alignments and a specific gap spacing for the main brand column.
-*/
-.footer-column.brand-column {
-    gap: 0.85rem;
-}
-
-/*
-    .footer-brand Selector (Branding Logo)
-    Styles the branding text with geometric font weights, uppercase text, and letter spacing.
-*/
-.site-footer .footer-brand {
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
+.footer-brand {
+    font-family: var(--font-prose);
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--text-main);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
-/*
-    .footer-slogan Selector (Slogan Tagline)
-    Styles the tagline paragraph text with muted gray colors and easy legibility.
-*/
 .footer-slogan {
-    font-size: 0.88rem;
-    line-height: 1.5;
+    font-size: 0.86rem;
     color: var(--text-muted);
-    margin: 0;
-    max-width: 320px;
+    max-width: 340px;
 }
 
-/*
-    .footer-version-tag Selector (Clean Build Tag)
-    Displays the current database version metadata under the logo with high-contrast, simple layout.
-*/
-/* Styles the build version catalog tag in the footer. */
 .footer-version-tag {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    color: var(--accent-gold);
-    letter-spacing: 0.02em;
-    background: rgba(30, 41, 59, 0.04);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-brass);
+    background-color: var(--accent-bg);
     border: 1px solid var(--border-light);
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-top: 0.25rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
 }
 
-/* Styles the build version catalog tag in dark mode. */
-.dark-theme .footer-version-tag {
-    color: var(--accent-gold);
-    background: rgba(238, 231, 220, 0.06);
-    border-color: var(--border-light);
-}
-
-/*
-    .footer-column-title Selector (Column Header Titles)
-    Styles subcolumn section labels using uppercase, bold technical typography.
-*/
 .footer-column-title {
-    font-family: var(--font-heading);
+    font-family: var(--font-ui);
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--accent-gold);
-    letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin: 0 0 1.25rem 0;
-    position: relative;
-    padding-bottom: 0.35rem;
+    letter-spacing: 0.08em;
+    color: var(--text-main);
+    margin-bottom: 0.35rem;
 }
 
-/*
-    .footer-column-title::after Selector (Subcolumn Separator line)
-    Paints a tiny, clean underline under footer section headers.
-*/
-.footer-column-title::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 24px;
-    height: 1.5px;
-    background-color: var(--accent-gold);
-}
-
-/*
-    .footer-links-list Selector (Directory Link list)
-    Spaces link entries cleanly inside the subcolumn.
-*/
 .footer-links-list {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    margin: 0;
-    padding: 0;
+    gap: 0.45rem;
 }
 
-/*
-    .footer-links-list a Selector (Footer Links)
-    Styles links using a clean size, muted tone, and easy transition.
-*/
 .footer-links-list a {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     text-decoration: none;
-    transition: all 0.2s ease;
 }
 
-/*
-    .footer-links-list a:hover Selector (Footer Link Hover state)
-    Highlights directory links on hover with primary accent colors.
-*/
-/*
-    .footer-links-list a:hover Selector (Footer Link Hover state)
-    Highlights directory links on hover with theme-adaptive hover colors (brown/yellow).
-*/
 .footer-links-list a:hover {
-    color: var(--accent-hover);
+    color: var(--accent-primary);
+    text-decoration: underline;
 }
 
-/*
-    .footer-bottom Selector (Bottom Disclaimer Section)
-    Paints a top border divider line and sets visual alignments for footnotes.
-*/
-.site-footer .footer-bottom {
+.footer-bottom {
     border-top: 1px solid var(--border-light);
-    padding-top: 2rem;
+    padding-top: 1.25rem;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-/*
-    .footer-bottom p Selector (Bottom Disclaimer Paragraph)
-    Styles disclaimer text paragraphs using default body weights and colors.
-*/
-.site-footer .footer-bottom p {
-    margin: 0;
     font-size: 0.8rem;
     color: var(--text-muted);
-    line-height: 1.5;
 }
 
-/*
-    .u-sr-only Selector
-    Utility class to hide label items visually while preserving them for screen readers.
-*/
+/* Shared utility classes preserving compatibility across all dossier pages and fragments. */
+.hidden,
+.is-hidden {
+    display: none !important;
+}
+
 .u-sr-only {
     position: absolute !important;
     width: 1px !important;
@@ -3821,542 +1536,175 @@ h3,
     border: 0 !important;
 }
 
-/*
-    .u-border-top Selector
-    Utility class to apply standard separator rules above specific page blocks.
-*/
-.u-border-top {
-    border-top: 1px solid var(--border-light);
-    padding-top: 1.5rem;
+.u-mt-0_5 { margin-top: 0.5rem !important; }
+.u-mt-1 { margin-top: 1rem !important; }
+.u-mt-2 { margin-top: 2rem !important; }
+.u-mt-3 { margin-top: 3rem !important; }
+.u-mb-0_5 { margin-bottom: 0.5rem !important; }
+.u-mb-1 { margin-bottom: 1rem !important; }
+.u-mb-1_5 { margin-bottom: 1.5rem !important; }
+.u-mb-2 { margin-bottom: 2rem !important; }
+.u-mb-3 { margin-bottom: 3rem !important; }
+.u-p-1_5 { padding: 1.5rem !important; }
+.u-p-2 { padding: 1.5rem !important; }
+.u-p-3 { padding: 2rem !important; }
+.u-w-full { width: 100% !important; }
+.u-max-w-400 { max-width: 400px; }
+.u-text-center { text-align: center !important; }
+.u-text-muted { color: var(--text-muted) !important; }
+.u-text-sm,
+.u-font-small { font-size: 0.84rem !important; }
+.u-uppercase { text-transform: uppercase !important; }
+.u-letter-spacing { letter-spacing: 0.06em !important; }
+.u-list-none { list-style: none !important; }
+.u-list-custom { padding-left: 1.2rem; }
+.u-li-mb-10 li { margin-bottom: 0.6rem; }
+.u-bg-surface-alt,
+.u-bg-accent { background-color: var(--accent-bg) !important; }
+.u-border { border: 1px solid var(--border-light) !important; }
+.u-border-top { border-top: 1px solid var(--border-light); padding-top: 1.5rem; }
+.u-rounded { border-radius: var(--radius-md) !important; }
+.u-flex-column { display: flex; flex-direction: column; }
+.u-gap-8 { gap: 0.5rem; }
+.u-align-start { align-items: flex-start !important; }
+.u-grid-col-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
+.u-font-serif { font-family: var(--font-prose) !important; }
 
-/*
-    .u-max-w-400 Selector
-    Utility class to lock specific containers to 400px maximum width.
-*/
-.u-max-w-400 {
-    max-width: 400px;
-}
-
-/*
-    .u-font-small and .u-text-sm Selector
-    Utility class to scale specific labels to neat, small text sizing.
-*/
-.u-font-small,
-.u-text-sm {
-    font-size: 0.82rem;
-}
-
-/*
-    .u-list-none Selector
-    Utility class to remove list formatting bullets.
-*/
-.u-list-none {
-    list-style: none;
-}
-
-/*
-    .u-li-mb-10 li Selector
-    Utility class to add spacing below lists of items.
-*/
-.u-li-mb-10 li {
-    margin-bottom: 0.65rem;
-}
-
-/*
-    .u-p-1_5 Selector
-    Utility class to apply 1.5rem internal padding boundaries.
-*/
-.u-p-1_5 {
-    padding: 1.5rem;
-}
-
-/*
-    .u-p-2 Selector
-    Utility class to apply 2rem internal padding boundaries.
-*/
-.u-p-2 {
-    padding: 2rem;
-}
-
-/*
-    .u-mb-0_5 Selector
-    Utility class to apply 0.5rem margin bottom spacing.
-*/
-.u-mb-0_5 {
-    margin-bottom: 0.5rem;
-}
-
-/*
-    .u-mb-3 Selector
-    Utility class to apply 3rem margin bottom spacing.
-*/
-.u-mb-3 {
-    margin-bottom: 3rem;
-}
-
-/*
-    .u-bg-surface-alt Selector
-    Utility class to paint element backgrounds using the theme accent-bg token.
-*/
-.u-bg-surface-alt {
-    background: var(--accent-bg);
-}
-
-/*
-    .u-rounded Selector
-    Utility class to round specific images or panels to 12px.
-*/
-.u-rounded {
-    border-radius: 12px;
-}
-
-/*
-    .u-letter-spacing Selector
-    Utility class to apply generous line gaps and spacing between letters.
-*/
-.u-letter-spacing {
-    letter-spacing: 0.08em;
-}
-
-/*
-    .u-list-custom Selector
-    Utility class to space custom list items cleanly.
-*/
-.u-list-custom {
-    padding-left: 1.2rem;
-}
-/*
-    Responsive Breakpoints (max-width: 900px)
-    Adapts columns, layouts, filters, tables, and widgets to tablet and smaller screens.
-*/
+/* Responsive breakpoints for tablet and mobile viewports. */
 @media (max-width: 900px) {
-    /* Styles the mobile hero banner with compact vertical padding on smaller screens. */
-    .archive-frontdesk {
-        min-height: auto;
-        padding: calc(var(--header-height) + 3rem) 1.5rem 3.5rem;
-    }
-
-    /* Sets column layout and grid gaps for about page content on smaller screens. */
-    .about-grid {
+    .about-grid,
+    .contact-layout,
+    .u-grid-col-2 {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
     }
 
-    /* Sets column layout and grid gaps for contact forms on smaller screens. */
-    .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    /* Adjusts the dashboard width and pads card gaps on medium screen sizes. */
-    .dashboard-section {
-        width: min(1180px, calc(100% - 2.5rem));
-    }
-
-    /* Arranges inventory filters vertically with equal row spacing. */
-    .legend-filter-row {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    /* Stretches the category filter select dropdown to full width on medium screens. */
-    .category-filter-select {
-        max-width: none;
-        width: 100%;
-    }
-
-    /* Stretches the search inputs to full width on medium screens. */
-    .u-max-w-400 {
-        max-width: none;
-        width: 100%;
-    }
-
-    /* Rearranges horizontal search results into a standard vertical flow. */
-    .search-result-card {
-        flex-direction: column;
-    }
-
-    /* Resets positioning of the view action links inside vertical search cards. */
-    .search-result-card__actions .card-link {
-        position: static;
-    }
-
-    /* Disables floating behaviors to center summary infoboxes above dossier text. */
     .infobox-metadata {
         float: none;
         width: 100%;
         margin: 0 0 1.5rem;
     }
 
-    /* Arranges the footer columns into a 2x2 grid layout on tablet viewports. */
+    .legend-filter-row {
+        flex-direction: column;
+    }
+
+    .category-filter-select,
+    .u-max-w-400 {
+        width: 100%;
+        max-width: none;
+    }
+
+    .search-result-card {
+        flex-direction: column;
+    }
+
     .footer-columns {
         grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
     }
 }
 
-/*
-    Responsive Breakpoints (max-width: 800px)
-    Converts the inventory data table into a highly readable card stack layout.
-*/
 @media (max-width: 800px) {
-    /* Converts the legend table container to block formatting for card layout. */
-    .legend-table {
-        display: block;
-        width: 100%;
-        border: none;
-    }
-
-    /* Converts the legend table body to block formatting for card layout. */
-    .legend-table tbody {
-        display: block;
-        width: 100%;
-    }
-
-    /* Redesigns inventory table rows into discrete cards with borders and shadows. */
-    .legend-table tr {
-        display: block;
-        width: 100%;
-        background: var(--bg-card);
-        border: 1px solid var(--border-light);
-        border-radius: 8px;
-        padding: 1.25rem;
-        margin-bottom: 1.25rem;
-        box-shadow: var(--card-shadow);
-    }
-
-    /* Converts legend table cells into block rows to stack details. */
+    .legend-table,
+    .legend-table tbody,
+    .legend-table tr,
     .legend-table td {
         display: block;
         width: 100%;
-        padding: 0.35rem 0;
-        border: none;
     }
 
-    /* Highlights the dossier title cell as a header and adds a divider line. */
-    .legend-table td:first-child {
-        font-size: 1.1rem;
-        font-weight: 700;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--border-light);
-        margin-bottom: 0.5rem;
+    .legend-table {
+        border: 0;
     }
 
-    /* Displays category badge in-line and keeps standard padding. */
-    .legend-table td:nth-child(2) {
-        display: inline-block;
-        margin-right: 1rem;
-    }
-
-    /* Formats the summary text in the collapsed card with a muted text color. */
-    .legend-table td:last-child {
-        color: var(--text-muted);
-        margin-top: 0.5rem;
-    }
-
-    /* Hides the desktop table header cells on tablet and mobile viewports. */
     .legend-table thead {
         display: none;
     }
+
+    .legend-table tr {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .legend-table td {
+        padding: 0.25rem 0;
+        border: 0;
+    }
 }
 
-/*
-    Responsive Breakpoints (max-width: 650px)
-    Refines header heights, logo scales, alphabet sliders, and footer wrapping.
-*/
 @media (max-width: 650px) {
-    /* Expands header height bounds to hold wrapped nav items safely. */
-    .site-header {
-        min-height: var(--header-height);
-        height: auto;
-        align-items: flex-start;
+    :root {
+        --header-height: 92px;
     }
 
-    /* Centers brand logo text, links, and switches to wrapping navigation container. */
-    .nav-container {
-        padding: 0 1rem;
+    .site-header {
+        height: auto;
         min-height: var(--header-height);
+        padding: 0.5rem 0;
+    }
+
+    .nav-container {
+        width: calc(100% - 2rem);
         flex-wrap: wrap;
         justify-content: center;
-        align-content: center;
-        row-gap: 0.35rem;
+        gap: 0.45rem;
     }
 
-    /* Centers and scales brand title logo text on smaller screen viewports. */
     .header-brand {
         flex: 0 0 100%;
-        padding-right: 0;
         text-align: center;
-        font-size: 1rem;
-        line-height: 1.1;
+        font-size: 0.98rem;
     }
 
-    /* Centers navigation buttons within the wrapped mobile subheader container. */
     .header-links {
-        width: auto;
-        gap: 0.5rem;
         margin-left: 0;
-        justify-content: center;
+        gap: 0.25rem;
     }
 
-    /* Formats navigation capsule buttons for extra small viewports. */
-    .header-links>li>a {
-        font-size: 0.65rem;
-        padding: 4px 10px;
+    .header-links > li > a {
+        font-size: 0.72rem;
+        padding: 0.3rem 0.55rem;
     }
 
-    /* Repositions the theme toggle button to prevent overlapping links. */
     .theme-toggle {
         position: absolute;
         right: 0.75rem;
-        top: 0.75rem;
-        margin-left: 0;
-        padding: 0.35rem;
+        top: 0.55rem;
+        width: 32px;
+        height: 32px;
     }
 
-    /* Scales the dashboard section width to fit compact mobile sizes. */
-    .dashboard-section {
-        width: min(100% - 1.5rem, 1180px);
-        padding: 2.5rem 0;
+    .dashboard-section,
+    .footer-container {
+        width: calc(100% - 2rem);
     }
 
-    /* Compacts container card padding on small mobile layouts. */
     .content-card {
-        padding: 1.5rem;
+        padding: 1.25rem;
     }
 
-    /* Locks the floating assistant widget container to maximum mobile screen bounds. */
-    .chat-window {
-        width: calc(100vw - 2rem);
-        height: min(460px, calc(100vh - 7rem));
-    }
-
-    /* Enables table block layouts to support flexible wrapping. */
-    .infobox-table {
-        table-layout: fixed;
-    }
-
-    /* Wraps long text inside tables and dossier layouts to eliminate horizontal overflows. */
-    .infobox-table th,
-    .infobox-table td,
-    .dossier-layout p,
-    .dossier-layout li,
-    .dossier-layout {
-        overflow-wrap: anywhere;
-        word-break: normal;
-    }
-
-    /* Sets infobox rows to stack vertically. */
-    .infobox-table tr {
-        display: block;
-        width: 100%;
-    }
-
-    /* Formats infobox table label cells as full-width block rows. */
-    .infobox-table th {
-        display: block;
-        width: 100%;
-        padding-bottom: 0.1rem;
-        border-bottom: 0;
-    }
-
-    /* Formats infobox table data cells as full-width block rows under headings. */
-    .infobox-table td {
-        display: block;
-        width: 100%;
-        padding-top: 0;
-    }
-
-    /* Collapses footer directories into a single responsive column list. */
     .footer-columns {
         grid-template-columns: 1fr;
-        gap: 2rem;
     }
 
-    /* Compacts footer padding and heights for smaller viewports. */
-    .site-footer .footer-bottom {
-        padding-top: 1.5rem;
+    .chat-window {
+        width: calc(100vw - 2rem);
+        height: min(440px, calc(100vh - 7rem));
     }
 
-    /* Adjusts base body header variables for mobile header sizes. */
-    :root {
-        --header-height: 96px;
-    }
-}
-
-/*
-    Responsive Breakpoints (max-width: 600px)
-    Enables touch-based horizontal scrolling for the A-Z alphabet bar.
-*/
-@media (max-width: 600px) {
-    /* Enables horizontal touch scrolling and hides wrapping for alphabet button rows. */
     .alphabet-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 8px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        padding-bottom: 0.4rem;
     }
 
-    /* Hides the default scrollbar indicators on Webkit scrollable rows. */
-    .alphabet-bar::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* Prevents individual letter filter buttons from shrinking when scrolled. */
     .alphabet-btn {
         flex: 0 0 auto;
     }
-
-    /* Collapses the highlights metadata panel into a single vertical block. */
-    .archive-frontdesk-meta {
-        grid-template-columns: 1fr;
-    }
-
-    /* Replaces vertical divider borders with horizontal bottom borders. */
-    .archive-frontdesk-meta>div {
-        border-right: 0;
-        border-bottom: 1px solid var(--border-light);
-    }
-
-    /* Removes border highlights from the last metadata block item. */
-    .archive-frontdesk-meta>div:last-child {
-        border-bottom: 0;
-    }
 }
-
-/* 
-    ==========================================================================
-    9. SITEMAP NAVIGATION & INDEX STYLES
-    Centralized styles for sitemap linear stacking and Wikipedia link design.
-    ========================================================================== 
-*/
-
-/* 
-    .sitemap-list-stack Selector
-    Controls vertical stacking order for linear Site Index scanning.
-*/
-.sitemap-list-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
-
-/* 
-    .sitemap-list a Selector
-    Applies Wikipedia-style darker blue text color in normal state, with no underlines.
-*/
-.sitemap-list a {
-    color: var(--accent-blue-dark);
-    text-decoration: none;
-}
-
-/* 
-    .sitemap-list a:hover Selector
-    Flashes original theme-adaptive hover color (brown/yellow) and underline emphasis strictly on cursor hover focus.
-*/
-.sitemap-list a:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
-
-/* 
-    .sitemap-dossier-list a Selector
-    Decreases the font size of dynamic dossier links slightly to build hierarchy.
-*/
-.sitemap-dossier-list a {
-    font-size: 0.92rem;
-}
-
-
-/* 
-    ==========================================================================
-    10. CONTACT FORM ELEMENTS & PREMIUM UPLOAD ZONE
-    Styling rules for customizable inquiry selects and drop zone components.
-    ========================================================================== 
-*/
-
-/* 
-    .contact-inquiry-select Selector
-    Formats the subject selection inputs to align with standard inputs.
-*/
-.contact-inquiry-select {
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
-    padding: 10px;
-    width: 100%;
-}
-
-/* 
-    .custom-file-upload-zone Selector
-    Styles custom upload card container with dashed borders, padding, and smooth transitions.
-*/
-.custom-file-upload-zone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 2px dashed var(--border-light);
-    border-radius: 6px;
-    padding: 25px 20px;
-    cursor: pointer;
-    text-align: center;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-    background-color: var(--accent-bg);
-}
-
-/* 
-    .custom-file-upload-zone:hover Selector
-    Illuminates active border and background when cursor hovers over card container.
-*/
-/* 
-    .custom-file-upload-zone:hover Selector
-    Illuminates active border and background when cursor hovers over card container, using theme-adaptive hover colors.
-*/
-.custom-file-upload-zone:hover {
-    background-color: var(--accent-hover-bg);
-    border-color: var(--accent-hover);
-}
-
-/* 
-    .custom-file-upload-zone svg Selector
-    Sizes and colors the drag-and-drop icon elements.
-*/
-.custom-file-upload-zone svg {
-    width: 24px;
-    height: 24px;
-    opacity: 0.6;
-    margin-bottom: 8px;
-    color: var(--text-main);
-}
-
-/* 
-    .custom-file-upload-zone .upload-text Selector
-    Formats primary file selection message text.
-*/
-.custom-file-upload-zone .upload-text {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-main);
-}
-
-/* 
-    .custom-file-upload-zone .upload-hint Selector
-    Renders descriptive supported extension text underneath.
-*/
-.custom-file-upload-zone .upload-hint {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
-}
-
-/* 
-    .file-upload-input-hidden Selector
-    Hides native, browser-default file selection input button.
-*/
-.file-upload-input-hidden {
-    display: none;
-}
