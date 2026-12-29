@@ -36,9 +36,10 @@ const ThemeManager = (function () {
     function refreshHeroTheme() {
         const heroLayer = document.getElementById('hero-layer');
         if (heroLayer) {
-            // Just being present is enough for the CSS variables to take effect,
-            // but we can add a small class toggle here if needed to force a re-paint.
             heroLayer.classList.add('theme-synced');
+        }
+        if (window.HeroDotMatrix && typeof window.HeroDotMatrix.draw === 'function') {
+            window.HeroDotMatrix.draw();
         }
     }
 

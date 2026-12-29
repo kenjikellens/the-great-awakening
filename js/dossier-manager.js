@@ -324,6 +324,13 @@
         constructor(repository, searchEngine) {
             this.repository = repository;
             this.searchEngine = searchEngine;
+            this.dropdownPage = 0;
+        }
+
+        // Shifts the dossiers dropdown page and re-renders.
+        moveDropdown(direction) {
+            this.dropdownPage += direction;
+            this.renderMegaMenu();
         }
 
         // Updates the global footer version tag with live dossier count and latest date.
@@ -617,43 +624,67 @@
             this.toggleNoResults(visibleCount === 0, 'dossier-legend-container');
         }
 
-        // Renders a compact category dropdown anchored beneath the Dossiers nav link.
+        // Renders a full-width four-column dropdown of dossier titles under Dossiers.
         async renderMegaMenu() {
             const data = await this.repository.loadAll();
             const container = document.getElementById('mega-menu-dynamic-content');
             if (!container) return;
 
-            const domainCounts = data.reduce((acc, item) => {
-                acc[item.category] = (acc[item.category] || 0) + 1;
-                return acc;
-            }, {});
+            const sortedData = [...data].sort((a, b) => a.title.localeCompare(b.title));
+            const pageSize = 24;
+            const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
 
-            const sortedDomains = Object.entries(domainCounts)
-                .sort((a, b) => a[0].localeCompare(b[0]));
+            if (this.dropdownPage >= totalPages) this.dropdownPage = totalPages - 1;
+            if (this.dropdownPage < 0) this.dropdownPage = 0;
+
+            const startIdx = this.dropdownPage * pageSize;
+            const pageItems = sortedData.slice(startIdx, startIdx + pageSize);
 
             container.innerHTML = `
-                <div class="mega-menu-header">
-                    <span class="mega-menu-title">Categories</span>
-                    <a href="#dossiers" class="mega-menu-all-link">All ${data.length} dossiers &rarr;</a>
+                <div class="mega-menu-body">
+                    <button type="button" class="mega-menu-nav prev" aria-label="Previous dossiers" ${this.dropdownPage === 0 ? 'disabled' : ''}>
+                        <span class="icon-left" aria-hidden="true"></span>
+                    </button>
+                    <div class="mega-menu-dossier-grid">
+                        ${pageItems.map((item) => `
+                            <a href="#dossier/${escapeHtml(item.id)}" class="mega-menu-dossier-link" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</a>
+                        `).join('')}
+                    </div>
+                    <button type="button" class="mega-menu-nav next" aria-label="Next dossiers" ${this.dropdownPage >= totalPages - 1 ? 'disabled' : ''}>
+                        <span class="icon-right" aria-hidden="true"></span>
+                    </button>
                 </div>
-                <div class="mega-menu-domain-grid">
-                    ${sortedDomains.map(([cat, count]) => `
-                        <a href="#dossiers?category=${encodeURIComponent(cat)}" class="mega-menu-domain-link" title="${escapeHtml(cat)}">
-                            <span class="mega-menu-domain-name">${escapeHtml(cat)}</span>
-                            <span class="mega-menu-domain-count">${count}</span>
-                        </a>
-                    `).join('')}
+                <div class="mega-menu-footer">
+                    <a href="#dossiers" class="btn-action">View all articles</a>
                 </div>
             `;
 
             this.bindMegaMenuBehavior();
         }
 
-        // Binds clean dismissal on link click and Escape without blocking initial hover.
+        // Binds pagination and clean Escape/click dismissal for the dossier dropdown.
         bindMegaMenuBehavior() {
             const megaMenu = document.querySelector('.mega-menu');
+            const content = document.getElementById('mega-menu-dynamic-content');
             const trigger = document.querySelector('.has-mega-menu');
-            if (!megaMenu || megaMenu.dataset.bound === 'true') return;
+            if (!megaMenu || !content) return;
+
+            const prevBtn = content.querySelector('.mega-menu-nav.prev');
+            const nextBtn = content.querySelector('.mega-menu-nav.next');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.moveDropdown(-1);
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.moveDropdown(1);
+                });
+            }
+
+            if (megaMenu.dataset.bound === 'true') return;
             megaMenu.dataset.bound = 'true';
 
             const closeMenu = () => {

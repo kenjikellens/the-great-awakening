@@ -1,5 +1,6 @@
 <div class="home-viewport archive-home" id="home-viewport">
     <section class="archive-frontdesk" id="hero-layer">
+        <canvas id="hero-dot-canvas" class="hero-dot-canvas" aria-hidden="true"></canvas>
         <div class="hero-map-overlay" aria-hidden="true"></div>
         <div class="hero-main-container">
             <div class="hero-content">
@@ -8,17 +9,21 @@
             </div>
 
             <div class="hero-search-wrapper">
-                <label class="u-sr-only" for="dossier-search">Search dossiers</label>
-                <input
-                    type="text"
-                    id="dossier-search"
-                    class="search-input-pill"
-                    placeholder="Search dossiers, institutions, or topics..."
-                    autocomplete="off"
-                    aria-autocomplete="list"
-                    aria-expanded="false"
-                    aria-controls="home-search-suggestions"
-                >
+                <form id="hero-search-form" class="hero-search-form" role="search">
+                    <label class="u-sr-only" for="dossier-search">Search dossiers</label>
+                    <input
+                        type="text"
+                        id="dossier-search"
+                        class="search-input-pill"
+                        placeholder="Search dossiers, institutions, or topics..."
+                        autocomplete="off"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="home-search-suggestions"
+                    >
+                    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                    <button type="submit" class="hero-search-btn">Search</button>
+                </form>
                 <div id="home-search-suggestions" class="search-suggestions" hidden></div>
             </div>
 

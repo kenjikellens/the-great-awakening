@@ -87,29 +87,63 @@ const navigateToResults = (query) => {
     window.location.hash = getSearchRoute(trimmed);
 };
 
-// Initializes live search suggestions and keyboard Escape/Enter handling on Home.
+// Initializes live search suggestions, keyboard navigation, and `/` focus shortcut on Home.
 const initDossierSearch = () => {
     const searchInput = document.getElementById('dossier-search');
+    const searchForm = document.getElementById('hero-search-form');
     const suggestionContainer = document.getElementById('home-search-suggestions');
     if (!searchInput || searchInput.dataset.searchInitialized === 'true') return;
     searchInput.dataset.searchInitialized = 'true';
 
+    let activeIndex = -1;
+
     const closeSuggestions = () => {
         if (suggestionContainer) suggestionContainer.hidden = true;
         searchInput.setAttribute('aria-expanded', 'false');
+        activeIndex = -1;
+    };
+
+    const syncHighlight = () => {
+        if (!suggestionContainer) return;
+        const buttons = [...suggestionContainer.querySelectorAll('.search-suggestion')];
+        buttons.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIndex));
     };
 
     const updateSuggestions = async () => {
         const query = searchInput.value;
         const matches = await DossierManager.searchDossiers(query, { limit: SEARCH_SUGGESTION_LIMIT });
+        activeIndex = -1;
         renderSuggestionItems(suggestionContainer, matches, query);
         searchInput.setAttribute('aria-expanded', matches.length > 0 ? 'true' : 'false');
     };
 
+    if (searchForm) {
+        searchForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            closeSuggestions();
+            navigateToResults(searchInput.value);
+        });
+    }
+
     searchInput.addEventListener('input', updateSuggestions);
     searchInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
+        const buttons = suggestionContainer ? [...suggestionContainer.querySelectorAll('.search-suggestion')] : [];
+        if (event.key === 'ArrowDown' && buttons.length > 0) {
             event.preventDefault();
+            activeIndex = (activeIndex + 1) % buttons.length;
+            syncHighlight();
+        } else if (event.key === 'ArrowUp' && buttons.length > 0) {
+            event.preventDefault();
+            activeIndex = (activeIndex - 1 + buttons.length) % buttons.length;
+            syncHighlight();
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            if (activeIndex >= 0 && buttons[activeIndex]) {
+                const targetId = buttons[activeIndex].dataset.dossierId;
+                closeSuggestions();
+                window.location.hash = `#dossier/${targetId}`;
+                return;
+            }
             closeSuggestions();
             navigateToResults(searchInput.value);
         } else if (event.key === 'Escape') {
@@ -131,6 +165,20 @@ const initDossierSearch = () => {
             closeSuggestions();
         }
     });
+
+    if (!window._tgaSlashShortcutBound) {
+        window._tgaSlashShortcutBound = true;
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            const homeInput = document.getElementById('dossier-search');
+            if (homeInput) {
+                event.preventDefault();
+                homeInput.focus();
+            }
+        });
+    }
 };
 
 // Initializes the dedicated Results view search bar and live list rendering.

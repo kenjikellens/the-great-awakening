@@ -975,3 +975,14 @@
 [14:45 29/12/2026] pages/fragments/about.html - Tightened editorial standards prose to plain public-record wording.
 [14:45 29/12/2026] js/dossier-manager.js - Rendered compact category dropdown inside .has-mega-menu with click and Escape dismissal.
 [14:45 29/12/2026] css/style.css - Restored clean navy/neutral official tokens, removed gold card stripes, and styled compact anchored Dossiers dropdown with zero scrollbars.
+[14:47 29/12/2026] js/dossier-manager.js - Switched Dossiers dropdown to 24-item paginated dossier titles list without categories.
+[14:47 29/12/2026] css/style.css - Restored full-width 4-column Dossiers dropdown with clean bottom pagination and 3-column Featured dossier grid.
+[14:48 29/12/2026] js/dossier-manager.js - Positioned prev/next arrows flanking the 4-column dossier grid with a centered View all articles button below.
+[14:48 29/12/2026] css/style.css - Styled .mega-menu-body flex row for non-overlapping left/right arrows and centered bottom button.
+[14:52 29/12/2026] js/hero-dots.js - Created interactive HeroDotMatrix canvas rendering an archival dot grid with smooth pointer-proximity highlights.
+[14:52 29/12/2026] index.html - Added js/hero-dots.js script reference.
+[14:52 29/12/2026] pages/fragments/home.html - Added hero dot-matrix canvas and integrated search form with keyboard shortcut hint and Search submit button.
+[14:52 29/12/2026] js/router.js - Initialized and cleaned up HeroDotMatrix across home route transitions.
+[14:52 29/12/2026] js/search.js - Added form submit handling, keyboard ArrowUp/ArrowDown suggestion selection, and `/` search focus shortcut.
+[14:52 29/12/2026] js/theme-manager.js - Redrew HeroDotMatrix colors immediately upon theme toggle.
+[14:52 29/12/2026] css/style.css - Enlarged hero banner with committed navy/obsidian surface tokens, dot canvas layering, search bar styling, and responsive mobile tweaks.
