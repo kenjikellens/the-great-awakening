@@ -1038,3 +1038,10 @@
 [15:26 29/12/2026] `pages/dossiers/cyber-polygon.html` - Converted 3-item list to active prose linking WEF drills to Event 201 and Digital ID.
 [15:26 29/12/2026] `pages/dossiers/digital-id.html` - Removed 3-item list, varied sentence cadence, and linked ID2020 and social credit.
 [15:26 29/12/2026] `pages/dossiers/eu-ai-act.html` - Converted 3-item list to active prose linking Clearview AI and EU Chat Control.
+[15:30 29/12/2026] `pages/dossiers/nsa-prism.html` - Broke Rule-of-Three lists into prose, clarified downstream PRISM collection, and stripped triads.
+[15:30 29/12/2026] `pages/dossiers/palantir.html` - Converted NHS list to prose, cleaned scaffold comments, and aligned TITAN figure.
+[15:30 29/12/2026] `pages/dossiers/wef.html` - Converted mechanisms list to prose, merged duplicate Agenda 2030 link, and stripped triads.
+[15:30 29/12/2026] `pages/dossiers/epstein-files.html` - Removed AI phrasing, broke triple-item lists, and tightened cadence in Epstein Files dossier.
+[15:30 29/12/2026] `pages/dossiers/wef-scandal-2025.html` - Stripped AI padding, added WEF cross-link, and sharpened cadence in WEF scandal dossier.
+[15:30 29/12/2026] `pages/dossiers/bilderberg.html` - Expanded 1954 origins and Madrid participant details, added cross-links, and trimmed lead triad.
+[15:30 29/12/2026] `css/style.css` - Widened dossier reader layout, removed nested boxes and heavy borders, flattened sources, and hid sidebar scrollbar.
