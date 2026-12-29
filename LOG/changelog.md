@@ -962,3 +962,16 @@
 [14:42 29/12/2026] js/dossier-manager.js - Restored 4-column alphabetical dossiers dropdown with clean footer pagination and Escape/click close.
 [14:42 29/12/2026] js/router.js - Blurred focused dropdown triggers on route navigation without blocking initial hover.
 [14:42 29/12/2026] css/style.css - Restored original warm archival color tokens and gold accents, removed global scrollbar overrides, and fixed 4-column dropdown grid sizing.
+[14:45 29/12/2026] pages/dossiers/cointelpro.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] pages/dossiers/nsa-prism.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] pages/dossiers/clearview-ai.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] pages/dossiers/eu-chat-control.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] pages/dossiers/anduril-industries.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] pages/dossiers/boeing-faa-capture.html - Rewrote prose in plain, official archival style without AI clichés.
+[14:45 29/12/2026] data/dossiers-data.json - Re-synchronized all 77 dossiers with updated plain-prose summaries.
+[14:45 29/12/2026] index.html - Moved dropdown container inside .has-mega-menu for anchored positioning and simplified footer copy.
+[14:45 29/12/2026] pages/fragments/home.html - Tightened hero description to plain official wording.
+[14:45 29/12/2026] pages/fragments/dossiers.html - Simplified database index subtitle wording.
+[14:45 29/12/2026] pages/fragments/about.html - Tightened editorial standards prose to plain public-record wording.
+[14:45 29/12/2026] js/dossier-manager.js - Rendered compact category dropdown inside .has-mega-menu with click and Escape dismissal.
+[14:45 29/12/2026] css/style.css - Restored clean navy/neutral official tokens, removed gold card stripes, and styled compact anchored Dossiers dropdown with zero scrollbars.

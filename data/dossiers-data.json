@@ -2,7 +2,7 @@
   {
     "id": "anduril-industries",
     "title": "Anduril Industries & Autonomous Defense AI",
-    "summary": "Dossier on defense technology contractor Anduril Industries, examining its Lattice AI operating system, autonomous CBP border towers, Pentagon contracts, and Silicon Valley military ties.",
+    "summary": "Defense contractor Anduril Industries, its Lattice AI command software, CBP autonomous border surveillance towers, Pentagon contracts, and venture-capital links.",
     "category": "Military & False Flags",
     "place": [
       "United States",
@@ -20,12 +20,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose the Silicon Valley–Pentagon fusion deploying autonomous surveillance towers domestically at borders and accelerating unaccountable AI warfare systems."
+    "critical_angle": "Document the expansion of Silicon Valley venture-backed defense contractors into domestic border surveillance and autonomous military command systems."
   },
   {
     "id": "boeing-faa-capture",
     "title": "Boeing Safety Crisis & FAA Regulatory Capture",
-    "summary": "Documenting regulatory capture at the FAA through delegated Boeing self-certification (ODA), 737 MAX design concealment, whistleblower retaliation, and DOJ criminal settlement impunity.",
+    "summary": "Delegated FAA self-certification (ODA) at Boeing, 737 MAX MCAS concealment, 2024 Senate whistleblower hearings, and Department of Justice settlement agreements.",
     "category": "Corporate Monopoly & ESG",
     "place": [
       "United States",
@@ -43,12 +43,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose how federal aviation safety oversight was captured via corporate self-certification, shielding defense-aerospace monopolies from meaningful criminal accountability."
+    "critical_angle": "Document how delegated corporate self-certification weakened FAA safety oversight and allowed Boeing to avoid criminal trial through deferred and non-prosecution deals."
   },
   {
     "id": "clearview-ai",
     "title": "Clearview AI & Biometric Facial Scraping",
-    "summary": "Dossier on Clearview AI's unauthorized scraping of tens of billions of public facial images, covert law enforcement deployment, and multi-million euro GDPR enforcement actions.",
+    "summary": "Clearview AI scraped over 50 billion facial images for police facial recognition, drawing €90M+ in European GDPR fines and U.S. BIPA privacy settlements.",
     "category": "Biometric & Social Control",
     "place": [
       "United States",
@@ -69,12 +69,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose the privatization of universal biometric identification and how police agencies circumvent legislative bans by licensing scraped private databases."
+    "critical_angle": "Document the privatization of biometric identification and how police agencies bypass local bans by licensing scraped commercial databases."
   },
   {
     "id": "cointelpro",
     "title": "COINTELPRO (FBI Domestic Operations)",
-    "summary": "Declassified record of the FBI's illegal Counterintelligence Program (1956–1971), documenting covert infiltration, blackmail, media collusion, and domestic political disruption.",
+    "summary": "FBI domestic counterintelligence program (1956–1971) involving warrantless surveillance, infiltration, forged correspondence, and the 1969 Chicago raid on Fred Hampton.",
     "category": "Intelligence & PsyOps",
     "place": [
       "United States",
@@ -91,12 +91,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose the FBI's systemic, warrantless targeting and psychological destruction of domestic political movements and civil rights leaders outside constitutional law."
+    "critical_angle": "Document the FBI's warrantless targeting and disruption of domestic political organizations and civil rights leaders outside statutory authority."
   },
   {
     "id": "eu-chat-control",
     "title": "EU Chat Control (CSAR Regulation)",
-    "summary": "Analysis of the European Union's Child Sexual Abuse Regulation (CSAR) proposals, detailing mandatory client-side scanning orders, encryption threats, and regulatory lobbying.",
+    "summary": "European Commission proposal COM(2022) 209 (CSAR) on automated scanning of private communications, client-side scanning debates, and vendor lobbying.",
     "category": "Biometric & Social Control",
     "place": [
       "European Union",
@@ -114,12 +114,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose how mandatory client-side scanning proposals dismantle end-to-end encryption and build generalized automated surveillance into every citizen's device."
+    "critical_angle": "Document how mandatory client-side scanning proposals weaken end-to-end encryption and establish automated content inspection on user devices."
   },
   {
     "id": "nsa-prism",
     "title": "NSA PRISM & Upstream Bulk Surveillance",
-    "summary": "Analysis of the NSA's PRISM and Upstream collection architectures, documenting warrantless bulk interception through major technology providers and secret FISA court authorizations.",
+    "summary": "NSA PRISM and Upstream collection programs under FISA Section 702, detailing compelled tech-provider pipelines, fiber-optic tapping, and warrantless domestic queries.",
     "category": "Biometric & Social Control",
     "place": [
       "United States",
@@ -137,7 +137,7 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose how secret executive surveillance authorities and corporate tech infrastructure bypass Fourth Amendment warrant protections for bulk domestic monitoring."
+    "critical_angle": "Document how secret executive surveillance authorities and corporate technology pipelines bypass Fourth Amendment warrant requirements for domestic monitoring."
   },
   {
     "id": "peter-thiel-dialog-leak",
