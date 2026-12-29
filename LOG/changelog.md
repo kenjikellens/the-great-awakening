@@ -1059,3 +1059,13 @@
 [15:36 29/12/2026] `pages/dossiers/mk-ultra.html` - Restored subproject, Midnight Climax, Cameron, 1973 purge, and 1977 FOIA details under desloppify.
 [15:36 29/12/2026] `pages/dossiers/operation-gladio.html` - Restored ACC origins, Andreotti 1990 admission, Vinciguerra testimony, Peteano, and Piazza Fontana context.
 [15:36 29/12/2026] `pages/dossiers/the-great-reset.html` - Restored June 2020 WEF launch actors, Malleret book, carbon asset rules, and missing links.
+[15:38 29/12/2026] `pages/dossiers/agenda-2030.html` - Broke triad phrasing, restored UNCTAD and June 2019 details, and added dossier cross-links.
+[15:38 29/12/2026] `pages/dossiers/anduril-industries.html` - Broke triad phrasing, restored co-founder Joseph Chen, and varied sentence cadence.
+[15:38 29/12/2026] `pages/dossiers/fisa-702-reauthorization.html` - Broke four triad clusters, tightened cadence, and linked NSA PRISM and 2026 crisis dossiers.
+[15:38 29/12/2026] `pages/dossiers/pegasus-spyware.html` - Removed scaffold comments, broke triads, restored Kismet/FORCEDENTRY/PEGA/Meta rulings, and added links.
+[15:38 29/12/2026] `pages/dossiers/trilateral-commission.html` - Broke artificial triads, expanded 1975 report context, and linked CFR, Bilderberg, and WEF.
+[15:38 29/12/2026] `pages/dossiers/event-201.html` - Removed scaffold comments, broke triads, restored Event 201 players, and added dossier cross-links.
+[15:38 29/12/2026] `pages/fragments/dossiers.html` - Added topic breadcrumb and dynamic header targets for filtered category routes.
+[15:38 29/12/2026] `js/dossier-manager.js` - Updated topic title, subtitle, breadcrumb, and URL hash when viewing or switching dossier categories.
+[15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
+[15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.

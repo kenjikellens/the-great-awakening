@@ -1,17 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-Dossier Page Layout & CSS Classes Explanation:
-- .dashboard-section: Main container providing margins and structure for the page content.
-- .dossier-layout: Flex/grid-based layout grouping the sidebar infobox and main content.
-- .infobox-metadata: Sidebar layout displaying structured corporate/technical parameters.
-- .infobox-table: Tabular key-value parameters inside the sidebar metadata pane.
-- .dossier-header: Page header holding the primary title and descriptive subtitle of the dossier.
-- .section-title: Reusable class for formatting standard header boundaries between sections.
-- .dossier-list-styled: List containing bulleted arguments or evidence points with styled icons/fonts.
-- .dossier-sources: Container grouping reference links and source publication metadata.
-- .source-item: Repeated blocks housing individual citation fields (title, publisher, date, link).
--->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +7,8 @@ Dossier Page Layout & CSS Classes Explanation:
     <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
-    <!-- Main container wrapping the dossier layout elements -->
     <main class="dashboard-section u-mt-3">
         <div class="dossier-layout">
-            <!-- Sidebar containing structured corporate and operational parameters -->
             <aside class="infobox-metadata">
                 <h4>Dossier Metadata</h4>
                 <table class="infobox-table">
@@ -53,33 +39,29 @@ Dossier Page Layout & CSS Classes Explanation:
                 </table>
             </aside>
 
-            <!-- Header detailing the core critical angle of the Flock Safety dossier -->
             <header class="dossier-header">
                 <h1>Flock Safety: The Neighborhood ALPR Surveillance Grid</h1>
                 <p>Homeowners associations buy roadside cameras that bypass city councils and feed driver movements straight into a warrantless national tracking network.</p>
             </header>
 
-            <!-- Documented evidence section detail -->
             <section>
                 <h2 class="section-title">How Private Cameras Feed TALON</h2>
-                <p>Founded in 2017 with backing from Andreessen Horowitz and Matrix Partners, Flock Safety built the largest private Automatic License Plate Recognition (ALPR) network in the United States. Selling cheap, solar-powered cameras to local police and private neighborhoods let the company assemble a national vehicle-tracking grid without waiting for city council votes.</p>
-                
+                <p>Flock Safety skipped city council votes altogether. Founded in 2017 with backing from Andreessen Horowitz and Matrix Partners, the company sold solar-powered cameras straight to Homeowners Associations (HOAs) and commercial property owners before municipalities could even debate public procurement rules. Local police didn't need taxpayer approval to expand their reach because private buyers paid to mount the hardware themselves.</p>
+
                 <ul class="dossier-list-styled">
-                    <li><b>TALON Vehicle Fingerprinting:</b> Every Flock camera uploads captures to a centralized sharing system called TALON. It logs license plates alongside vehicle make, color, model, roof racks, and bumper decals. Law enforcement agencies across state lines search those "vehicle fingerprints" without a warrant.</li>
-                    <li><b>HOA Surveillance Gatekeepers:</b> Homeowners Associations (HOAs) and commercial property owners fund a massive share of Flock's hardware, mounting cameras at residential entrances. Those devices scan every resident and visitor who drives past, piping the logs directly to local police departments.</li>
-                    <li><b>The Federal Backdoor:</b> Municipal officials often assure residents that local camera feeds stay local. Civil liberties investigations show otherwise: Immigration and Customs Enforcement (ICE) and other federal agencies routinely query local police databases for raids and intelligence tracking.</li>
-                    <li><b>Zero Legislative Oversight:</b> Because private entities sign the initial contracts, neighborhood cameras sidestep public procurement hearings and constitutional limits that bind government-run surveillance systems.</li>
+                    <li><b>TALON and the "Vehicle Fingerprint":</b> Flock cameras don't just read plates; they upload captures to a centralized sharing system called TALON that logs vehicle make, color, model, roof racks, and bumper stickers. Police across state lines query those "vehicle fingerprints" without a warrant, tracking cars even when plates are missing.</li>
+                    <li><b>HOA and Commercial Funding:</b> Private neighborhoods and retail lots pay Flock's subscription fees, turning residential entrances into permanent police checkpoints.</li>
+                    <li><b>The ICE Backdoor:</b> Municipal officials routinely assure residents that local camera logs stay local, yet ACLU investigations found that local police run searches for Immigration and Customs Enforcement (ICE) and other federal agencies behind closed doors.</li>
                 </ul>
+                <p class="u-mt-1">Research from the Electronic Frontier Foundation (EFF) shows how automated plate grids turn ordinary commutes into permanent, searchable movement logs stored across cooperating jurisdictions. Private contracts shield that architecture from public scrutiny.</p>
             </section>
 
-            <!-- Editorial narrative context section -->
             <section class="u-mt-3">
                 <h2 class="section-title">Crowdsourced Tracking Beyond the Fourth Amendment</h2>
-                <p>Flock Safety solved a political problem for state surveillance. Citizens who would reject a police camera on their corner willingly pay HOA dues to install one themselves when it is sold as burglary prevention.</p>
-                <p>That private grid now anchors the physical layer of an emerging Western <a href="#dossier/social-credit">Social Credit System</a>. Paired with smart city zones, automated ticketing, and <a href="#dossier/digital-id">digital ID</a> rules, the TALON database gives planners the raw data to enforce movement limits, map social ties, and profile political gatherings. Anonymity on public roads disappears one subdivision at a time.</p>
+                <p>Flock solved a political problem for domestic intelligence. Voters who would reject a police camera on their corner willingly pay HOA dues for one when salespeople pitch it as burglary prevention.</p>
+                <p>That private street grid plugs straight into a broader corporate surveillance stack. Feed TALON vehicle histories into analytics platforms like <a href="#dossier/palantir">Palantir</a> or autonomous sensor meshes built by <a href="#dossier/anduril-industries">Anduril Industries</a>, and neighborhood cameras turn into real-time intelligence nodes. Pair those movement logs with <a href="#dossier/digital-id">digital ID</a> mandates, and planners hold the physical layer of a Western <a href="#dossier/social-credit">Social Credit System</a> built to map political gatherings and restrict travel. Public road anonymity vanishes one subdivision at a time.</p>
             </section>
 
-            <!-- Sources list referencing the mandatory research inputs -->
             <section id="sources" class="dossier-sources u-mt-3">
                 <h2 class="section-title">Sources</h2>
                 <div class="source-item">

@@ -1,17 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-Dossier Page Layout & CSS Classes Explanation:
-- .dashboard-section: Main container providing margins and structure for the page content.
-- .dossier-layout: Flex/grid-based layout grouping the sidebar infobox and main content.
-- .infobox-metadata: Sidebar layout displaying structured corporate/technical parameters.
-- .infobox-table: Tabular key-value parameters inside the sidebar metadata pane.
-- .dossier-header: Page header holding the primary title and descriptive subtitle of the dossier.
-- .section-title: Reusable class for formatting standard header boundaries between sections.
-- .dossier-list-styled: List containing bulleted arguments or evidence points with styled icons/fonts.
-- .dossier-sources: Container grouping reference links and source publication metadata.
-- .source-item: Repeated blocks housing individual citation fields (title, publisher, date, link).
--->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +7,8 @@ Dossier Page Layout & CSS Classes Explanation:
     <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body>
-    <!-- Main container wrapping the dossier layout elements -->
     <main class="dashboard-section u-mt-3">
         <div class="dossier-layout">
-            <!-- Sidebar containing structured corporate and operational parameters -->
             <aside class="infobox-metadata">
                 <h4>Dossier Metadata</h4>
                 <table class="infobox-table">
@@ -53,32 +39,28 @@ Dossier Page Layout & CSS Classes Explanation:
                 </table>
             </aside>
 
-            <!-- Header detailing the core critical angle of the Ring dossier -->
             <header class="dossier-header">
                 <h1>Ring Doorbell Surveillance: The Consumer-Funded Grid</h1>
                 <p>Amazon turned millions of front-porch cameras into a crowd-funded monitoring network; its biometric software scans passersby while emergency clauses hand raw footage to police without a warrant.</p>
             </header>
 
-            <!-- Documented evidence section detail -->
             <section>
                 <h2 class="section-title">How Private Doorbells Became Police Infrastructure</h2>
-                <p>Since buying Ring in 2018, Amazon has placed millions of internet-connected cameras on doorsteps across urban and suburban neighborhoods. Homeowners buy the hardware themselves. By paying out of pocket for their own monitoring gear, consumers finance a nationwide camera grid that operates without public oversight or municipal funding.</p>
-                
+                <p>Amazon didn't build its street-level camera grid with municipal budgets. Since acquiring Ring in 2018, the company has put millions of internet-connected cameras onto front porches across the country. Homeowners buy the hardware themselves, financing a private surveillance network that operates without city council votes or public oversight.</p>
+
                 <ul class="dossier-list-styled">
-                    <li><b>Warrantless Police Handovers:</b> Through the Neighbors app, Ring long ran a direct channel letting police departments ask residents for camera footage without a search warrant. The company announced in early 2024 that it would halt those public Neighbors requests, yet its "emergency request" rules still let Ring send raw video straight to police without a judicial warrant or the customer's permission.</li>
-                    <li><b>Unconsented Face Scanning:</b> Ring's "Familiar Faces" software runs facial recognition on postal workers and passing pedestrians, logging biometric faceprints of people who never signed a consent form; that practice has already triggered class-action lawsuits under Illinois' BIPA privacy law.</li>
+                    <li><b>The Request for Assistance (RFA) Loophole:</b> Through the Neighbors app, Ring gave over 2,000 police agencies a direct Request for Assistance (RFA) tool to ask residents for footage without a search warrant. Under pressure from the Electronic Frontier Foundation (EFF), Amazon announced in January 2024 that it would shut down public RFA posts, yet its "emergency" policy still lets Ring hand raw video straight to police without a judicial warrant or customer consent.</li>
+                    <li><b>Familiar Faces and Peer Surveillance:</b> Ring's Neighbors app turns neighborhood suspicion into live lateral monitoring, while its "Familiar Faces" feature runs facial recognition on postal workers and passing pedestrians who didn't sign a consent form.</li>
                 </ul>
-                <p class="u-mt-1">Internal abuse runs just as deep. In May 2023, the Federal Trade Commission (FTC) charged Ring with violating customer privacy after investigators found that employees and third-party contractors held unrestricted access to private video feeds, using intimate household recordings to train facial recognition models and monitor private spaces without authorization.</p>
+                <p class="u-mt-1">Abuse wasn't limited to outside police requests. In May 2023, the Federal Trade Commission (FTC) charged Ring with failing to restrict employee and contractor access after staff viewed private bedroom feeds for years and used intimate customer videos to train facial recognition models.</p>
             </section>
 
-            <!-- Editorial narrative context section -->
             <section class="u-mt-3">
                 <h2 class="section-title">Neighbor-on-Neighbor Control</h2>
-                <p>Why fight city hall over public facial recognition bans when residents will screw the cameras onto their own doorframes? Amazon sells peace of mind. In return, buyers supply the street-level hardware that bypasses municipal debate completely.</p>
-                <p>Hook that front-porch footage into <a href="#dossier/flock-safety">Flock Safety</a> license-plate readers and state biometric registries, and residential streets lose the last shred of visual anonymity. What emerges looks less like neighborhood watch and more like a privatized <a href="#dossier/social-credit">Social Credit System</a> where corporate algorithms and local police enforce conformity right at the doorstep. Once neighbors police neighbors on corporate servers, privacy disappears.</p>
+                <p>Why fight city hall over public facial recognition bans when residents will bolt cameras onto their own doorframes? Amazon sells peace of mind. In return, customers supply the street-level hardware that bypasses municipal oversight completely.</p>
+                <p>Pair that porch footage with <a href="#dossier/flock-safety">Flock Safety</a> plate readers and <a href="#dossier/clearview-ai">Clearview AI</a> face indexes, and residential blocks lose their last shred of visual anonymity. Once local streams feed into intelligence platforms like <a href="#dossier/palantir">Palantir</a>, neighborhood alerts start resembling a privatized <a href="#dossier/social-credit">Social Credit System</a> run by corporate servers and local police. When neighbors watch neighbors on Amazon's cloud, privacy vanishes at the curb.</p>
             </section>
 
-            <!-- Sources list referencing the mandatory research inputs -->
             <section id="sources" class="dossier-sources u-mt-3">
                 <h2 class="section-title">Sources</h2>
                 <div class="source-item">

@@ -522,6 +522,9 @@
             if (categorySelect) categorySelect.value = 'ALL';
             if (placeSelect) placeSelect.value = 'ALL';
             if (searchInput) searchInput.value = '';
+            if (window.location.hash.startsWith('#dossiers?')) {
+                history.replaceState(null, '', '#dossiers');
+            }
 
             this.applyFilters();
         }
@@ -546,12 +549,23 @@
                 });
             }
 
-            [categorySelect, placeSelect].forEach((sel) => {
-                if (sel && !sel.dataset.listenerAttached) {
-                    sel.dataset.listenerAttached = 'true';
-                    sel.addEventListener('change', () => this.applyFilters());
-                }
-            });
+            if (categorySelect && !categorySelect.dataset.listenerAttached) {
+                categorySelect.dataset.listenerAttached = 'true';
+                categorySelect.addEventListener('change', () => {
+                    const nextHash = categorySelect.value && categorySelect.value !== 'ALL'
+                        ? `#dossiers?category=${encodeURIComponent(categorySelect.value)}`
+                        : '#dossiers';
+                    if (window.location.hash !== nextHash) {
+                        history.replaceState(null, '', nextHash);
+                    }
+                    this.applyFilters();
+                });
+            }
+
+            if (placeSelect && !placeSelect.dataset.listenerAttached) {
+                placeSelect.dataset.listenerAttached = 'true';
+                placeSelect.addEventListener('change', () => this.applyFilters());
+            }
 
             if (sortSelect && !sortSelect.dataset.listenerAttached) {
                 sortSelect.dataset.listenerAttached = 'true';

@@ -21,45 +21,48 @@
 
             <header class="dossier-header">
                 <h1>Vault 7 (CIA Hacking Tools)</h1>
-                <p>WikiLeaks dumped 8,761 internal CIA files in March 2017, exposing a cyber arsenal built to hijack phones, smart TVs, and vehicle computers.</p>
+                <p>WikiLeaks dumped 8,761 internal CIA files in March 2017, exposing a cyber arsenal built to hijack phones, smart TVs, routers, and vehicle computers.</p>
             </header>
 
-            <!-- EXECUTIVE SUMMARY -->
             <section id="executive-summary">
                 <h2 class="section-title">Year Zero Inside the Center for Cyber Intelligence</h2>
                 <p>
-                    Starting on March 7, 2017, WikiLeaks published <b>Vault 7</b>, beginning with the "Year Zero" cache of 8,761 documents and files pulled from the CIA's Center for Cyber Intelligence (CCI) covering 2013 to 2016. Those files laid out a sprawling catalog of zero-day exploits, malware implants, and physical hardware compromises targeting Apple iOS, Google Android, Microsoft Windows, and consumer smart TVs. Rather than defending domestic networks, Langley had stockpiled flaws in everyday hardware used by ordinary citizens.
+                    On March 7, 2017, WikiLeaks began publishing <b>Vault 7</b> with its "Year Zero" cache of 8,761 documents and files pulled from the CIA's Center for Cyber Intelligence (CCI) in Langley. Those internal records, spanning 2013 through 2016, cataloged weaponized zero-day exploits and malware implants built for Apple iOS, Google Android, Microsoft Windows, and consumer routers. Langley kept those flaws secret. Instead of alerting tech vendors to patch millions of vulnerable devices, the agency stockpiled commercial bugs for covert espionage, mirroring the endpoint-targeting model later commercialized in mercenary tools like <a href="#dossier/pegasus-spyware">Pegasus Spyware</a>.
                 </p>
             </section>
 
-            <!-- DOCUMENTED EVIDENCE -->
             <section id="evidence" class="u-mt-3">
                 <h2 class="section-title">Inside the Operational Toolkit</h2>
                 <div class="dossier-subsection">
-                    <h3>Owning the Device Before Encryption</h3>
+                    <h3>Owning Smartphones and Routers Before Encryption</h3>
                     <p>
-                        Encrypted chat apps weren't cracked mathematically; the CIA went underneath them. By planting zero-day exploits directly inside Android or iOS operating systems, CCI operators captured keystrokes, audio, and message logs before Signal, WhatsApp, or Telegram ever scrambled the text.
+                        The CIA didn't break encrypted chat math; it hijacked the phone itself. By injecting zero-day implants directly into iOS and Android operating systems, CCI operators pulled keystrokes and live audio before apps like Signal or WhatsApp could scramble the traffic.
+                    </p>
+                    <p class="u-mt-1">
+                        Network gear fared no better. CCI teams developed exploits targeting home and office routers to intercept traffic silently, pushing intelligence collection far past the bulk carrier taps exposed under <a href="#dossier/nsa-prism">NSA PRISM</a>.
                     </p>
                 </div>
                 <div class="dossier-subsection u-mt-1">
-                    <h3>Weeping Angel: The Living-Room Bug</h3>
+                    <h3>Weeping Angel and MI5's Living-Room Bug</h3>
                     <p>
-                        The "Weeping Angel" implant infected smart televisions and switched them into a "Fake-Off" state. The screen went dark as if powered down, while the built-in microphone stayed live to capture ambient room conversations and biometric voice data.
+                        Working alongside Britain's MI5, CIA engineers built the "Weeping Angel" implant to turn Samsung smart televisions into covert listening posts. It didn't look compromised. Under "Fake-Off" mode, the screen went dark while the built-in microphone stayed active to capture room conversations.
                     </p>
                 </div>
                 <div class="dossier-subsection u-mt-1">
-                    <h3>Vehicle Control Systems</h3>
+                    <h3>Automotive Control Buses</h3>
                     <p>
-                        Internal CCI files also documented research into infecting the onboard computer buses of modern cars and trucks, giving operators a theoretical path to trigger remote mechanical failures.
+                        Internal CCI files also documented research into infecting the onboard computer buses of modern cars and trucks, exploring ways to manipulate vehicle systems remotely.
                     </p>
                 </div>
             </section>
 
-            <!-- NARRATIVE CONTEXT -->
             <section id="narrative-context" class="u-mt-3">
-                <h2 class="section-title">Hoarded Weapons and Blown Attribution</h2>
+                <h2 class="section-title">Marble Obfuscation and Blown Attribution</h2>
                 <p>
-                    Vault 7 killed the comforting myth that commercial encryption or consumer IoT devices protect privacy at home. Every phone, television, and connected dashboard doubles as a potential collection node when an intelligence agency hoards unpatched bugs instead of reporting them to vendors. Worse still, Langley lost exclusive custody of its own cyber arsenal, proving that state-built exploits can leak into the wild, obscure who actually launched an intrusion, and make the CIA's later label of WikiLeaks as a "non-state hostile intelligence service" read like pure damage control.
+                    The leak didn't just expose collection tools; it exposed deception software. Documents covering the <b>Marble</b> framework showed how the CIA obscured its own malware code using string obfuscation and foreign-language inserts in Russian, Chinese, Korean, and Arabic to throw off forensic investigators.
+                </p>
+                <p>
+                    Langley's lost custody of Vault 7 shattered the claim that commercial encryption or consumer hardware shields private life. When state agencies hoard unpatched bugs and funnel device intelligence into platforms like <a href="#dossier/palantir">Palantir</a>, everyday electronics double as covert collection nodes. Worse, once those exploits leak outside agency walls, nobody can even verify who launched an intrusion, making the CIA's later label of WikiLeaks as a "non-state hostile intelligence service" read like pure damage control.
                 </p>
             </section>
         
