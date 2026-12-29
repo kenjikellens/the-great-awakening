@@ -721,9 +721,9 @@
                             ${related.map((item) => `
                                 <article class="info-card">
                                     <span class="archive-card-category">${escapeHtml(item.category)}</span>
-                                    <h3>${escapeHtml(item.title)}</h3>
+                                    <h3><a href="#dossier/${escapeHtml(item.id)}" class="info-card-title-link">${escapeHtml(item.title)}</a></h3>
                                     <p>${escapeHtml(item.summary)}</p>
-                                    <a href="#dossier/${escapeHtml(item.id)}" class="btn-action card-link">Read Dossier</a>
+                                    <a href="#dossier/${escapeHtml(item.id)}" class="card-link">Read dossier <span aria-hidden="true">&rarr;</span></a>
                                 </article>
                             `).join('')}
                         </div>

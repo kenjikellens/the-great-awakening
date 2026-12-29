@@ -1178,6 +1178,10 @@ body.is-home #content-shell {
     flex-shrink: 0;
 }
 
+.search-result-card__actions .card-link {
+    position: static;
+}
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 340px;

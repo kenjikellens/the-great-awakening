@@ -953,3 +953,6 @@
 [14:36 29/12/2026] pages/fragments/home.html - Replaced bordered catalog button in archive summary bar with a clean inline catalog link.
 [14:36 29/12/2026] js/dossier-manager.js - Shortened home archive summary counter text to concise dossier and domain counts.
 [14:36 29/12/2026] css/style.css - Aligned archive summary bar to the search container width with clean link styling and mobile centering.
+[14:38 29/12/2026] pages/fragments/home.html - Removed category chip cluster and consolidated archive summary into a centered single-line index link.
+[14:38 29/12/2026] js/dossier-manager.js - Removed home category chip rendering and switched dossier cards to clean linked titles and inline read links.
+[14:38 29/12/2026] css/style.css - Tightened hero padding, replaced button-heavy card links with understated editorial links, and preserved static button layout on search results.
