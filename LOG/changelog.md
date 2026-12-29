@@ -956,3 +956,6 @@
 [14:38 29/12/2026] pages/fragments/home.html - Removed category chip cluster and consolidated archive summary into a centered single-line index link.
 [14:38 29/12/2026] js/dossier-manager.js - Removed home category chip rendering and switched dossier cards to clean linked titles and inline read links.
 [14:38 29/12/2026] css/style.css - Tightened hero padding, replaced button-heavy card links with understated editorial links, and preserved static button layout on search results.
+[14:39 29/12/2026] js/dossier-manager.js - Replaced mega-menu carousel with a domain-grouped and recently updated directory with Escape/click dismissal.
+[14:39 29/12/2026] js/router.js - Dismissed the dossiers dropdown automatically on route navigation.
+[14:39 29/12/2026] css/style.css - Styled the two-panel dossiers dropdown directory and hid it on narrow screens.
