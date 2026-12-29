@@ -1,7 +1,7 @@
 <main class="dashboard-section results-page u-mt-3">
     <header class="archive-page-header results-page-header">
-        <h1 id="results-heading">Archive Search</h1>
-        <p id="results-subtitle">Search across indexed dossiers by agency, law, person, or country.</p>
+        <h1 id="results-heading">Search the Archive</h1>
+        <p id="results-subtitle">Look up any program, agency, country, or law across all dossiers.</p>
     </header>
 
     <section class="results-search-bar" aria-label="Search the archive">
@@ -11,21 +11,23 @@
                 type="text"
                 id="results-search"
                 class="search-input-pill"
-                placeholder="Type a program, agency, country, or statute..."
+                placeholder="Type to search, or press /..."
                 autocomplete="off"
                 aria-autocomplete="list"
                 aria-expanded="false"
                 aria-controls="results-search-suggestions"
             >
             <button type="button" id="results-clear-btn" class="results-clear-btn" aria-label="Clear search" hidden>Clear</button>
-            <button type="submit" class="hero-search-btn">Search</button>
+            <button type="submit" class="hero-search-btn" aria-label="Search">
+                <span class="hero-search-icon" aria-hidden="true"></span>
+            </button>
         </form>
         <div id="results-search-suggestions" class="search-suggestions" hidden></div>
     </section>
 
     <section class="results-summary-bar" aria-live="polite">
         <span id="results-count" class="results-count">Loading archive...</span>
-        <a href="#dossiers" class="section-header-link">Browse Dossier Index <span aria-hidden="true">&rarr;</span></a>
+        <a href="#dossiers" class="section-header-link">Browse all dossiers <span aria-hidden="true">&rarr;</span></a>
     </section>
 
     <section id="results-list" class="results-list"></section>

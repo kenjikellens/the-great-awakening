@@ -62,11 +62,11 @@
                 },
                 about: {
                     fragment: 'pages/fragments/about.html',
-                    title: `${this.baseTitle} | Editorial Standards`
+                    title: `${this.baseTitle} | About`
                 },
                 contact: {
                     fragment: 'pages/fragments/contact.html',
-                    title: `${this.baseTitle} | Contact & Submissions`,
+                    title: `${this.baseTitle} | Contact`,
                     init: () => this.initContactForm()
                 },
                 sitemap: {

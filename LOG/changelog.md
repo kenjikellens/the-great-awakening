@@ -1007,3 +1007,20 @@
 [15:05 29/12/2026] `css/style.css` - Added editorial sheet, ruled domain list, unboxed contact notes, Archive Search result cards, and flat Dossier Index filter styles with dark and mobile support.
 [15:05 29/12/2026] `.agents/skills/anti-ai-slop-writing/SKILL.md` - Created the anti-ai-slop-writing workspace skill with the user-specified writing directive.
 [15:05 29/12/2026] `.agents/skills/anti-ai-slop-writing/references/banned-words.md` - Added companion banned-words reference list linked by the anti-ai-slop-writing skill.
+[15:08 29/12/2026] `pages/fragments/about.html` - Replaced AI-sounding headings and formal boilerplate on the About page with direct editorial language.
+[15:08 29/12/2026] `pages/fragments/contact.html` - Rewrote Contact & Tips headings, labels, and submission instructions in plain conversational English.
+[15:08 29/12/2026] `pages/fragments/results.html` - Updated Search the Archive heading, subtitle, placeholder, and link wording.
+[15:08 29/12/2026] `pages/fragments/dossiers.html` - Simplified All Dossiers heading and filter labels to Topic and Region.
+[15:08 29/12/2026] `pages/fragments/home.html` - Simplified hero summary and search placeholder copy.
+[15:08 29/12/2026] `index.html` - Updated footer navigation wording and Archive Assistant greeting.
+[15:08 29/12/2026] `js/dossier-manager.js` - Aligned topic/region filter options, table header, and home counter labels.
+[15:08 29/12/2026] `js/router.js` - Simplified page titles for About and Contact routes.
+[15:08 29/12/2026] `js/search.js` - Updated empty-state copy and starter topic heading to match the new Search the Archive wording.
+[15:10 29/12/2026] `svg/search.svg` - Added reusable 24x24 magnifying glass SVG icon for search submit buttons.
+[15:10 29/12/2026] `pages/fragments/home.html` - Moved the `/` shortcut hint into the search placeholder, removed the visible kbd pill, and switched the Search button to the search icon.
+[15:10 29/12/2026] `pages/fragments/results.html` - Updated the search placeholder to match Home and replaced the Search label with the search icon.
+[15:10 29/12/2026] `css/style.css` - Styled the Home and Search bars as full rounded pills with a circular icon submit button and removed unused kbd badge rules.
+[15:10 29/12/2026] `.agents/skills/deslop/SKILL.md` - Renamed skill directory and frontmatter identifier from anti-ai-slop-writing to deslop.
+[15:10 29/12/2026] `.agents/skills/deslop/references/banned-words.md` - Moved reference list to the renamed deslop directory and updated its header label.
+[15:10 29/12/2026] `.agents/skills/desloppify/SKILL.md` - Renamed skill directory and identifier to desloppify.
+[15:10 29/12/2026] `.agents/skills/desloppify/references/banned-words.md` - Moved reference list to the desloppify directory and updated its header label.

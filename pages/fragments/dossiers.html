@@ -1,7 +1,7 @@
 <main class="dashboard-section u-mt-3">
     <header class="archive-page-header">
-        <h1>Dossier Index</h1>
-        <p>Filter records by domain, country, title, or starting letter.</p>
+        <h1>All Dossiers</h1>
+        <p>Filter by topic, region, title, or starting letter.</p>
     </header>
 
     <section class="legend-section">
@@ -11,18 +11,18 @@
             </div>
 
             <div class="legend-filter-row">
-                <select id="category-filter" class="category-filter-select" aria-label="Filter by domain">
-                    <option value="ALL">All Domains</option>
+                <select id="category-filter" class="category-filter-select" aria-label="Filter by topic">
+                    <option value="ALL">All Topics</option>
                 </select>
 
-                <select id="place-filter" class="category-filter-select" aria-label="Filter by jurisdiction">
-                    <option value="ALL">All Jurisdictions</option>
+                <select id="place-filter" class="category-filter-select" aria-label="Filter by region">
+                    <option value="ALL">All Regions</option>
                 </select>
 
                 <select id="sort-filter" class="category-filter-select" aria-label="Sort dossiers">
                     <option value="title">Sort: Title (A-Z)</option>
-                    <option value="recent">Sort: Recently Updated</option>
-                    <option value="place">Sort: Jurisdiction (A-Z)</option>
+                    <option value="recent">Sort: Updated</option>
+                    <option value="place">Sort: Region (A-Z)</option>
                 </select>
 
                 <input type="text" id="legend-search" placeholder="Filter by keyword or title..."

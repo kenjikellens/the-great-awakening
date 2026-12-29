@@ -1,28 +1,28 @@
 <main class="dashboard-section u-mt-3">
     <header class="archive-page-header">
-        <h1>Contact &amp; Submissions</h1>
-        <p>Spotted a bad date or a missing public record? Send it directly.</p>
+        <h1>Contact &amp; Tips</h1>
+        <p>Spotted a wrong date or a document we missed? Send it over.</p>
     </header>
 
-    <section class="contact-layout" aria-label="Editorial contact and submission form">
+    <section class="contact-layout" aria-label="Contact and submissions">
         <aside class="contact-notes">
-            <h2 class="section-title">Before You Write</h2>
+            <h2 class="section-title">Sending tips &amp; corrections</h2>
             <p class="contact-lead">
-                Skip opinion columns and screenshots. If you want an entry updated or added, link to the official filing, court docket, archived PDF, or hearing transcript behind it.
+                Skip opinion pieces and social screenshots. Send unsealed court filings, FOIA PDFs, hearing transcripts, or agency reports.
             </p>
 
             <ul class="protocol-list">
                 <li>
-                    <strong>Flagging an error</strong>
-                    <p>Name the dossier and link to the document that proves the line is wrong.</p>
+                    <strong>Reporting a mistake</strong>
+                    <p>Name the dossier and link to the page or filing that shows the error.</p>
                 </li>
                 <li>
-                    <strong>Your privacy</strong>
-                    <p>Use an alias if you prefer. Only leave a working reply email when you want an answer after we review your note.</p>
+                    <strong>Staying anonymous</strong>
+                    <p>Put any handle you want in the name field. You only need a real address if you want us to write back.</p>
                 </li>
                 <li>
                     <strong>How sending works</strong>
-                    <p>Submitting opens a draft in your mail app to <a href="mailto:kenji.kellens@hotmail.com">kenji.kellens@hotmail.com</a>. No desktop mail client configured? Hit Copy Text and paste it straight into webmail.</p>
+                    <p>Hitting Send by Email opens a draft to <a href="mailto:kenji.kellens@hotmail.com">kenji.kellens@hotmail.com</a> in your mail app. No mail app set up? Click Copy Text and paste it into webmail.</p>
                 </li>
             </ul>
 
@@ -35,7 +35,7 @@
         <div class="content-card contact-card">
             <form id="contact-submission-form" class="contact-form">
                 <div class="form-group">
-                    <label for="name" class="form-label">Name or alias</label>
+                    <label for="name" class="form-label">Name or handle</label>
                     <input type="text" id="name" name="name" placeholder="Your name or handle" class="form-input" required>
                 </div>
                 <div class="form-group">
@@ -45,10 +45,10 @@
                 <div class="form-group">
                     <label for="inquiry-type" class="form-label">Topic</label>
                     <select id="inquiry-type" class="form-input">
-                        <option value="New Source">Send a primary source</option>
-                        <option value="Correction">Report a factual error</option>
-                        <option value="Fact Check">Dead link or broken citation</option>
-                        <option value="General">General question</option>
+                        <option value="New Source">Send a source document</option>
+                        <option value="Correction">Fix a mistake in a dossier</option>
+                        <option value="Fact Check">Report a broken link</option>
+                        <option value="General">Something else</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -56,12 +56,12 @@
                     <input type="url" id="source-url" name="source-url" placeholder="https://..." class="form-input">
                 </div>
                 <div class="form-group">
-                    <label for="message" class="form-label">Details</label>
-                    <textarea id="message" name="message" rows="6" placeholder="Paste the court case number or explain why this record needs attention..." class="form-input" required></textarea>
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Paste the case number, document date, or what needs fixing..." class="form-input" required></textarea>
                 </div>
                 <p id="contact-form-status" class="contact-form-status" role="status" hidden></p>
                 <div class="contact-form-actions">
-                    <button type="submit" class="btn btn-primary">Prepare Email</button>
+                    <button type="submit" class="btn btn-primary">Send by Email</button>
                     <button type="button" id="copy-contact-draft" class="btn btn-secondary">Copy Text</button>
                 </div>
             </form>

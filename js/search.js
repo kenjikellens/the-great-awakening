@@ -65,7 +65,7 @@ const renderArchiveStarter = (container, allDossiers) => {
 
     container.innerHTML = `
         <div class="results-starter">
-            <h2 class="section-title">Browse by Subject Domain</h2>
+            <h2 class="section-title">Browse by Topic</h2>
             <div class="results-domain-grid">
                 ${domains.map(([domain, count]) => `
                     <a href="#dossiers?category=${encodeURIComponent(domain)}" class="results-domain-link">
@@ -255,8 +255,8 @@ const initResultsSearch = async (query = '') => {
 
         if (resultsCount) {
             resultsCount.textContent = trimmed
-                ? `${matches.length} ${matches.length === 1 ? 'dossier' : 'dossiers'} matching "${trimmed}"`
-                : `${allDossiers.length} indexed dossiers`;
+                ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} for "${trimmed}"`
+                : `${allDossiers.length} dossiers`;
         }
 
         if (suggestionContainer) {

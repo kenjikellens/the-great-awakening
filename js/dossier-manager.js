@@ -353,7 +353,7 @@
 
             if (countEl) {
                 const categories = new Set(data.map((d) => d.category));
-                countEl.textContent = `${data.length} indexed dossiers across ${categories.size} domains`;
+                countEl.textContent = `${data.length} dossiers across ${categories.size} topics`;
             }
 
             if (!container) return;
@@ -415,7 +415,7 @@
             const select = document.getElementById('category-filter');
             if (!select) return;
             const categories = [...new Set(data.map((item) => item.category))].sort();
-            select.innerHTML = `<option value="ALL">All Domains</option>`
+            select.innerHTML = `<option value="ALL">All Topics</option>`
                 + categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
         }
 
@@ -424,7 +424,7 @@
             const select = document.getElementById('place-filter');
             if (!select) return;
             const places = [...new Set(data.flatMap((item) => item.place || []))].sort();
-            select.innerHTML = `<option value="ALL">All Jurisdictions</option>`
+            select.innerHTML = `<option value="ALL">All Regions</option>`
                 + places.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
         }
 
@@ -471,7 +471,7 @@
                     <thead>
                         <tr>
                             <th>Title</th>
-                            <th>Domain</th>
+                            <th>Topic</th>
                             <th>Summary</th>
                             <th>Updated</th>
                         </tr>

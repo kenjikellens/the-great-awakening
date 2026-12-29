@@ -4,7 +4,7 @@
         <div class="hero-main-container">
             <div class="hero-content">
                 <h1>The Great Awakening</h1>
-                <p>Declassified intelligence releases, unsealed court dockets, corporate disclosures, and treaties; read the primary paperwork yourself.</p>
+                <p>Public archive of unsealed court filings, declassified files, corporate disclosures, and government treaties.</p>
             </div>
 
             <div class="hero-search-wrapper">
@@ -14,14 +14,15 @@
                         type="text"
                         id="dossier-search"
                         class="search-input-pill"
-                        placeholder="Search dossiers, agencies, people, or laws..."
+                        placeholder="Type to search, or press /..."
                         autocomplete="off"
                         aria-autocomplete="list"
                         aria-expanded="false"
                         aria-controls="home-search-suggestions"
                     >
-                    <kbd class="search-kbd" aria-hidden="true">/</kbd>
-                    <button type="submit" class="hero-search-btn">Search</button>
+                    <button type="submit" class="hero-search-btn" aria-label="Search">
+                        <span class="hero-search-icon" aria-hidden="true"></span>
+                    </button>
                 </form>
                 <div id="home-search-suggestions" class="search-suggestions" hidden></div>
             </div>
