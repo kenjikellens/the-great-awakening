@@ -1093,6 +1093,19 @@
 [15:48 29/12/2026] `pages/dossiers/peter-thiel-dialog-leak.html` - Broke Rule-of-Three sequences in header and attendee list.
 [15:48 29/12/2026] `pages/dossiers/project-mariana.html` - Removed three-item list in wholesale CBDC compliance paragraph.
 [15:48 29/12/2026] `pages/dossiers/us-ai-executive-order.html` - Broke three-verb sequence in Section 4 watermarking paragraph.
+[15:50 29/12/2026] `pages/dossiers/gulf-of-tonkin.html` - Removed scaffold comments, refined Hanyok NSA audit prose, and added three dossier cross-links.
+[15:50 29/12/2026] `pages/dossiers/neuralink.html` - Removed scaffold comments, added Arbaugh trial, USDA/DOT scrutiny, IP risks, and two cross-links.
+[15:50 29/12/2026] `pages/dossiers/operation-northwoods.html` - Removed scaffold comments, added Lemnitzer NATO transfer context, linked Operation Gladio, and broke header triad.
+[15:50 29/12/2026] `pages/dossiers/alpha-gal-syndrome.html` - Removed legacy layout HTML comment block.
+[15:50 29/12/2026] `pages/dossiers/anti-tech-extremism.html` - Broke Rule-of-Three lists in fusion-center and data-center paragraphs.
+[15:50 29/12/2026] `pages/dossiers/iea-10-point-plan.html` - Broke Rule-of-Three lists in header and closing section.
+[15:52 29/12/2026] `pages/dossiers/federal-reserve.html` - Removed scaffold comments, eliminated triads, and restored fractional reserve, 2008/2020 QE, and FedNow details.
+[15:52 29/12/2026] `pages/dossiers/imf-world-bank.html` - Stripped HTML comments, fixed triads, and integrated green-loan covenants with Great Reset cross-links.
+[15:52 29/12/2026] `pages/dossiers/jekyll-island.html` - Removed scaffold comments; restored Hoboken railcar, Duck Hunt cover, seven attendees, and Owen-Glass compromise.
+[15:52 29/12/2026] `pages/dossiers/project-agora.html` - Removed legacy layout HTML comment block, added missing Sources heading, and broke smart-contract triad.
+[15:52 29/12/2026] `pages/dossiers/uap-disclosure.html` - Removed legacy layout HTML comment block.
+[15:52 29/12/2026] `pages/dossiers/un-pact-for-the-future.html` - Broke Rule-of-Three list in Global Digital Compact section.
+[15:52 29/12/2026] `pages/dossiers/wef-global-risks-2026.html` - Broke Rule-of-Three patterns across risk, infrastructure, and closing sections.
 [15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
 [15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.
 [15:40 29/12/2026] `pages/fragments/dossiers.html` - Renamed main Dossiers heading from All Dossiers to Dossiers.
@@ -1119,3 +1132,16 @@
 [15:48 29/12/2026] `pages/dossiers/peter-thiel-dialog-leak.html` - Broke Rule-of-Three sequences in header and attendee list.
 [15:48 29/12/2026] `pages/dossiers/project-mariana.html` - Removed three-item list in wholesale CBDC compliance paragraph.
 [15:48 29/12/2026] `pages/dossiers/us-ai-executive-order.html` - Broke three-verb sequence in Section 4 watermarking paragraph.
+[15:50 29/12/2026] `pages/dossiers/gulf-of-tonkin.html` - Removed scaffold comments, refined Hanyok NSA audit prose, and added three dossier cross-links.
+[15:50 29/12/2026] `pages/dossiers/neuralink.html` - Removed scaffold comments, added Arbaugh trial, USDA/DOT scrutiny, IP risks, and two cross-links.
+[15:50 29/12/2026] `pages/dossiers/operation-northwoods.html` - Removed scaffold comments, added Lemnitzer NATO transfer context, linked Operation Gladio, and broke header triad.
+[15:50 29/12/2026] `pages/dossiers/alpha-gal-syndrome.html` - Removed legacy layout HTML comment block.
+[15:50 29/12/2026] `pages/dossiers/anti-tech-extremism.html` - Broke Rule-of-Three lists in fusion-center and data-center paragraphs.
+[15:50 29/12/2026] `pages/dossiers/iea-10-point-plan.html` - Broke Rule-of-Three lists in header and closing section.
+[15:52 29/12/2026] `pages/dossiers/federal-reserve.html` - Removed scaffold comments, eliminated triads, and restored fractional reserve, 2008/2020 QE, and FedNow details.
+[15:52 29/12/2026] `pages/dossiers/imf-world-bank.html` - Stripped HTML comments, fixed triads, and integrated green-loan covenants with Great Reset cross-links.
+[15:52 29/12/2026] `pages/dossiers/jekyll-island.html` - Removed scaffold comments; restored Hoboken railcar, Duck Hunt cover, seven attendees, and Owen-Glass compromise.
+[15:52 29/12/2026] `pages/dossiers/project-agora.html` - Removed legacy layout HTML comment block, added missing Sources heading, and broke smart-contract triad.
+[15:52 29/12/2026] `pages/dossiers/uap-disclosure.html` - Removed legacy layout HTML comment block.
+[15:52 29/12/2026] `pages/dossiers/un-pact-for-the-future.html` - Broke Rule-of-Three list in Global Digital Compact section.
+[15:52 29/12/2026] `pages/dossiers/wef-global-risks-2026.html` - Broke Rule-of-Three patterns across risk, infrastructure, and closing sections.
