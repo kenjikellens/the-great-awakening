@@ -1069,3 +1069,25 @@
 [15:38 29/12/2026] `js/dossier-manager.js` - Updated topic title, subtitle, breadcrumb, and URL hash when viewing or switching dossier categories.
 [15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
 [15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.
+[15:40 29/12/2026] `pages/fragments/dossiers.html` - Renamed main Dossiers heading from All Dossiers to Dossiers.
+[15:41 29/12/2026] `pages/dossiers/eu-chat-control.html` - Eliminated Rule-of-Three clusters, restored NSA PRISM link, and tightened active voice.
+[15:41 29/12/2026] `pages/dossiers/id2020.html` - Removed HTML comments, restored IDEO.org and UN context with cross-links, and cut triads.
+[15:41 29/12/2026] `pages/dossiers/operation-paperclip.html` - Removed HTML comments, added Truman ban, Debus, Rudolph, and MK-Delta link, and cut triads.
+[15:41 29/12/2026] `pages/dossiers/flock-safety.html` - Removed scaffold comments, broke triads, grounded EFF/ACLU details, and added links.
+[15:41 29/12/2026] `pages/dossiers/ring-surveillance.html` - Removed scaffold comments, detailed RFA and emergency loopholes, and linked Clearview AI and Palantir.
+[15:41 29/12/2026] `pages/dossiers/vault-7.html` - Removed scaffold comments, restored MI5, Marble, and router facts, and added dossier links.
+[15:42 29/12/2026] `pages/dossiers/flock-safety.html` - Replaced remaining "don't just" phrasing in TALON summary point.
+[15:42 29/12/2026] `pages/dossiers/ring-surveillance.html` - Synced page title with headline to remove banned term.
+[15:42 29/12/2026] `pages/dossiers/vault-7.html` - Replaced remaining "didn't just" transition in Marble section.
+[15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
+[15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.
+[15:40 29/12/2026] `pages/fragments/dossiers.html` - Renamed main Dossiers heading from All Dossiers to Dossiers.
+[15:41 29/12/2026] `pages/dossiers/eu-chat-control.html` - Eliminated Rule-of-Three clusters, restored NSA PRISM link, and tightened active voice.
+[15:41 29/12/2026] `pages/dossiers/id2020.html` - Removed HTML comments, restored IDEO.org and UN context with cross-links, and cut triads.
+[15:41 29/12/2026] `pages/dossiers/operation-paperclip.html` - Removed HTML comments, added Truman ban, Debus, Rudolph, and MK-Delta link, and cut triads.
+[15:41 29/12/2026] `pages/dossiers/flock-safety.html` - Removed scaffold comments, broke triads, grounded EFF/ACLU details, and added links.
+[15:41 29/12/2026] `pages/dossiers/ring-surveillance.html` - Removed scaffold comments, detailed RFA and emergency loopholes, and linked Clearview AI and Palantir.
+[15:41 29/12/2026] `pages/dossiers/vault-7.html` - Removed scaffold comments, restored MI5, Marble, and router facts, and added dossier links.
+[15:42 29/12/2026] `pages/dossiers/flock-safety.html` - Replaced remaining "don't just" phrasing in TALON summary point.
+[15:42 29/12/2026] `pages/dossiers/ring-surveillance.html` - Synced page title with headline to remove banned term.
+[15:42 29/12/2026] `pages/dossiers/vault-7.html` - Replaced remaining "didn't just" transition in Marble section.
