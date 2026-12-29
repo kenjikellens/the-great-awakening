@@ -53,8 +53,8 @@ export class DossierParser {
         const tagRe = new RegExp(`<meta\\b[^>]*name=["']${escaped}["'][^>]*>`, 'i');
         const match = html.match(tagRe);
         if (!match) return '';
-        const contentMatch = match[0].match(/content=["']([^"']*)["']/i);
-        return contentMatch ? this.decodeEntities(contentMatch[1]) : '';
+        const contentMatch = match[0].match(/content=(?:"([^"]*)"|'([^']*)')/i);
+        return contentMatch ? this.decodeEntities(contentMatch[1] ?? contentMatch[2]) : '';
     }
 
     extractTagText(html, tagName) {

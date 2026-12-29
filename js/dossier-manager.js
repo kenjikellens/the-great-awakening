@@ -700,11 +700,12 @@
             `;
         }
 
-        // Renders breadcrumb navigation and related dossiers on a dossier page.
+        // Renders breadcrumb navigation, dossier provenance bar, and related dossiers.
         async renderDossierExtras(slug) {
             await this.repository.loadAll();
             const current = this.repository.getById(slug);
             const breadcrumb = document.getElementById('dossier-breadcrumb');
+            const metaBar = document.getElementById('dossier-meta-bar');
             const relatedEl = document.getElementById('dossier-related');
 
             if (breadcrumb && current) {
@@ -716,6 +717,15 @@
                     <a href="#dossiers?category=${encodeURIComponent(current.category)}">${escapeHtml(current.category)}</a>
                     <span aria-hidden="true">/</span>
                     <span class="breadcrumb-current">${escapeHtml(current.title)}</span>
+                `;
+            }
+
+            if (metaBar && current) {
+                const places = (current.place || []).slice(0, 4).join(', ');
+                metaBar.innerHTML = `
+                    <span>Updated ${escapeHtml(current.lastModified || '—')}</span>
+                    <span aria-hidden="true">•</span>
+                    <span>${escapeHtml(places || 'Global')}</span>
                 `;
             }
 

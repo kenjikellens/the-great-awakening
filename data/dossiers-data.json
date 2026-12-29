@@ -48,7 +48,7 @@
   {
     "id": "clearview-ai",
     "title": "Clearview AI & Biometric Facial Scraping",
-    "summary": "Dossier on Clearview AI",
+    "summary": "Dossier on Clearview AI's unauthorized scraping of tens of billions of public facial images, covert law enforcement deployment, and multi-million euro GDPR enforcement actions.",
     "category": "Biometric & Social Control",
     "place": [
       "United States",
@@ -74,7 +74,7 @@
   {
     "id": "cointelpro",
     "title": "COINTELPRO (FBI Domestic Operations)",
-    "summary": "Declassified record of the FBI",
+    "summary": "Declassified record of the FBI's illegal Counterintelligence Program (1956–1971), documenting covert infiltration, blackmail, media collusion, and domestic political disruption.",
     "category": "Intelligence & PsyOps",
     "place": [
       "United States",
@@ -91,12 +91,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose the FBI"
+    "critical_angle": "Expose the FBI's systemic, warrantless targeting and psychological destruction of domestic political movements and civil rights leaders outside constitutional law."
   },
   {
     "id": "eu-chat-control",
     "title": "EU Chat Control (CSAR Regulation)",
-    "summary": "Analysis of the European Union",
+    "summary": "Analysis of the European Union's Child Sexual Abuse Regulation (CSAR) proposals, detailing mandatory client-side scanning orders, encryption threats, and regulatory lobbying.",
     "category": "Biometric & Social Control",
     "place": [
       "European Union",
@@ -114,12 +114,12 @@
     ],
     "dateCreated": "2026-12-29",
     "lastModified": "2026-12-29",
-    "critical_angle": "Expose how mandatory client-side scanning proposals dismantle end-to-end encryption and build generalized automated surveillance into every citizen"
+    "critical_angle": "Expose how mandatory client-side scanning proposals dismantle end-to-end encryption and build generalized automated surveillance into every citizen's device."
   },
   {
     "id": "nsa-prism",
     "title": "NSA PRISM & Upstream Bulk Surveillance",
-    "summary": "Analysis of the NSA",
+    "summary": "Analysis of the NSA's PRISM and Upstream collection architectures, documenting warrantless bulk interception through major technology providers and secret FISA court authorizations.",
     "category": "Biometric & Social Control",
     "place": [
       "United States",

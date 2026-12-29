@@ -83,6 +83,7 @@ html {
     scroll-padding-top: var(--header-height);
     min-height: 100vh;
     scrollbar-gutter: stable;
+    overflow-x: clip;
 }
 
 body {
@@ -93,6 +94,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
     transition: background-color 150ms ease, color 150ms ease;
 }
 
@@ -605,7 +607,7 @@ body.is-home #content-shell {
 
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 1.25rem;
 }
 
@@ -618,6 +620,7 @@ body.is-home #content-shell {
     background-color: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
+    min-width: 0;
     transition: border-color 150ms ease;
 }
 
@@ -644,6 +647,10 @@ body.is-home #content-shell {
     font-size: 0.88rem;
     color: var(--text-muted);
     line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .card-link {
@@ -835,6 +842,15 @@ body.is-home #content-shell {
     font-variant-numeric: tabular-nums;
 }
 
+.legend-table thead th:nth-child(1) { width: 24%; }
+.legend-table thead th:nth-child(2) { width: 19%; }
+.legend-table thead th:nth-child(3) { width: 45%; }
+.legend-table thead th:nth-child(4) { width: 12%; }
+
+.legend-table tbody tr:hover {
+    background-color: var(--accent-hover-bg);
+}
+
 .legend-table thead th {
     text-align: left;
     padding: 0.75rem 1rem;
@@ -892,15 +908,33 @@ body.is-home #content-shell {
 }
 
 /* Dossier reader layout, breadcrumbs, infobox, and sources (primary consumer: pages/dossiers/*.html). */
-.dossier-breadcrumb {
+.dossier-topbar {
     max-width: 980px;
     margin: 0 auto 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.dossier-breadcrumb {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
     font-size: 0.82rem;
     color: var(--text-muted);
+}
+
+.dossier-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .dossier-breadcrumb a {
@@ -951,6 +985,11 @@ body.is-home #content-shell {
     border-bottom: 2px solid var(--text-main);
     padding-bottom: 1.15rem;
     margin-bottom: 1.75rem;
+    overflow: hidden;
+}
+
+.dossier-layout .section-title {
+    overflow: hidden;
 }
 
 .dossier-header h1 {
@@ -1151,6 +1190,24 @@ body.is-home #content-shell {
     gap: 2.5rem;
 }
 
+.protocol-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.protocol-list li {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.protocol-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
 .contact-layout {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -1250,9 +1307,9 @@ textarea.form-input {
 }
 
 .chat-toggle {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    height: 40px;
+    padding: 0 0.85rem;
+    border-radius: var(--radius-md);
     background-color: var(--bg-card);
     border: 1px solid var(--border-strong);
     color: var(--text-main);
@@ -1261,13 +1318,18 @@ textarea.form-input {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
     pointer-events: auto;
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .chat-toggle:hover {
     border-color: var(--accent-primary);
     background-color: var(--accent-bg);
+    color: var(--accent-primary);
 }
 
 .chat-toggle .chat-icon,
@@ -1435,7 +1497,7 @@ textarea.form-input {
 .site-footer {
     background-color: var(--bg-card);
     border-top: 1px solid var(--border-light);
-    padding: 3rem 0 2rem;
+    padding: 2.5rem 0 1.75rem;
     margin-top: auto;
 }
 
@@ -1448,7 +1510,7 @@ textarea.form-input {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     gap: 2.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
 }
 
 .footer-column {
@@ -1519,6 +1581,7 @@ textarea.form-input {
 }
 
 /* Shared utility classes preserving compatibility across all dossier pages and fragments. */
+[hidden],
 .hidden,
 .is-hidden {
     display: none !important;
@@ -1706,5 +1769,19 @@ textarea.form-input {
 
     .alphabet-btn {
         flex: 0 0 auto;
+    }
+
+    .archive-frontdesk {
+        padding: calc(var(--header-height) + 2.25rem) 1rem 2.5rem;
+    }
+
+    .chat-toggle-label {
+        display: none;
+    }
+
+    .chat-toggle {
+        width: 42px;
+        height: 42px;
+        padding: 0;
     }
 }
