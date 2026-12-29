@@ -1106,6 +1106,9 @@
 [15:52 29/12/2026] `pages/dossiers/uap-disclosure.html` - Removed legacy layout HTML comment block.
 [15:52 29/12/2026] `pages/dossiers/un-pact-for-the-future.html` - Broke Rule-of-Three list in Global Digital Compact section.
 [15:52 29/12/2026] `pages/dossiers/wef-global-risks-2026.html` - Broke Rule-of-Three patterns across risk, infrastructure, and closing sections.
+[15:54 29/12/2026] `pages/dossiers/neuralink.html` - Replaced "leverage" phrasing in firmware dependency section.
+[15:54 29/12/2026] `pages/dossiers/wef.html` - Removed legacy site-header and site-footer wrappers.
+[15:58 29/12/2026] `data/dossiers-data.json` - Replaced boilerplate summaries with human header leads, cleaned 5 critical_angle strings, and synced ring-surveillance title.
 [15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
 [15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.
 [15:40 29/12/2026] `pages/fragments/dossiers.html` - Renamed main Dossiers heading from All Dossiers to Dossiers.
@@ -1145,3 +1148,6 @@
 [15:52 29/12/2026] `pages/dossiers/uap-disclosure.html` - Removed legacy layout HTML comment block.
 [15:52 29/12/2026] `pages/dossiers/un-pact-for-the-future.html` - Broke Rule-of-Three list in Global Digital Compact section.
 [15:52 29/12/2026] `pages/dossiers/wef-global-risks-2026.html` - Broke Rule-of-Three patterns across risk, infrastructure, and closing sections.
+[15:54 29/12/2026] `pages/dossiers/neuralink.html` - Replaced "leverage" phrasing in firmware dependency section.
+[15:54 29/12/2026] `pages/dossiers/wef.html` - Removed legacy site-header and site-footer wrappers.
+[15:58 29/12/2026] `data/dossiers-data.json` - Replaced boilerplate summaries with human header leads, cleaned 5 critical_angle strings, and synced ring-surveillance title.
