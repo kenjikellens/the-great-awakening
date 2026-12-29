@@ -1026,3 +1026,15 @@
 [15:10 29/12/2026] `.agents/skills/desloppify/references/banned-words.md` - Moved reference list to the desloppify directory and updated its header label.
 [15:11 29/12/2026] `.agents/skills/desloppify/SKILL.md` - Removed skill file from workspace directory after relocating to global configuration.
 [15:11 29/12/2026] `.agents/skills/desloppify/references/banned-words.md` - Removed reference list from workspace directory after relocating to global configuration.
+[15:23 29/12/2026] `pages/dossiers/davos-manifesto.html` - Restored dossier-header class, replaced Rule-of-Three ESG enumeration, and tightened research nodes under desloppify.
+[15:23 29/12/2026] `pages/dossiers/local-climate-mandates.html` - Restored four-source dossier-sources section matching infobox links and tightened prose under desloppify.
+[15:23 29/12/2026] `pages/dossiers/15-minute-cities.html` - Sharpened zoning-versus-enforcement analysis, removed Rule-of-Three clusters, and preserved Oxfordshire timeline.
+[15:23 29/12/2026] `pages/dossiers/bohemian-grove.html` - Grounded claims in OAC and UC Santa Cruz sources, restored Owl Shrine detail, and applied desloppify.
+[15:23 29/12/2026] `pages/dossiers/club-of-rome.html` - Restored 1991 First Global Revolution framing, added cross-links, broke 3-item lists, and applied desloppify.
+[15:23 29/12/2026] `pages/dossiers/algorithmic-enshittification.html` - Anchored Doctorow and EFF sources, added cross-links, broke 3-item lists, and applied desloppify.
+[15:26 29/12/2026] `pages/dossiers/bis.html` - Replaced 3-item list with prose on BIS immunity, Basel rules, and CBDC ledgers.
+[15:26 29/12/2026] `pages/dossiers/cbdc.html` - Expanded CBDC analysis to four points covering Digital Euro, Project Mariana, and programmability.
+[15:26 29/12/2026] `pages/dossiers/cfr.html` - Replaced 3-item list with prose on War and Peace Studies, Foreign Affairs, and cross-links.
+[15:26 29/12/2026] `pages/dossiers/cyber-polygon.html` - Converted 3-item list to active prose linking WEF drills to Event 201 and Digital ID.
+[15:26 29/12/2026] `pages/dossiers/digital-id.html` - Removed 3-item list, varied sentence cadence, and linked ID2020 and social credit.
+[15:26 29/12/2026] `pages/dossiers/eu-ai-act.html` - Converted 3-item list to active prose linking Clearview AI and EU Chat Control.
