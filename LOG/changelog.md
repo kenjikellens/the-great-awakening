@@ -990,3 +990,10 @@
 [14:54 29/12/2026] pages/fragments/home.html - Added bottom scroll cue button targeting the Recent & Featured Dossiers section.
 [14:54 29/12/2026] js/router.js - Bound smooth scroll behavior to the hero scroll cue button.
 [14:54 29/12/2026] css/style.css - Expanded hero banner to full 100vh viewport height on a cohesive warm parchment-ivory light surface with dark parity and styled scroll cue.
+[15:00 29/12/2026] `js/hero-dots.js` - Replaced grid dot matrix with non-connected radial-fading circular halftone dot clusters positioned along left and right margins of the featured dossiers section with subtle pointer scale magnification.
+[15:00 29/12/2026] `index.html` - Updated hero-dots canvas binding and navigation markup to match the ArchiveDotBackdrop initialization.
+[15:00 29/12/2026] `pages/fragments/home.html` - Moved dot canvas out of the hero banner into the featured dossiers dashboard layer so the hero stays free of dots.
+[15:00 29/12/2026] `js/router.js` - Switched dot canvas lifecycle calls to ArchiveDotBackdrop on route transitions.
+[15:00 29/12/2026] `js/theme-manager.js` - Updated theme toggle refresh to redraw ArchiveDotBackdrop colors.
+[15:00 29/12/2026] `js/dossier-manager.js` - Added automatic sticky Contents table-of-contents generation and dossier metadata bar population on article pages.
+[15:00 29/12/2026] `css/style.css` - Refined dossier article reader typography, 2-column sticky metadata and contents sidebar layout, and margin dot canvas styling outside the hero banner.

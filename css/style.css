@@ -133,6 +133,8 @@ a:hover {
 }
 
 #content-shell {
+    position: relative;
+    z-index: 1;
     flex: 1 0 auto;
     padding-top: var(--header-height);
 }
@@ -382,6 +384,7 @@ body.is-home #content-shell {
 
 .archive-frontdesk {
     position: relative;
+    z-index: 2;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -391,15 +394,6 @@ body.is-home #content-shell {
     background-color: var(--hero-surface);
     border-bottom: 1px solid var(--border-light);
     overflow: hidden;
-}
-
-.hero-dot-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
 }
 
 .hero-map-overlay {
@@ -668,6 +662,25 @@ body.is-home #content-shell {
     font-size: 0.9rem;
 }
 
+.archive-preview-layer {
+    position: relative;
+    overflow: hidden;
+}
+
+.preview-dot-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.archive-preview-layer > .dashboard-section {
+    position: relative;
+    z-index: 1;
+}
+
 /* Dashboard container, cards, and shared buttons (primary consumers: home.html, dossiers.html, about.html). */
 .dashboard-section {
     width: min(var(--max-width), calc(100% - 3rem));
@@ -769,6 +782,14 @@ body.is-home #content-shell {
     text-decoration: none;
 }
 
+/* Inline flow modifier for standalone card links (consumers: results.html, about.html). */
+.card-link--static {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
 .card-link:hover {
     text-decoration: underline;
 }
@@ -800,6 +821,19 @@ body.is-home #content-shell {
 
 .btn-primary:hover {
     background-color: var(--accent-primary-hover);
+}
+
+/* Secondary outlined button (consumer: pages/fragments/contact.html). */
+.btn-secondary {
+    background-color: var(--bg-card);
+    border-color: var(--border-strong);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-bg);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
 }
 
 .btn-action {
@@ -863,6 +897,25 @@ body.is-home #content-shell {
 }
 
 /* Research Database index, alphabet filter, and table (primary consumer: pages/fragments/dossiers.html). */
+/* Flat single-surface filter shell around the A-Z bar, selects, and table (consumer: dossiers.html). */
+.legend-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.legend-controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
 .alphabet-bar {
     display: flex;
     flex-wrap: wrap;
@@ -870,7 +923,7 @@ body.is-home #content-shell {
 }
 
 .alphabet-btn {
-    background-color: var(--bg-card);
+    background-color: var(--bg-page);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
     color: var(--text-muted);
@@ -908,19 +961,15 @@ body.is-home #content-shell {
 .legend-filter-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    padding: 1rem;
-    background-color: var(--accent-bg);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
+    gap: 0.65rem;
 }
 
 .category-filter-select {
-    padding: 0.6rem 0.85rem;
+    padding: 0.58rem 0.85rem;
     font-family: var(--font-ui);
     font-size: 0.88rem;
     color: var(--text-main);
-    background-color: var(--bg-card);
+    background-color: var(--bg-page);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     min-width: 190px;
@@ -928,9 +977,10 @@ body.is-home #content-shell {
 }
 
 .legend-filter-row .search-input {
-    padding: 0.6rem 0.85rem;
+    padding: 0.58rem 0.85rem;
     font-size: 0.88rem;
     flex: 1 1 220px;
+    background-color: var(--bg-page);
 }
 
 .legend-toolbar-meta {
@@ -938,6 +988,7 @@ body.is-home #content-shell {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    min-height: 28px;
 }
 
 .results-count {
@@ -1021,9 +1072,9 @@ body.is-home #content-shell {
     white-space: nowrap;
 }
 
-/* Dossier reader layout, breadcrumbs, infobox, and sources (primary consumer: pages/dossiers/*.html). */
+/* Dossier reader layout, sticky sidebar, table of contents, and sources (primary consumer: pages/dossiers/*.html). */
 .dossier-topbar {
-    max-width: 980px;
+    max-width: 1080px;
     margin: 0 auto 1rem;
     display: flex;
     flex-wrap: wrap;
@@ -1067,27 +1118,41 @@ body.is-home #content-shell {
 }
 
 .dossier-layout {
-    max-width: 980px;
+    max-width: 1080px;
     margin: 0 auto 2.5rem;
     padding: clamp(1.5rem, 4vw, 3rem);
     background-color: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
-    font-size: 0.98rem;
-    line-height: 1.72;
+    font-size: 0.99rem;
+    line-height: 1.75;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 2.75rem;
+    align-items: start;
 }
 
-.dossier-layout::after {
-    content: "";
-    display: table;
-    clear: both;
+.dossier-layout > *:not(.infobox-metadata) {
+    grid-column: 1;
+    min-width: 0;
+}
+
+.dossier-layout > .infobox-metadata {
+    grid-column: 2;
+    grid-row: 1 / span 30;
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    align-self: start;
+    float: none;
+    width: 100%;
+    margin: 0;
 }
 
 .dossier-layout p,
 .dossier-layout ul,
 .dossier-layout ol {
     max-width: var(--prose-measure);
-    margin-bottom: 1rem;
+    margin-bottom: 1.05rem;
 }
 
 .dossier-layout p:last-child,
@@ -1097,58 +1162,68 @@ body.is-home #content-shell {
 
 .dossier-header {
     border-bottom: 2px solid var(--text-main);
-    padding-bottom: 1.15rem;
+    padding-bottom: 1.25rem;
     margin-bottom: 1.75rem;
-    overflow: hidden;
-}
-
-.dossier-layout .section-title {
-    overflow: hidden;
 }
 
 .dossier-header h1 {
-    font-size: clamp(1.85rem, 4vw, 2.65rem);
-    margin-bottom: 0.55rem;
+    font-size: clamp(1.95rem, 4vw, 2.75rem);
+    margin-bottom: 0.65rem;
 }
 
 .dossier-header p {
     color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1.55;
+    font-size: 1.02rem;
+    line-height: 1.6;
     margin-bottom: 0;
 }
 
 .section-title {
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    padding-bottom: 0.45rem;
+    padding-bottom: 0.4rem;
     margin-bottom: 1rem;
     border-bottom: 1px solid var(--border-light);
 }
 
+.dossier-layout .section-title {
+    border-bottom: 0;
+    border-top: 1px solid var(--border-light);
+    padding-top: 1.5rem;
+    padding-bottom: 0;
+    margin-top: 2rem;
+    margin-bottom: 0.9rem;
+}
+
+.dossier-layout header + section > .section-title {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+}
+
 .dossier-layout h3 {
     font-family: var(--font-ui);
-    font-size: 1.02rem;
+    font-size: 1.12rem;
     font-weight: 700;
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    margin-top: 1.85rem;
+    margin-bottom: 0.55rem;
 }
 
 .dossier-list-styled,
 .fact-list {
     padding-left: 1.35rem;
+    margin-top: 0.75rem;
 }
 
 .dossier-list-styled li,
 .fact-list li {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+    padding-left: 0.25rem;
 }
 
 .infobox-metadata {
-    float: right;
-    width: 290px;
-    margin: 0 0 1.5rem 2rem;
-    padding: 1rem 1.15rem;
+    padding: 1.1rem 1.2rem;
     background-color: var(--accent-bg);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
@@ -1157,13 +1232,49 @@ body.is-home #content-shell {
 
 .infobox-metadata h4 {
     font-family: var(--font-ui);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     padding-bottom: 0.5rem;
     margin-bottom: 0.65rem;
     border-bottom: 1px solid var(--border-light);
+}
+
+.dossier-toc {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.dossier-toc-title {
+    margin-bottom: 0.55rem;
+}
+
+.dossier-toc-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.dossier-toc-item a {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.dossier-toc-item a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+
+.dossier-toc-item.is-sub {
+    padding-left: 0.7rem;
 }
 
 .infobox-table {
@@ -1210,22 +1321,25 @@ body.is-home #content-shell {
 
 .dossier-sources {
     max-width: none;
-    padding: 1.25rem;
-    background-color: var(--note-bg);
-    border: 1px solid var(--note-border);
+    padding: 1.35rem;
+    background-color: var(--accent-bg);
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
 }
 
 .dossier-sources .section-title {
-    font-size: 1.1rem;
-    margin-bottom: 0.85rem;
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+    font-size: 1.12rem;
+    margin-bottom: 0.9rem;
 }
 
 .source-item {
     background-color: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     font-size: 0.84rem;
     line-height: 1.5;
 }
@@ -1241,71 +1355,249 @@ body.is-home #content-shell {
 }
 
 .dossier-related {
-    max-width: 980px;
+    max-width: 1080px;
     margin: 0 auto;
 }
 
-/* Search results, About, Contact, and Sitemap views. */
+/* Search results, Editorial, Contact, and Sitemap views (consumers: results.html, about.html, contact.html). */
 .results-page {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
-.results-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+.results-page-header {
+    margin-bottom: 0.25rem;
 }
 
-.results-search-panel {
+/* Search bar wrapper for the Archive Search route (consumer: pages/fragments/results.html). */
+.results-search-bar {
     position: relative;
+    width: min(740px, 100%);
+    margin: 0 auto;
+}
+
+.results-search-form .search-input-pill {
+    padding-right: 0.75rem;
+}
+
+/* Quiet text clear button inside the Archive Search input bar (consumer: pages/fragments/results.html). */
+.results-clear-btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.results-clear-btn:hover {
+    color: var(--text-main);
+}
+
+/* Toolbar displaying live search match count and Dossier Index link (consumer: results.html). */
+.results-summary-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
 }
 
 .results-list {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.85rem;
 }
 
+/* Search result card without redundant boxed action buttons (consumer: results.html, search.js). */
 .search-result-card {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 0.45rem;
     padding: 1.25rem 1.5rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
+    transition: border-color 150ms ease;
 }
 
-.search-result-card__body {
-    flex: 1;
-    min-width: 0;
+.search-result-card:hover {
+    border-color: var(--border-strong);
+}
+
+.search-result-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+}
+
+.search-result-card__meta .archive-card-category {
+    margin-bottom: 0;
+}
+
+.search-result-submeta {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .search-result-title {
-    font-size: 1.15rem;
-    margin: 0.25rem 0 0.35rem;
+    font-size: 1.18rem;
+    line-height: 1.3;
 }
 
 .search-result-summary {
     color: var(--text-muted);
     font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 72ch;
 }
 
-.search-result-card__actions {
-    flex-shrink: 0;
+/* Domain starter grid shown on Archive Search before entering a query (consumer: search.js). */
+.results-starter {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding-top: 0.5rem;
 }
 
-.search-result-card__actions .card-link {
-    position: static;
-}
-
-.about-grid {
+.results-domain-grid {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+}
+
+.results-domain-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-main);
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.results-domain-link:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-hover-bg);
+}
+
+.results-domain-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.results-domain-count {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-empty-state {
+    padding: 2rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Two-column editorial document sheet (primary consumer: pages/fragments/about.html). */
+.editorial-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 3rem;
+    align-items: start;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 2.25rem 2.5rem;
+}
+
+.editorial-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    min-width: 0;
+}
+
+.editorial-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: var(--prose-measure);
+}
+
+.editorial-block p {
+    font-family: var(--font-prose);
+    font-size: 1.03rem;
+    line-height: 1.72;
+    color: var(--text-main);
+}
+
+/* Ruled domain list replacing nested card boxes on Editorial Standards (consumer: about.html). */
+.editorial-domains {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-light);
+}
+
+.editorial-domain-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.editorial-domain-row dt {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.editorial-domain-row dd {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+/* Quiet ruled sidebar for Verification Rules on Editorial Standards (consumer: about.html). */
+.editorial-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    border-left: 1px solid var(--border-light);
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.editorial-sidebar-title {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.editorial-sidebar-footer {
+    padding-top: 0.25rem;
 }
 
 .protocol-list {
@@ -1313,12 +1605,16 @@ body.is-home #content-shell {
     padding-left: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.9rem;
+    font-size: 0.88rem;
 }
 
 .protocol-list li {
-    padding-bottom: 0.85rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
 }
 
 .protocol-list li:last-child {
@@ -1326,11 +1622,53 @@ body.is-home #content-shell {
     border-bottom: 0;
 }
 
+.protocol-list p {
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+/* Two-column Contact layout pairing unboxed instructions with form card (consumer: contact.html). */
 .contact-layout {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
     align-items: start;
+}
+
+.contact-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+}
+
+.contact-lead {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contact-direct-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+}
+
+.contact-inline-note {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-brass);
+}
+
+.contact-card {
+    padding: 2rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
 }
 
 .form-group {
@@ -1340,11 +1678,14 @@ body.is-home #content-shell {
 }
 
 .form-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.84rem;
+    font-weight: 600;
     color: var(--text-main);
+}
+
+.form-optional {
+    font-weight: 400;
+    color: var(--text-muted);
 }
 
 .form-input {
@@ -1375,6 +1716,16 @@ textarea.form-input {
     border: 1px solid var(--note-border);
     border-radius: var(--radius-sm);
     font-size: 0.86rem;
+}
+
+.contact-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.contact-form-actions .btn-primary {
+    flex: 1 1 180px;
 }
 
 .sitemap-list-stack {
@@ -1613,6 +1964,8 @@ textarea.form-input {
 
 /* Global site footer (primary consumer: index.html). */
 .site-footer {
+    position: relative;
+    z-index: 2;
     background-color: var(--bg-card);
     border-top: 1px solid var(--border-light);
     padding: 2.5rem 0 1.75rem;
@@ -1757,16 +2110,38 @@ textarea.form-input {
 
 /* Responsive breakpoints for tablet and mobile viewports. */
 @media (max-width: 900px) {
-    .about-grid,
+    .editorial-sheet,
+    .editorial-domain-row,
     .contact-layout,
     .u-grid-col-2 {
         grid-template-columns: 1fr;
     }
 
-    .infobox-metadata {
-        float: none;
+    .editorial-sheet {
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .editorial-sidebar {
+        position: static;
+        border-left: 0;
+        border-top: 1px solid var(--border-light);
+        padding-left: 0;
+        padding-top: 1.75rem;
+    }
+
+    .legend-section {
+        padding: 1.15rem;
+    }
+
+    .dossier-layout {
+        display: block;
+    }
+
+    .dossier-layout > .infobox-metadata {
+        position: static;
         width: 100%;
-        margin: 0 0 1.5rem;
+        margin: 0 0 1.75rem;
     }
 
     .legend-filter-row {
@@ -1777,10 +2152,6 @@ textarea.form-input {
     .u-max-w-400 {
         width: 100%;
         max-width: none;
-    }
-
-    .search-result-card {
-        flex-direction: column;
     }
 
     .footer-columns {

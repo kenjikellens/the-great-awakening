@@ -415,7 +415,7 @@
             const select = document.getElementById('category-filter');
             if (!select) return;
             const categories = [...new Set(data.map((item) => item.category))].sort();
-            select.innerHTML = `<option value="ALL">All Categories</option>`
+            select.innerHTML = `<option value="ALL">All Domains</option>`
                 + categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
         }
 
@@ -471,7 +471,7 @@
                     <thead>
                         <tr>
                             <th>Title</th>
-                            <th>Category</th>
+                            <th>Domain</th>
                             <th>Summary</th>
                             <th>Updated</th>
                         </tr>
@@ -761,6 +761,44 @@
                     relatedEl.innerHTML = '';
                 }
             }
+        }
+
+        // Builds an in-page section index inside the dossier sidebar without altering route hashes.
+        renderDossierToc() {
+            const host = document.getElementById('dossier-fragment-host');
+            if (!host) return;
+            const sidebar = host.querySelector('.infobox-metadata');
+            const headings = [...host.querySelectorAll('section h2.section-title, section h3')];
+            if (!sidebar || headings.length < 2) return;
+
+            const existing = sidebar.querySelector('.dossier-toc');
+            if (existing) existing.remove();
+
+            const items = headings.slice(0, 12).map((heading, idx) => {
+                if (!heading.id) heading.id = `dossier-sec-${idx + 1}`;
+                const isSub = heading.tagName.toLowerCase() === 'h3';
+                return `
+                    <li class="dossier-toc-item${isSub ? ' is-sub' : ''}">
+                        <a href="#${escapeHtml(heading.id)}" data-scroll-target="${escapeHtml(heading.id)}">${escapeHtml(heading.textContent.trim())}</a>
+                    </li>
+                `;
+            }).join('');
+
+            const nav = document.createElement('nav');
+            nav.className = 'dossier-toc';
+            nav.setAttribute('aria-label', 'In this dossier');
+            nav.innerHTML = `
+                <h4 class="dossier-toc-title">Contents</h4>
+                <ul class="dossier-toc-list">${items}</ul>
+            `;
+            nav.addEventListener('click', (e) => {
+                const link = e.target.closest('[data-scroll-target]');
+                if (!link) return;
+                e.preventDefault();
+                const target = document.getElementById(link.dataset.scrollTarget);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            sidebar.appendChild(nav);
         }
 
         // Renders the full vertical site index grouped by category.

@@ -1,58 +1,70 @@
 <main class="dashboard-section u-mt-3">
-    <header class="archive-page-header u-mb-3">
+    <header class="archive-page-header">
         <h1>Contact &amp; Submissions</h1>
-        <p class="u-text-muted">Submit primary sources, report factual corrections, or contact the editorial archive.</p>
+        <p>Send a primary document, report an error, or suggest a dossier topic.</p>
     </header>
 
-    <div class="content-card u-p-3">
-        <div class="contact-layout">
-            <div class="contact-header-col">
-                <div class="contact-info u-mb-3">
-                    <h2 class="section-title u-mb-1_5">Submission Guidelines</h2>
-                    <p class="u-mb-2">
-                        We review submissions of declassified records, court filings, legislative documents, and verifiable corrections.
-                    </p>
+    <section class="contact-layout" aria-label="Editorial contact and submission form">
+        <aside class="contact-notes">
+            <h2 class="section-title">Before You Write</h2>
+            <p class="contact-lead">
+                Every submission is checked against primary public records before a dossier is added or amended.
+            </p>
 
-                    <div class="security-card u-p-2 u-bg-surface-alt u-rounded u-mb-2">
-                        <h3 class="u-text-sm u-uppercase u-letter-spacing u-mb-1">Requirements</h3>
-                        <ul class="protocol-list u-text-sm u-mt-0_5">
-                            <li><strong>Primary Documentation</strong><p class="u-text-muted u-mt-0_5">Include direct links to official publications, archives, or court dockets.</p></li>
-                            <li><strong>Factual Precision</strong><p class="u-text-muted u-mt-0_5">Specify dates, document identifiers, and relevant dossier slugs when requesting an update.</p></li>
-                            <li><strong>Mail Client Delivery</strong><p class="u-text-muted u-mt-0_5">Submitting opens your default email client with a formatted draft addressed to the archive team.</p></li>
-                        </ul>
-                    </div>
-                </div>
+            <ul class="protocol-list">
+                <li>
+                    <strong>Cite an official record</strong>
+                    <p>Include direct links to government releases, court dockets, legislative transcripts, or institutional archives.</p>
+                </li>
+                <li>
+                    <strong>Name the passage for corrections</strong>
+                    <p>Note the dossier title, the statement to review, and the document or date that resolves it.</p>
+                </li>
+                <li>
+                    <strong>Email client delivery</strong>
+                    <p>Submitting prepares a pre-filled draft addressed to <a href="mailto:kenji.kellens@hotmail.com">kenji.kellens@hotmail.com</a>, or you can copy the formatted text for webmail.</p>
+                </li>
+            </ul>
+
+            <div class="contact-direct-row">
+                <button type="button" id="copy-archive-email" class="btn-action">Copy email address</button>
+                <span id="copy-email-feedback" class="contact-inline-note" role="status" hidden></span>
             </div>
+        </aside>
 
+        <div class="content-card contact-card">
             <form id="contact-submission-form" class="contact-form">
-                <div class="form-group u-mb-2">
-                    <label for="name" class="form-label">Name or Alias</label>
-                    <input type="text" id="name" name="name" placeholder="Enter your name or alias" class="form-input" required>
+                <div class="form-group">
+                    <label for="name" class="form-label">Your name or alias</label>
+                    <input type="text" id="name" name="name" placeholder="Jane Doe or handle" class="form-input" required>
                 </div>
-                <div class="form-group u-mb-2">
-                    <label for="email" class="form-label">Reply Email</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" class="form-input" required>
+                <div class="form-group">
+                    <label for="email" class="form-label">Reply email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" class="form-input" required>
                 </div>
-                <div class="form-group u-mb-2">
-                    <label for="inquiry-type" class="form-label">Submission Type</label>
+                <div class="form-group">
+                    <label for="inquiry-type" class="form-label">Submission type</label>
                     <select id="inquiry-type" class="form-input">
-                        <option value="New Source">Suggest a New Source</option>
-                        <option value="Fact Check">Request a Fact Check</option>
-                        <option value="Correction">Report an Error or Correction</option>
-                        <option value="General">General Inquiry</option>
+                        <option value="New Source">Suggest a new source</option>
+                        <option value="Correction">Report a factual error</option>
+                        <option value="Fact Check">Request a source check</option>
+                        <option value="General">General inquiry</option>
                     </select>
                 </div>
-                <div class="form-group u-mb-2">
-                    <label for="source-url" class="form-label">Primary Source or Archive URL (Optional)</label>
-                    <input type="url" id="source-url" name="source-url" placeholder="https://..." class="form-input">
+                <div class="form-group">
+                    <label for="source-url" class="form-label">Source link <span class="form-optional">(optional)</span></label>
+                    <input type="url" id="source-url" name="source-url" placeholder="https://archives.gov/..." class="form-input">
                 </div>
-                <div class="form-group u-mb-2">
-                    <label for="message" class="form-label">Message or Summary</label>
-                    <textarea id="message" name="message" rows="6" placeholder="Describe the document, correction, or relevant dossier..." class="form-input" required></textarea>
+                <div class="form-group">
+                    <label for="message" class="form-label">Details</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Include relevant dates, document identifiers, or the dossier title..." class="form-input" required></textarea>
                 </div>
-                <p id="contact-form-status" class="contact-form-status u-mb-2" role="status" hidden></p>
-                <button type="submit" class="btn btn-primary u-w-full">Open Email Draft</button>
+                <p id="contact-form-status" class="contact-form-status" role="status" hidden></p>
+                <div class="contact-form-actions">
+                    <button type="submit" class="btn btn-primary">Prepare Email</button>
+                    <button type="button" id="copy-contact-draft" class="btn btn-secondary">Copy Text</button>
+                </div>
             </form>
         </div>
-    </div>
+    </section>
 </main>

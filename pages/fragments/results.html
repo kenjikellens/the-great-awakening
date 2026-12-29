@@ -1,27 +1,31 @@
 <main class="dashboard-section results-page u-mt-3">
-    <section class="content-card results-hero">
-        <div class="results-hero__intro">
-            <h1 class="u-mb-1">Search Results for <span id="results-query">Search</span></h1>
-            <p class="u-text-muted">Matching across dossier titles, summaries, jurisdictions, categories, and indexed keywords.</p>
-        </div>
+    <header class="archive-page-header results-page-header">
+        <h1 id="results-heading">Archive Search</h1>
+        <p id="results-subtitle">Search dossier titles, agencies, jurisdictions, and cited subjects.</p>
+    </header>
 
-        <div class="results-search-panel">
+    <section class="results-search-bar" aria-label="Search the archive">
+        <form id="results-search-form" class="hero-search-form results-search-form" role="search">
             <label class="u-sr-only" for="results-search">Search dossiers</label>
             <input
                 type="text"
                 id="results-search"
                 class="search-input-pill"
-                placeholder="Search again..."
+                placeholder="Search programs, agencies, laws, or countries..."
                 autocomplete="off"
                 aria-autocomplete="list"
+                aria-expanded="false"
                 aria-controls="results-search-suggestions"
             >
-            <div id="results-search-suggestions" class="search-suggestions" hidden></div>
-        </div>
+            <button type="button" id="results-clear-btn" class="results-clear-btn" aria-label="Clear search" hidden>Clear</button>
+            <button type="submit" class="hero-search-btn">Search</button>
+        </form>
+        <div id="results-search-suggestions" class="search-suggestions" hidden></div>
     </section>
 
-    <section class="results-summary">
-        <div id="results-count" class="results-count">0 results</div>
+    <section class="results-summary-bar" aria-live="polite">
+        <span id="results-count" class="results-count">Loading archive...</span>
+        <a href="#dossiers" class="section-header-link">Browse Dossier Index <span aria-hidden="true">&rarr;</span></a>
     </section>
 
     <section id="results-list" class="results-list"></section>

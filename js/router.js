@@ -22,6 +22,9 @@
                         if (typeof window.initDossierSearch === 'function') {
                             window.initDossierSearch();
                         }
+                        if (window.ArchiveDotBackdrop && typeof window.ArchiveDotBackdrop.init === 'function') {
+                            window.ArchiveDotBackdrop.init();
+                        }
                         const scrollCue = document.getElementById('hero-scroll-cue');
                         const targetSection = document.getElementById('dashboard-layer');
                         if (scrollCue && targetSection && scrollCue.dataset.bound !== 'true') {
@@ -76,31 +79,85 @@
             };
         }
 
-        // Binds clean submit/copy fallback behavior on the Contact fragment.
+        // Binds mailto draft preparation and clipboard copy fallbacks on the Contact fragment.
         initContactForm() {
             const form = document.getElementById('contact-submission-form');
             const statusEl = document.getElementById('contact-form-status');
-            if (!form || form.dataset.bound === 'true') return;
-            form.dataset.bound = 'true';
+            const copyDraftBtn = document.getElementById('copy-contact-draft');
+            const copyEmailBtn = document.getElementById('copy-archive-email');
+            const copyEmailFeedback = document.getElementById('copy-email-feedback');
+            const archiveAddress = 'kenji.kellens@hotmail.com';
 
-            form.addEventListener('submit', (event) => {
-                event.preventDefault();
+            const buildPayload = () => {
                 const name = document.getElementById('name')?.value.trim() || '';
                 const email = document.getElementById('email')?.value.trim() || '';
                 const type = document.getElementById('inquiry-type')?.value || 'Submission';
                 const sourceUrl = document.getElementById('source-url')?.value.trim() || '';
                 const message = document.getElementById('message')?.value.trim() || '';
+                const subject = `[TGA ${type}] Submission from ${name || 'Reader'}`;
+                const body = [
+                    `Name/Alias: ${name || 'Not provided'}`,
+                    `Reply Email: ${email || 'Not provided'}`,
+                    `Type: ${type}`,
+                    `Source URL: ${sourceUrl || 'None provided'}`,
+                    '',
+                    'Details:',
+                    message || '(No details entered)'
+                ].join('\n');
+                return { subject, body, message };
+            };
 
-                const subject = encodeURIComponent(`[TGA ${type}] Submission from ${name || 'Reader'}`);
-                const body = encodeURIComponent(
-                    `Name/Alias: ${name}\nReply Email: ${email}\nCategory: ${type}\nPrimary Source URL: ${sourceUrl || 'None provided'}\n\nDetails:\n${message}`
-                );
+            const showStatus = (text) => {
+                if (!statusEl) return;
+                statusEl.textContent = text;
+                statusEl.hidden = false;
+            };
 
-                window.location.href = `mailto:kenji.kellens@hotmail.com?subject=${subject}&body=${body}`;
-                if (statusEl) {
-                    statusEl.textContent = 'Your email client has been opened with the pre-filled submission.';
-                    statusEl.hidden = false;
-                }
+            if (copyEmailBtn && copyEmailBtn.dataset.bound !== 'true') {
+                copyEmailBtn.dataset.bound = 'true';
+                copyEmailBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(archiveAddress);
+                        if (copyEmailFeedback) {
+                            copyEmailFeedback.textContent = 'Address copied.';
+                            copyEmailFeedback.hidden = false;
+                        }
+                    } catch {
+                        if (copyEmailFeedback) {
+                            copyEmailFeedback.textContent = archiveAddress;
+                            copyEmailFeedback.hidden = false;
+                        }
+                    }
+                });
+            }
+
+            if (copyDraftBtn && copyDraftBtn.dataset.bound !== 'true') {
+                copyDraftBtn.dataset.bound = 'true';
+                copyDraftBtn.addEventListener('click', async () => {
+                    const { subject, body, message } = buildPayload();
+                    if (!message) {
+                        showStatus('Enter details first so there is text to copy.');
+                        document.getElementById('message')?.focus();
+                        return;
+                    }
+                    const fullText = `To: ${archiveAddress}\nSubject: ${subject}\n\n${body}`;
+                    try {
+                        await navigator.clipboard.writeText(fullText);
+                        showStatus(`Copied formatted submission for ${archiveAddress} to your clipboard.`);
+                    } catch {
+                        showStatus(`Clipboard access unavailable. Send directly to ${archiveAddress}.`);
+                    }
+                });
+            }
+
+            if (!form || form.dataset.bound === 'true') return;
+            form.dataset.bound = 'true';
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const { subject, body } = buildPayload();
+                window.location.href = `mailto:${archiveAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                showStatus(`Prepared an email draft for ${archiveAddress}. If no mail program opened, select Copy Text instead.`);
             });
         }
 
@@ -156,6 +213,9 @@
         async renderStaticRoute(viewName, param = '', queryParams = {}) {
             const route = this.staticRoutes[viewName] || this.staticRoutes.home;
             this.clearDossierStyle();
+            if (viewName !== 'home' && window.ArchiveDotBackdrop && typeof window.ArchiveDotBackdrop.destroy === 'function') {
+                window.ArchiveDotBackdrop.destroy();
+            }
             document.body.classList.toggle('is-home', viewName === 'home');
             if (this.siteHeader) {
                 this.siteHeader.classList.toggle('header-hero-mode', viewName === 'home');
@@ -175,6 +235,9 @@
         // Loads an individual dossier HTML page and renders breadcrumb + related links.
         async renderDossierRoute(slug) {
             this.clearDossierStyle();
+            if (window.ArchiveDotBackdrop && typeof window.ArchiveDotBackdrop.destroy === 'function') {
+                window.ArchiveDotBackdrop.destroy();
+            }
             document.body.classList.remove('is-home');
             if (this.siteHeader) {
                 this.siteHeader.classList.remove('header-hero-mode');

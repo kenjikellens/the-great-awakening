@@ -1,18 +1,18 @@
 <main class="dashboard-section u-mt-3">
     <header class="archive-page-header">
-        <h1>Research Database</h1>
-        <p>Filter records by title, category, jurisdiction, or starting letter.</p>
+        <h1>Dossier Index</h1>
+        <p>Filter records by title, domain, jurisdiction, or starting letter.</p>
     </header>
 
-    <section class="content-card">
-        <div class="legend-section">
-            <div id="alphabet-bar" class="alphabet-bar u-mb-1" aria-label="Filter by starting letter">
+    <section class="legend-section">
+        <div class="legend-controls-panel">
+            <div id="alphabet-bar" class="alphabet-bar" aria-label="Filter by starting letter">
                 <button type="button" class="alphabet-btn active" data-letter="ALL">ALL</button>
             </div>
 
-            <div class="legend-filter-row u-mb-2">
-                <select id="category-filter" class="category-filter-select" aria-label="Filter by category">
-                    <option value="ALL">All Categories</option>
+            <div class="legend-filter-row">
+                <select id="category-filter" class="category-filter-select" aria-label="Filter by domain">
+                    <option value="ALL">All Domains</option>
                 </select>
 
                 <select id="place-filter" class="category-filter-select" aria-label="Filter by jurisdiction">
@@ -25,17 +25,17 @@
                     <option value="place">Sort: Jurisdiction (A-Z)</option>
                 </select>
 
-                <input type="text" id="legend-search" placeholder="Filter inventory..."
-                       aria-label="Filter inventory"
-                       class="search-input u-max-w-400">
+                <input type="text" id="legend-search" placeholder="Filter by title, agency, or keyword..."
+                       aria-label="Filter by title, agency, or keyword"
+                       class="search-input">
             </div>
-
-            <div class="legend-toolbar-meta u-mb-2">
-                <span id="legend-count" class="results-count">Loading records...</span>
-                <button type="button" id="legend-reset" class="btn-action" hidden>Reset filters</button>
-            </div>
-
-            <div id="dossier-legend-container"></div>
         </div>
+
+        <div class="legend-toolbar-meta">
+            <span id="legend-count" class="results-count">Loading records...</span>
+            <button type="button" id="legend-reset" class="btn-action" hidden>Reset filters</button>
+        </div>
+
+        <div id="dossier-legend-container"></div>
     </section>
 </main>
