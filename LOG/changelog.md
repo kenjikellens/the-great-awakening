@@ -1024,3 +1024,5 @@
 [15:10 29/12/2026] `.agents/skills/deslop/references/banned-words.md` - Moved reference list to the renamed deslop directory and updated its header label.
 [15:10 29/12/2026] `.agents/skills/desloppify/SKILL.md` - Renamed skill directory and identifier to desloppify.
 [15:10 29/12/2026] `.agents/skills/desloppify/references/banned-words.md` - Moved reference list to the desloppify directory and updated its header label.
+[15:11 29/12/2026] `.agents/skills/desloppify/SKILL.md` - Removed skill file from workspace directory after relocating to global configuration.
+[15:11 29/12/2026] `.agents/skills/desloppify/references/banned-words.md` - Removed reference list from workspace directory after relocating to global configuration.
