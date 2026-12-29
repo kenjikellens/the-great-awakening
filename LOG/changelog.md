@@ -1079,6 +1079,20 @@
 [15:42 29/12/2026] `pages/dossiers/flock-safety.html` - Replaced remaining "don't just" phrasing in TALON summary point.
 [15:42 29/12/2026] `pages/dossiers/ring-surveillance.html` - Synced page title with headline to remove banned term.
 [15:42 29/12/2026] `pages/dossiers/vault-7.html` - Replaced remaining "didn't just" transition in Marble section.
+[15:44 29/12/2026] `pages/dossiers/social-credit.html` - Removed scaffold comments and broke Rule-of-Three header phrasing.
+[15:44 29/12/2026] `pages/dossiers/uss-liberty.html` - Removed scaffold comments.
+[15:44 29/12/2026] `pages/dossiers/who-pandemic-treaty.html` - Removed scaffold comments and broke Rule-of-Three executive summary list.
+[15:45 29/12/2026] `pages/dossiers/cointelpro.html` - Broke final-paragraph Rule-of-Three list.
+[15:45 29/12/2026] `pages/dossiers/crowdstrike-outage.html` - Broke vendor triad into two named leads.
+[15:45 29/12/2026] `pages/dossiers/bill-gates.html` - Removed Rule-of-Three lists and added specific climate-book reference.
+[15:47 29/12/2026] `pages/dossiers/fisa-702-crisis-2026.html` - Broke Rule-of-Three lists in lead and Pulte background sentence.
+[15:47 29/12/2026] `pages/dossiers/google-dietary-bias.html` - Broke three-item lists in seed oil and processing paragraphs.
+[15:47 29/12/2026] `pages/dossiers/kalergi-plan.html` - Broke three-verb sequence in Third Reich item.
+[15:47 29/12/2026] `pages/dossiers/my-carbon-wef.html` - Replaced "three shifts" framing and broke three-item links list.
+[15:47 29/12/2026] `pages/dossiers/operation-mockingbird.html` - Broke Rule-of-Three sequences across lead and body.
+[15:48 29/12/2026] `pages/dossiers/peter-thiel-dialog-leak.html` - Broke Rule-of-Three sequences in header and attendee list.
+[15:48 29/12/2026] `pages/dossiers/project-mariana.html` - Removed three-item list in wholesale CBDC compliance paragraph.
+[15:48 29/12/2026] `pages/dossiers/us-ai-executive-order.html` - Broke three-verb sequence in Section 4 watermarking paragraph.
 [15:39 29/12/2026] `pages/fragments/dossiers.html` - Kept All Dossiers heading and removed extra topic breadcrumb wrapper.
 [15:39 29/12/2026] `js/dossier-manager.js` - Kept All Dossiers title static while applying URL category filters cleanly.
 [15:40 29/12/2026] `pages/fragments/dossiers.html` - Renamed main Dossiers heading from All Dossiers to Dossiers.
@@ -1091,3 +1105,17 @@
 [15:42 29/12/2026] `pages/dossiers/flock-safety.html` - Replaced remaining "don't just" phrasing in TALON summary point.
 [15:42 29/12/2026] `pages/dossiers/ring-surveillance.html` - Synced page title with headline to remove banned term.
 [15:42 29/12/2026] `pages/dossiers/vault-7.html` - Replaced remaining "didn't just" transition in Marble section.
+[15:44 29/12/2026] `pages/dossiers/social-credit.html` - Removed scaffold comments and broke Rule-of-Three header phrasing.
+[15:44 29/12/2026] `pages/dossiers/uss-liberty.html` - Removed scaffold comments.
+[15:44 29/12/2026] `pages/dossiers/who-pandemic-treaty.html` - Removed scaffold comments and broke Rule-of-Three executive summary list.
+[15:45 29/12/2026] `pages/dossiers/cointelpro.html` - Broke final-paragraph Rule-of-Three list.
+[15:45 29/12/2026] `pages/dossiers/crowdstrike-outage.html` - Broke vendor triad into two named leads.
+[15:45 29/12/2026] `pages/dossiers/bill-gates.html` - Removed Rule-of-Three lists and added specific climate-book reference.
+[15:47 29/12/2026] `pages/dossiers/fisa-702-crisis-2026.html` - Broke Rule-of-Three lists in lead and Pulte background sentence.
+[15:47 29/12/2026] `pages/dossiers/google-dietary-bias.html` - Broke three-item lists in seed oil and processing paragraphs.
+[15:47 29/12/2026] `pages/dossiers/kalergi-plan.html` - Broke three-verb sequence in Third Reich item.
+[15:47 29/12/2026] `pages/dossiers/my-carbon-wef.html` - Replaced "three shifts" framing and broke three-item links list.
+[15:47 29/12/2026] `pages/dossiers/operation-mockingbird.html` - Broke Rule-of-Three sequences across lead and body.
+[15:48 29/12/2026] `pages/dossiers/peter-thiel-dialog-leak.html` - Broke Rule-of-Three sequences in header and attendee list.
+[15:48 29/12/2026] `pages/dossiers/project-mariana.html` - Removed three-item list in wholesale CBDC compliance paragraph.
+[15:48 29/12/2026] `pages/dossiers/us-ai-executive-order.html` - Broke three-verb sequence in Section 4 watermarking paragraph.
