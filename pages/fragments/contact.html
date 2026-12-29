@@ -1,28 +1,28 @@
 <main class="dashboard-section u-mt-3">
     <header class="archive-page-header">
         <h1>Contact &amp; Submissions</h1>
-        <p>Send a primary document, report an error, or suggest a dossier topic.</p>
+        <p>Spotted a bad date or a missing public record? Send it directly.</p>
     </header>
 
     <section class="contact-layout" aria-label="Editorial contact and submission form">
         <aside class="contact-notes">
             <h2 class="section-title">Before You Write</h2>
             <p class="contact-lead">
-                Every submission is checked against primary public records before a dossier is added or amended.
+                Skip opinion columns and screenshots. If you want an entry updated or added, link to the official filing, court docket, archived PDF, or hearing transcript behind it.
             </p>
 
             <ul class="protocol-list">
                 <li>
-                    <strong>Cite an official record</strong>
-                    <p>Include direct links to government releases, court dockets, legislative transcripts, or institutional archives.</p>
+                    <strong>Flagging an error</strong>
+                    <p>Name the dossier and link to the document that proves the line is wrong.</p>
                 </li>
                 <li>
-                    <strong>Name the passage for corrections</strong>
-                    <p>Note the dossier title, the statement to review, and the document or date that resolves it.</p>
+                    <strong>Your privacy</strong>
+                    <p>Use an alias if you prefer. Only leave a working reply email when you want an answer after we review your note.</p>
                 </li>
                 <li>
-                    <strong>Email client delivery</strong>
-                    <p>Submitting prepares a pre-filled draft addressed to <a href="mailto:kenji.kellens@hotmail.com">kenji.kellens@hotmail.com</a>, or you can copy the formatted text for webmail.</p>
+                    <strong>How sending works</strong>
+                    <p>Submitting opens a draft in your mail app to <a href="mailto:kenji.kellens@hotmail.com">kenji.kellens@hotmail.com</a>. No desktop mail client configured? Hit Copy Text and paste it straight into webmail.</p>
                 </li>
             </ul>
 
@@ -35,29 +35,29 @@
         <div class="content-card contact-card">
             <form id="contact-submission-form" class="contact-form">
                 <div class="form-group">
-                    <label for="name" class="form-label">Your name or alias</label>
-                    <input type="text" id="name" name="name" placeholder="Jane Doe or handle" class="form-input" required>
+                    <label for="name" class="form-label">Name or alias</label>
+                    <input type="text" id="name" name="name" placeholder="Your name or handle" class="form-input" required>
                 </div>
                 <div class="form-group">
                     <label for="email" class="form-label">Reply email</label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" class="form-input" required>
+                    <input type="email" id="email" name="email" placeholder="you@domain.com" class="form-input" required>
                 </div>
                 <div class="form-group">
-                    <label for="inquiry-type" class="form-label">Submission type</label>
+                    <label for="inquiry-type" class="form-label">Topic</label>
                     <select id="inquiry-type" class="form-input">
-                        <option value="New Source">Suggest a new source</option>
+                        <option value="New Source">Send a primary source</option>
                         <option value="Correction">Report a factual error</option>
-                        <option value="Fact Check">Request a source check</option>
-                        <option value="General">General inquiry</option>
+                        <option value="Fact Check">Dead link or broken citation</option>
+                        <option value="General">General question</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="source-url" class="form-label">Source link <span class="form-optional">(optional)</span></label>
-                    <input type="url" id="source-url" name="source-url" placeholder="https://archives.gov/..." class="form-input">
+                    <input type="url" id="source-url" name="source-url" placeholder="https://..." class="form-input">
                 </div>
                 <div class="form-group">
                     <label for="message" class="form-label">Details</label>
-                    <textarea id="message" name="message" rows="6" placeholder="Include relevant dates, document identifiers, or the dossier title..." class="form-input" required></textarea>
+                    <textarea id="message" name="message" rows="6" placeholder="Paste the court case number or explain why this record needs attention..." class="form-input" required></textarea>
                 </div>
                 <p id="contact-form-status" class="contact-form-status" role="status" hidden></p>
                 <div class="contact-form-actions">

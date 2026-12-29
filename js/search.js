@@ -91,7 +91,7 @@ const renderResultsList = (container, items, query, allDossiers = []) => {
     if (!items.length) {
         container.innerHTML = `
             <div class="results-empty-state">
-                <p>No dossiers match <strong>${escapeSearchHtml(normalizedQuery)}</strong>. Try another term or <a href="#dossiers">open the Dossier Index</a>.</p>
+                <p>No dossiers matched <strong>${escapeSearchHtml(normalizedQuery)}</strong>. Try a shorter term, or look through the <a href="#dossiers">Dossier Index</a>.</p>
             </div>
         `;
         return;

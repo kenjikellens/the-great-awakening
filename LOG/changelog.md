@@ -997,3 +997,13 @@
 [15:00 29/12/2026] `js/theme-manager.js` - Updated theme toggle refresh to redraw ArchiveDotBackdrop colors.
 [15:00 29/12/2026] `js/dossier-manager.js` - Added automatic sticky Contents table-of-contents generation and dossier metadata bar population on article pages.
 [15:00 29/12/2026] `css/style.css` - Refined dossier article reader typography, 2-column sticky metadata and contents sidebar layout, and margin dot canvas styling outside the hero banner.
+[15:05 29/12/2026] `pages/fragments/about.html` - Replaced nested card boxes with a two-column editorial sheet, ruled subject list, and plain-language verification rules.
+[15:05 29/12/2026] `pages/fragments/contact.html` - Removed nested instruction card, simplified form labels and guidance, and added copy address and copy draft buttons.
+[15:05 29/12/2026] `pages/fragments/results.html` - Aligned Archive Search header, pill search form with clear control, result count toolbar, and index navigation link.
+[15:05 29/12/2026] `pages/fragments/dossiers.html` - Unified Dossier Index terminology and flattened nested filter controls above the archive table.
+[15:05 29/12/2026] `js/search.js` - Fixed Archive Search suggestion dropdown auto-opening on load, added starter domain grid and clear action, and removed boxed card buttons.
+[15:05 29/12/2026] `js/dossier-manager.js` - Renamed category dropdown and table column labels to Domain to match the Dossier Index UI.
+[15:05 29/12/2026] `js/router.js` - Added clipboard copy handlers for the archive email address and formatted contact submission draft.
+[15:05 29/12/2026] `css/style.css` - Added editorial sheet, ruled domain list, unboxed contact notes, Archive Search result cards, and flat Dossier Index filter styles with dark and mobile support.
+[15:05 29/12/2026] `.agents/skills/anti-ai-slop-writing/SKILL.md` - Created the anti-ai-slop-writing workspace skill with the user-specified writing directive.
+[15:05 29/12/2026] `.agents/skills/anti-ai-slop-writing/references/banned-words.md` - Added companion banned-words reference list linked by the anti-ai-slop-writing skill.
