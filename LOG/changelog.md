@@ -1052,3 +1052,10 @@
 [15:33 29/12/2026] `pages/dossiers/georgia-guidestones.html` - Removed redundant header/footer, verified 1980/2022 bombing timeline, and linked Club of Rome.
 [15:33 29/12/2026] `pages/dossiers/haarp.html` - Removed redundant header/footer, verified Gakona array specs and Eastlund patent details, and added links.
 [15:33 29/12/2026] `pages/dossiers/panama-papers.html` - Removed redundant header/footer, verified 2.6 TB leak facts and U.S. secrecy omissions, and added links.
+[15:36 29/12/2026] `css/style.css` - Placed inline right-arrow icons directly after Contents link labels and restored hover underline.
+[15:36 29/12/2026] `pages/dossiers/project-blue-beam.html` - Removed legacy header/footer, added V2K and Frey military psyop details, and linked HAARP and CBDC.
+[15:36 29/12/2026] `pages/dossiers/you-will-own-nothing.html` - Removed legacy header/footer, expanded Auken and 2020 property analysis, and added cross-links.
+[15:36 29/12/2026] `pages/dossiers/mk-delta.html` - Restored 1952 origins, 1960s termination, 1973 purge, and 1975-1977 inquiry records.
+[15:36 29/12/2026] `pages/dossiers/mk-ultra.html` - Restored subproject, Midnight Climax, Cameron, 1973 purge, and 1977 FOIA details under desloppify.
+[15:36 29/12/2026] `pages/dossiers/operation-gladio.html` - Restored ACC origins, Andreotti 1990 admission, Vinciguerra testimony, Peteano, and Piazza Fontana context.
+[15:36 29/12/2026] `pages/dossiers/the-great-reset.html` - Restored June 2020 WEF launch actors, Malleret book, carbon asset rules, and missing links.
